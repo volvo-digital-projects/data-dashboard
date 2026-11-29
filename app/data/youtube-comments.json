@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-11-28T02:41:14.310965+00:00",
+  "checkedAt": "2026-11-29T22:51:07.609414+00:00",
   "method": "YouTube Data API v3 · 채널 전체 공개 댓글·답글 순회 · 운영자 전화번호 홍보 제외 · 부정 표현은 문맥 검토 대기",
   "channels": {
     "UCcV36lNLeotgr02P605R2yA": {
@@ -21564,19 +21564,73 @@
       "excludedOwnerPromotions": 12
     },
     "UCUGnMnHdpXTdEI_j8-Vk7Eg": {
-      "total": 938,
-      "videos": 105,
-      "completeVideos": 105,
+      "total": 944,
+      "videos": 106,
+      "completeVideos": 106,
       "partialVideos": 0,
       "unavailableVideos": 0,
       "counts": {
         "positive": 103,
         "suggestion": 0,
-        "other": 543,
+        "other": 549,
         "review": 35,
         "owner": 257
       },
       "entries": [
+        {
+          "id": "UgzkYNpBJWaOSLctIgh4AaABAg",
+          "category": "other",
+          "topic": "중립·기타",
+          "summary": "긍정·개선 방향을 단정할 수 없는 질문 또는 기타 의견입니다.",
+          "videoId": "P24hOkq2BwQ",
+          "kind": "video",
+          "url": "https://www.youtube.com/watch?v=P24hOkq2BwQ&lc=UgzkYNpBJWaOSLctIgh4AaABAg"
+        },
+        {
+          "id": "UgwnacUBIaUQHekdEb54AaABAg",
+          "category": "other",
+          "topic": "중립·기타",
+          "summary": "긍정·개선 방향을 단정할 수 없는 질문 또는 기타 의견입니다.",
+          "videoId": "HfKWyY-ktx0",
+          "kind": "video",
+          "url": "https://www.youtube.com/watch?v=HfKWyY-ktx0&lc=UgwnacUBIaUQHekdEb54AaABAg"
+        },
+        {
+          "id": "UgwdkwIljhL52D4J0sJ4AaABAg",
+          "category": "other",
+          "topic": "중립·기타",
+          "summary": "긍정·개선 방향을 단정할 수 없는 질문 또는 기타 의견입니다.",
+          "videoId": "n5DPgshM4bc",
+          "kind": "video",
+          "url": "https://www.youtube.com/watch?v=n5DPgshM4bc&lc=UgwdkwIljhL52D4J0sJ4AaABAg"
+        },
+        {
+          "id": "Ugxamsdwv_rIW4QSoSl4AaABAg",
+          "category": "other",
+          "topic": "중립·기타",
+          "summary": "긍정·개선 방향을 단정할 수 없는 질문 또는 기타 의견입니다.",
+          "videoId": "KNBRPPPEMTs",
+          "kind": "video",
+          "url": "https://www.youtube.com/watch?v=KNBRPPPEMTs&lc=Ugxamsdwv_rIW4QSoSl4AaABAg"
+        },
+        {
+          "id": "UgzjiVrUQEY7KybxB1V4AaABAg",
+          "category": "other",
+          "topic": "중립·기타",
+          "summary": "긍정·개선 방향을 단정할 수 없는 질문 또는 기타 의견입니다.",
+          "videoId": "KNBRPPPEMTs",
+          "kind": "video",
+          "url": "https://www.youtube.com/watch?v=KNBRPPPEMTs&lc=UgzjiVrUQEY7KybxB1V4AaABAg"
+        },
+        {
+          "id": "UgwW35NnX9_BhfxWvwp4AaABAg",
+          "category": "other",
+          "topic": "중립·기타",
+          "summary": "긍정·개선 방향을 단정할 수 없는 질문 또는 기타 의견입니다.",
+          "videoId": "P24hOkq2BwQ",
+          "kind": "video",
+          "url": "https://www.youtube.com/watch?v=P24hOkq2BwQ&lc=UgwW35NnX9_BhfxWvwp4AaABAg"
+        },
         {
           "id": "UgwEm4WLj75YWsv-uh14AaABAg",
           "category": "other",
@@ -30028,6 +30082,24 @@
           "reported": null
         },
         {
+          "id": "HfKWyY-ktx0",
+          "kind": "video",
+          "status": "complete",
+          "reported": null
+        },
+        {
+          "id": "n5DPgshM4bc",
+          "kind": "video",
+          "status": "complete",
+          "reported": null
+        },
+        {
+          "id": "KNBRPPPEMTs",
+          "kind": "video",
+          "status": "complete",
+          "reported": null
+        },
+        {
           "id": "tx3XXJkX8NY",
           "kind": "video",
           "status": "complete",
@@ -30041,12 +30113,6 @@
         },
         {
           "id": "YqQZji6PE3U",
-          "kind": "video",
-          "status": "complete",
-          "reported": null
-        },
-        {
-          "id": "KNBRPPPEMTs",
           "kind": "video",
           "status": "complete",
           "reported": null
@@ -30077,12 +30143,6 @@
         },
         {
           "id": "CJIMN9x7stM",
-          "kind": "video",
-          "status": "complete",
-          "reported": null
-        },
-        {
-          "id": "n5DPgshM4bc",
           "kind": "video",
           "status": "complete",
           "reported": null
@@ -30657,8 +30717,8 @@
     },
     "UCBB6SFAvxC756EpH93qWSSg": {
       "total": 213,
-      "videos": 72,
-      "completeVideos": 72,
+      "videos": 73,
+      "completeVideos": 73,
       "partialVideos": 0,
       "unavailableVideos": 0,
       "counts": {
@@ -32589,6 +32649,12 @@
       ],
       "coverage": [
         {
+          "id": "noIn_6vVtUU",
+          "kind": "video",
+          "status": "complete",
+          "reported": null
+        },
+        {
           "id": "XxlZnuohaAY",
           "kind": "video",
           "status": "complete",
@@ -33022,7 +33088,7 @@
         }
       ],
       "status": "complete",
-      "excludedOwnerPromotions": 96
+      "excludedOwnerPromotions": 97
     },
     "UCurMOPSGnB1qrFabcfzu7Ig": {
       "total": 290,
@@ -36509,19 +36575,82 @@
       "excludedOwnerPromotions": 6
     },
     "UCatA_IUpH_m1ihLDjU8u38g": {
-      "total": 661,
-      "videos": 73,
-      "completeVideos": 73,
+      "total": 666,
+      "videos": 75,
+      "completeVideos": 75,
       "partialVideos": 0,
       "unavailableVideos": 0,
       "counts": {
-        "positive": 31,
+        "positive": 32,
         "suggestion": 0,
-        "other": 309,
+        "other": 311,
         "review": 27,
-        "owner": 294
+        "owner": 296
       },
       "entries": [
+        {
+          "id": "UgwwkulIfAQzcxN7i6l4AaABAg",
+          "category": "positive",
+          "topic": "영상·콘텐츠 반응",
+          "summary": "관련 긍정 표현을 자동 탐지했습니다. 직원 능력 판정은 아닙니다.",
+          "videoId": "YMWq3dvS8BM",
+          "kind": "video",
+          "url": "https://www.youtube.com/watch?v=YMWq3dvS8BM&lc=UgwwkulIfAQzcxN7i6l4AaABAg"
+        },
+        {
+          "id": "UgwwkulIfAQzcxN7i6l4AaABAg.AdmTaYK-U3sAdmlkGcc5tE",
+          "category": "owner",
+          "topic": "운영자 답글",
+          "summary": "채널 운영자 답글로 의견 분석에서 분리했습니다.",
+          "videoId": "YMWq3dvS8BM",
+          "kind": "video",
+          "url": "https://www.youtube.com/watch?v=YMWq3dvS8BM&lc=UgwwkulIfAQzcxN7i6l4AaABAg.AdmTaYK-U3sAdmlkGcc5tE"
+        },
+        {
+          "id": "UgwwkulIfAQzcxN7i6l4AaABAg.AdmTaYK-U3sAdnAsr0ejOf",
+          "category": "other",
+          "topic": "중립·기타",
+          "summary": "긍정·개선 방향을 단정할 수 없는 질문 또는 기타 의견입니다.",
+          "videoId": "YMWq3dvS8BM",
+          "kind": "video",
+          "url": "https://www.youtube.com/watch?v=YMWq3dvS8BM&lc=UgwwkulIfAQzcxN7i6l4AaABAg.AdmTaYK-U3sAdnAsr0ejOf"
+        },
+        {
+          "id": "Ugxx_rX4jluoMSAhYhV4AaABAg",
+          "category": "other",
+          "topic": "중립·기타",
+          "summary": "긍정·개선 방향을 단정할 수 없는 질문 또는 기타 의견입니다.",
+          "videoId": "RNcPR0GGKfk",
+          "kind": "video",
+          "url": "https://www.youtube.com/watch?v=RNcPR0GGKfk&lc=Ugxx_rX4jluoMSAhYhV4AaABAg"
+        },
+        {
+          "id": "Ugxx_rX4jluoMSAhYhV4AaABAg.Adkw6kO1Gr9AdmOtiGGfj2",
+          "category": "owner",
+          "topic": "운영자 답글",
+          "summary": "채널 운영자 답글로 의견 분석에서 분리했습니다.",
+          "videoId": "RNcPR0GGKfk",
+          "kind": "video",
+          "url": "https://www.youtube.com/watch?v=RNcPR0GGKfk&lc=Ugxx_rX4jluoMSAhYhV4AaABAg.Adkw6kO1Gr9AdmOtiGGfj2"
+        },
+        {
+          "id": "UgydmTrE4LgUibOFB7J4AaABAg",
+          "category": "other",
+          "topic": "중립·기타",
+          "summary": "긍정·개선 방향을 단정할 수 없는 질문 또는 기타 의견입니다.",
+          "videoId": "1LPNa20zfps",
+          "kind": "video",
+          "url": "https://www.youtube.com/watch?v=1LPNa20zfps&lc=UgydmTrE4LgUibOFB7J4AaABAg"
+        },
+        {
+          "id": "UgydmTrE4LgUibOFB7J4AaABAg.AdkWRg0lco_AdmPxdDx86m",
+          "category": "owner",
+          "topic": "운영자 답글",
+          "summary": "채널 운영자 답글로 의견 분석에서 분리했습니다.",
+          "videoId": "1LPNa20zfps",
+          "kind": "video",
+          "url": "https://www.youtube.com/watch?v=1LPNa20zfps&lc=UgydmTrE4LgUibOFB7J4AaABAg.AdkWRg0lco_AdmPxdDx86m"
+        },
         {
           "id": "UgzmZCNbP8AoFFfeggd4AaABAg",
           "category": "other",
@@ -39556,24 +39685,6 @@
           "url": "https://www.youtube.com/watch?v=8yNSAVaLvEk&lc=UgyWTUV1VBS0NCteQ3F4AaABAg.AZgYFRHe2-xAZihsdJceZi"
         },
         {
-          "id": "Ugwzwtoq0xyynsRRLOB4AaABAg",
-          "category": "other",
-          "topic": "중립·기타",
-          "summary": "긍정·개선 방향을 단정할 수 없는 질문 또는 기타 의견입니다.",
-          "videoId": "8yNSAVaLvEk",
-          "kind": "video",
-          "url": "https://www.youtube.com/watch?v=8yNSAVaLvEk&lc=Ugwzwtoq0xyynsRRLOB4AaABAg"
-        },
-        {
-          "id": "Ugwzwtoq0xyynsRRLOB4AaABAg.AZgXodWlvSpAZg_Omi014T",
-          "category": "owner",
-          "topic": "운영자 답글",
-          "summary": "채널 운영자 답글로 의견 분석에서 분리했습니다.",
-          "videoId": "8yNSAVaLvEk",
-          "kind": "video",
-          "url": "https://www.youtube.com/watch?v=8yNSAVaLvEk&lc=Ugwzwtoq0xyynsRRLOB4AaABAg.AZgXodWlvSpAZg_Omi014T"
-        },
-        {
           "id": "UgzZsN4sngzz-y0E5614AaABAg",
           "category": "other",
           "topic": "중립·기타",
@@ -42474,13 +42585,25 @@
       ],
       "coverage": [
         {
-          "id": "X0WyTiMCNC4",
+          "id": "YMWq3dvS8BM",
+          "kind": "video",
+          "status": "complete",
+          "reported": null
+        },
+        {
+          "id": "RNcPR0GGKfk",
           "kind": "video",
           "status": "complete",
           "reported": null
         },
         {
           "id": "1LPNa20zfps",
+          "kind": "video",
+          "status": "complete",
+          "reported": null
+        },
+        {
+          "id": "X0WyTiMCNC4",
           "kind": "video",
           "status": "complete",
           "reported": null
@@ -44527,7 +44650,7 @@
       "excludedOwnerPromotions": 0
     },
     "UCxIbUlFEU03p12qJqLIHyIA": {
-      "total": 37,
+      "total": 39,
       "videos": 13,
       "completeVideos": 13,
       "partialVideos": 0,
@@ -44535,11 +44658,29 @@
       "counts": {
         "positive": 1,
         "suggestion": 0,
-        "other": 23,
+        "other": 24,
         "review": 1,
-        "owner": 12
+        "owner": 13
       },
       "entries": [
+        {
+          "id": "Ugyw8r-0BVu4hWQlgO14AaABAg",
+          "category": "other",
+          "topic": "중립·기타",
+          "summary": "긍정·개선 방향을 단정할 수 없는 질문 또는 기타 의견입니다.",
+          "videoId": "fYy_U9nZ_9k",
+          "kind": "video",
+          "url": "https://www.youtube.com/watch?v=fYy_U9nZ_9k&lc=Ugyw8r-0BVu4hWQlgO14AaABAg"
+        },
+        {
+          "id": "Ugyw8r-0BVu4hWQlgO14AaABAg.AdkkF7pbJIKAdltqnAs5AE",
+          "category": "owner",
+          "topic": "운영자 답글",
+          "summary": "채널 운영자 답글로 의견 분석에서 분리했습니다.",
+          "videoId": "fYy_U9nZ_9k",
+          "kind": "video",
+          "url": "https://www.youtube.com/watch?v=fYy_U9nZ_9k&lc=Ugyw8r-0BVu4hWQlgO14AaABAg.AdkkF7pbJIKAdltqnAs5AE"
+        },
         {
           "id": "UgxlEdXHKKf2ooCXHiN4AaABAg",
           "category": "other",
@@ -44876,6 +45017,12 @@
       ],
       "coverage": [
         {
+          "id": "fYy_U9nZ_9k",
+          "kind": "video",
+          "status": "complete",
+          "reported": null
+        },
+        {
           "id": "TOmbf48WI98",
           "kind": "video",
           "status": "complete",
@@ -44895,12 +45042,6 @@
         },
         {
           "id": "Gew0136CayE",
-          "kind": "video",
-          "status": "complete",
-          "reported": null
-        },
-        {
-          "id": "fYy_U9nZ_9k",
           "kind": "video",
           "status": "complete",
           "reported": null
