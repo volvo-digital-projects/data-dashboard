@@ -71,38 +71,38 @@
     {
       "id": "1-3y",
       "label": "1~3년",
-      "employeeCount": 88,
-      "respondingEmployees": 88,
-      "responses": 1447,
-      "scoreSum": 13547.0,
-      "average": 9.36
+      "employeeCount": 86,
+      "respondingEmployees": 86,
+      "responses": 1359,
+      "scoreSum": 12708.0,
+      "average": 9.35
     },
     {
       "id": "3-5y",
       "label": "3~5년",
-      "employeeCount": 69,
-      "respondingEmployees": 69,
-      "responses": 2750,
-      "scoreSum": 25803.0,
+      "employeeCount": 70,
+      "respondingEmployees": 70,
+      "responses": 2808,
+      "scoreSum": 26352.0,
       "average": 9.38
     },
     {
       "id": "5-10y",
       "label": "5~10년",
-      "employeeCount": 125,
-      "respondingEmployees": 125,
-      "responses": 5201,
-      "scoreSum": 48146.0,
+      "employeeCount": 123,
+      "respondingEmployees": 123,
+      "responses": 5151,
+      "scoreSum": 47696.0,
       "average": 9.26
     },
     {
       "id": "over-10y",
       "label": "10년 이상",
-      "employeeCount": 30,
-      "respondingEmployees": 30,
-      "responses": 1547,
-      "scoreSum": 14290.0,
-      "average": 9.24
+      "employeeCount": 32,
+      "respondingEmployees": 32,
+      "responses": 1597,
+      "scoreSum": 14748.0,
+      "average": 9.23
     }
   ],
   "showrooms": {
