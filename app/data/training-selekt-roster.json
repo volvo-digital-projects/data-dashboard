@@ -66,6 +66,14 @@
       "hireDate": "2026-05-06"
     },
     {
+      "key": "selekt:에이치:대전 Selekt:한필성:2026-11-16",
+      "dealer": "에이치",
+      "showroom": "대전 Selekt",
+      "name": "한필성",
+      "role": "SELEKT 영업직원",
+      "hireDate": "2026-11-16"
+    },
+    {
       "key": "selekt:에이치:수원 Selekt:김태형:2021-10-12",
       "dealer": "에이치",
       "showroom": "수원 Selekt",
