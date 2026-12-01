@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-01T01:53:14.551837+00:00",
+  "checkedAt": "2026-12-01T05:59:17.412913+00:00",
   "method": "YouTube Data API v3 · 채널 전체 공개 댓글·답글 순회 · 운영자 전화번호 홍보 제외 · 부정 표현은 문맥 검토 대기",
   "channels": {
     "UCcV36lNLeotgr02P605R2yA": {
@@ -4112,7 +4112,7 @@
       "excludedOwnerPromotions": 43
     },
     "UCq4Nmcrr-dEmZqT-NhbSdpQ": {
-      "total": 178,
+      "total": 180,
       "videos": 35,
       "completeVideos": 35,
       "partialVideos": 0,
@@ -4120,11 +4120,20 @@
       "counts": {
         "positive": 12,
         "suggestion": 0,
-        "other": 107,
+        "other": 108,
         "review": 3,
-        "owner": 56
+        "owner": 57
       },
       "entries": [
+        {
+          "id": "UgxKAoY-Vi7q_Pwk92d4AaABAg",
+          "category": "other",
+          "topic": "중립·기타",
+          "summary": "긍정·개선 방향을 단정할 수 없는 질문 또는 기타 의견입니다.",
+          "videoId": "mK70GE27his",
+          "kind": "video",
+          "url": "https://www.youtube.com/watch?v=mK70GE27his&lc=UgxKAoY-Vi7q_Pwk92d4AaABAg"
+        },
         {
           "id": "UgykWvVBDLwMtDPlz0l4AaABAg",
           "category": "other",
@@ -4133,6 +4142,15 @@
           "videoId": "Fm-z9BiIrzw",
           "kind": "video",
           "url": "https://www.youtube.com/watch?v=Fm-z9BiIrzw&lc=UgykWvVBDLwMtDPlz0l4AaABAg"
+        },
+        {
+          "id": "UgykWvVBDLwMtDPlz0l4AaABAg.Ad_rKSJLi7yAdrhvaEnkDF",
+          "category": "owner",
+          "topic": "운영자 답글",
+          "summary": "채널 운영자 답글로 의견 분석에서 분리했습니다.",
+          "videoId": "Fm-z9BiIrzw",
+          "kind": "video",
+          "url": "https://www.youtube.com/watch?v=Fm-z9BiIrzw&lc=UgykWvVBDLwMtDPlz0l4AaABAg.Ad_rKSJLi7yAdrhvaEnkDF"
         },
         {
           "id": "Ugxa8PJWmvzKVG-LjrJ4AaABAg",
@@ -5730,13 +5748,13 @@
       ],
       "coverage": [
         {
-          "id": "Fm-z9BiIrzw",
+          "id": "mK70GE27his",
           "kind": "video",
           "status": "complete",
           "reported": null
         },
         {
-          "id": "mK70GE27his",
+          "id": "Fm-z9BiIrzw",
           "kind": "video",
           "status": "complete",
           "reported": null
