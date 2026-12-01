@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-01T07:47:55+09:00",
+  "updatedAt": "2026-12-01T10:47:40+09:00",
   "sourcePolicy": "7개 공식 딜러사 세일즈 컨설턴트 페이지의 전시장·이름 정확 일치",
   "showroomCount": 39,
-  "consultantCount": 359,
+  "consultantCount": 357,
   "showrooms": {
     "6KR342": {
       "dealer": "에이치모터스",
@@ -632,9 +632,6 @@
         "박형진": {
           "image": "/staff-profiles/aju/mokdong/consultant-be57b0445cf9.webp"
         },
-        "신승희": {
-          "image": "/staff-profiles/aju/mokdong/consultant-d4040318fc06.webp"
-        },
         "이재석": {
           "image": "/staff-profiles/aju/mokdong/consultant-4c15f23c6b9b.webp"
         },
@@ -643,9 +640,6 @@
         },
         "정나누리": {
           "image": "/staff-profiles/aju/mokdong/consultant-a4f0ff639660.webp"
-        },
-        "천명현": {
-          "image": "/staff-profiles/aju/mokdong/consultant-6f85b8d925f9.webp"
         }
       }
     },
