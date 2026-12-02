@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-02T06:03:19.124985+00:00",
+  "checkedAt": "2026-12-02T23:55:41.884811+00:00",
   "method": "YouTube Data API v3 · 채널 전체 공개 댓글·답글 순회 · 운영자 전화번호 홍보 제외 · 부정 표현은 문맥 검토 대기",
   "channels": {
     "UCcV36lNLeotgr02P605R2yA": {
@@ -21618,7 +21618,7 @@
       "excludedOwnerPromotions": 12
     },
     "UCUGnMnHdpXTdEI_j8-Vk7Eg": {
-      "total": 949,
+      "total": 952,
       "videos": 106,
       "completeVideos": 106,
       "partialVideos": 0,
@@ -21628,7 +21628,7 @@
         "suggestion": 0,
         "other": 553,
         "review": 35,
-        "owner": 257
+        "owner": 260
       },
       "entries": [
         {
@@ -21641,6 +21641,15 @@
           "url": "https://www.youtube.com/watch?v=N_GhqEhjaYI&lc=Ugz0LRjcs6lHGi-o_dx4AaABAg"
         },
         {
+          "id": "Ugz0LRjcs6lHGi-o_dx4AaABAg.AdtfsEu99dJAduWVzzpjAB",
+          "category": "owner",
+          "topic": "운영자 답글",
+          "summary": "채널 운영자 답글로 의견 분석에서 분리했습니다.",
+          "videoId": "N_GhqEhjaYI",
+          "kind": "video",
+          "url": "https://www.youtube.com/watch?v=N_GhqEhjaYI&lc=Ugz0LRjcs6lHGi-o_dx4AaABAg.AdtfsEu99dJAduWVzzpjAB"
+        },
+        {
           "id": "UgzrOTkBzY8Oc_ePRdp4AaABAg",
           "category": "other",
           "topic": "중립·기타",
@@ -21648,6 +21657,15 @@
           "videoId": "N_GhqEhjaYI",
           "kind": "video",
           "url": "https://www.youtube.com/watch?v=N_GhqEhjaYI&lc=UgzrOTkBzY8Oc_ePRdp4AaABAg"
+        },
+        {
+          "id": "UgzrOTkBzY8Oc_ePRdp4AaABAg.AdsU0tqzdX2AduWS-ALomK",
+          "category": "owner",
+          "topic": "운영자 답글",
+          "summary": "채널 운영자 답글로 의견 분석에서 분리했습니다.",
+          "videoId": "N_GhqEhjaYI",
+          "kind": "video",
+          "url": "https://www.youtube.com/watch?v=N_GhqEhjaYI&lc=UgzrOTkBzY8Oc_ePRdp4AaABAg.AdsU0tqzdX2AduWS-ALomK"
         },
         {
           "id": "UgwzmnZ4GTsse8mokBl4AaABAg",
@@ -21747,6 +21765,15 @@
           "videoId": "N_GhqEhjaYI",
           "kind": "video",
           "url": "https://www.youtube.com/watch?v=N_GhqEhjaYI&lc=UgxduG3BUciOJgVsfJF4AaABAg"
+        },
+        {
+          "id": "UgxduG3BUciOJgVsfJF4AaABAg.AdhUz-SQNy4AduWTz_MiAh",
+          "category": "owner",
+          "topic": "운영자 답글",
+          "summary": "채널 운영자 답글로 의견 분석에서 분리했습니다.",
+          "videoId": "N_GhqEhjaYI",
+          "kind": "video",
+          "url": "https://www.youtube.com/watch?v=N_GhqEhjaYI&lc=UgxduG3BUciOJgVsfJF4AaABAg.AdhUz-SQNy4AduWTz_MiAh"
         },
         {
           "id": "UgwpW_OJjoHOh2fRmax4AaABAg",
