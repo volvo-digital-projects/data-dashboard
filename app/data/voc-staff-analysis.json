@@ -3,7 +3,7 @@
     "workbook": "voc회신건수.xlsx",
     "vocThrough": "2026-11-10",
     "rosterCheckedAt": "2026-12-03",
-    "rosterSyncedAt": "2026-12-03T08:48:31+09:00",
+    "rosterSyncedAt": "2026-12-03T10:48:39+09:00",
     "rosterSource": "Volvo Car Korea Sales DMS",
     "rosterRule": "퇴사일자 공란 재직자 · 39개 전시장 · 영업직원/영업팀장 · 직원권한 우선",
     "rosterUpdateSchedule": "매일 06:00·10:00·14:00·18:00 KST",
@@ -1059,6 +1059,20 @@
           ],
           "latestResponseDate": "2026-10-17",
           "staffCdsid": "J-KIM59"
+        },
+        {
+          "years": {},
+          "commentResponses": 0,
+          "strengthKeywords": [],
+          "improvementKeywords": [],
+          "name": "박제영",
+          "role": "영업직원",
+          "jobTitle": "매니저",
+          "hireDate": "2026-10-12",
+          "tenureMonths": 1,
+          "tenureBucket": "under-3m",
+          "tenureBucketLabel": "3개월 이내",
+          "staffCdsid": "J-PARK94"
         },
         {
           "name": "박형관",
