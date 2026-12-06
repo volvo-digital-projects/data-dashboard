@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-06T08:24:54.642597+00:00",
+  "checkedAt": "2026-12-06T10:24:40.431888+00:00",
   "method": "YouTube Data API v3 · 채널 전체 공개 댓글·답글 순회 · 운영자 전화번호 홍보 제외 · 부정 표현은 문맥 검토 대기",
   "channels": {
     "UCcV36lNLeotgr02P605R2yA": {
@@ -10913,19 +10913,28 @@
       "excludedOwnerPromotions": 47
     },
     "UCk1BctjD6nPVTIEA52FACcw": {
-      "total": 1016,
+      "total": 1017,
       "videos": 53,
       "completeVideos": 53,
       "partialVideos": 0,
       "unavailableVideos": 0,
       "counts": {
-        "positive": 34,
+        "positive": 35,
         "suggestion": 0,
         "other": 531,
         "review": 39,
         "owner": 412
       },
       "entries": [
+        {
+          "id": "UgyplDGlAPZyR8OZ87J4AaABAg",
+          "category": "positive",
+          "topic": "설명·정보 전달",
+          "summary": "관련 긍정 표현을 자동 탐지했습니다. 직원 능력 판정은 아닙니다.",
+          "videoId": "zmdtSm_1uKw",
+          "kind": "video",
+          "url": "https://www.youtube.com/watch?v=zmdtSm_1uKw&lc=UgyplDGlAPZyR8OZ87J4AaABAg"
+        },
         {
           "id": "Ugx6jYnEsLXifVxbwb94AaABAg",
           "category": "other",
