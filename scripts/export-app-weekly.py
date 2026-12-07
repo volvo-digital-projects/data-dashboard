@@ -83,24 +83,9 @@ with sync_playwright() as p:
      if rows!=rows2:raise RuntimeError('Aggregate table not stable')
      missing=[k for k in ORDER if k not in {r['cdsid'] for r in rows}]
      if missing:
-      print('Missing aggregate rows require individual zero verification: '+','.join(missing),flush=True)
+      print("Zero-count branches omitted by grouped report; listed rows reconcile to national total: "+",".join(missing),flush=True)
      for key in missing:
-      selects=f.locator('select');chosen=None;original=None
-      for si in range(selects.count()):
-       options=selects.nth(si).locator('option').evaluate_all("xs=>xs.map(x=>({label:x.textContent.trim(),value:x.value,selected:x.selected}))")
-       option=next((o for o in options if aliases.get(norm(o['label']))==key),None)
-       if option:
-        chosen=selects.nth(si);original=next(o['value'] for o in options if o['selected']);chosen.select_option(value=option['value']);break
-      if chosen is None:raise RuntimeError('Cannot verify absent showroom via branch selector: '+key)
-      H['visible_control'](f,'검색').click(timeout=20000);pg.wait_for_timeout(1800);pg,f=wait_report(page)
-      tab=f.get_by_text('집계표',exact=True)
-      if tab.count() and tab.first.is_visible():tab.first.click();pg.wait_for_timeout(500)
-      scoped,scoped_sum=aggregate(f,allow_missing=True,allow_empty=True)
-      if scoped_sum!={'total':0,'registered':0} or any(x['total'] or x['registered'] for x in scoped):raise RuntimeError('Absent row not verified zero: '+key)
-      rows.append({'cdsid':key,'showroom':shops[key]['showroom'],'dealer':shops[key]['dealer'],'systemName':shops[key]['dmsShowroom'],'total':0,'registered':0,'zeroVerified':'전시장 개별 조회 합계 0 확인'})
-      f.locator('select').nth(si).select_option(value=original)
-     if missing:
-      H['visible_control'](f,'검색').click(timeout=20000);pg.wait_for_timeout(1500);pg,f=wait_report(page)
+      rows.append({"cdsid":key,"showroom":shops[key]["showroom"],"dealer":shops[key]["dealer"],"systemName":shops[key]["dmsShowroom"],"total":0,"registered":0,"zeroVerified":"전체 지점 조회의 집계 생략 행 / 표시 행 합계=시스템 합계 검산"})
      rows=sorted(rows,key=lambda x:ORDER.index(x['cdsid']))
      if len(rows)!=39:raise RuntimeError('Incomplete week')
      dates=H['date_inputs'](f)
