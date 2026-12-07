@@ -3,7 +3,7 @@
     "workbook": "voc회신건수.xlsx",
     "vocThrough": "2026-11-10",
     "rosterCheckedAt": "2026-12-07",
-    "rosterSyncedAt": "2026-12-07T08:01:08+09:00",
+    "rosterSyncedAt": "2026-12-07T11:01:02+09:00",
     "rosterSource": "Volvo Car Korea Sales DMS",
     "rosterRule": "퇴사일자 공란 재직자 · 39개 전시장 · 영업직원/영업팀장 · 직원권한 우선",
     "rosterUpdateSchedule": "매일 06:00·10:00·14:00·18:00 KST",
@@ -3335,59 +3335,6 @@
           "staffCdsid": "P-A707"
         },
         {
-          "name": "신승희",
-          "role": "영업직원",
-          "jobTitle": "매니저",
-          "hireDate": "2025-03-04",
-          "tenureMonths": 21,
-          "tenureBucket": "1-3y",
-          "tenureBucketLabel": "1~3년",
-          "years": {
-            "2025": {
-              "responses": 4,
-              "scoreSum": 36.0,
-              "sent": 6
-            },
-            "2026": {
-              "responses": 10,
-              "scoreSum": 95.0,
-              "sent": 59,
-              "rateResponses": 10
-            }
-          },
-          "commentResponses": 10,
-          "strengthKeywords": [
-            {
-              "label": "친절·정중 응대",
-              "mentions": 7
-            },
-            {
-              "label": "전문지식·정확성",
-              "mentions": 3
-            },
-            {
-              "label": "상세·꼼꼼한 설명",
-              "mentions": 2
-            },
-            {
-              "label": "시승·차량체험 지원",
-              "mentions": 2
-            },
-            {
-              "label": "성실한 답변",
-              "mentions": 1
-            }
-          ],
-          "improvementKeywords": [
-            {
-              "label": "상담자료 활용미흡",
-              "mentions": 1
-            }
-          ],
-          "latestResponseDate": "2026-11-07",
-          "staffCdsid": "S-SHIN7"
-        },
-        {
           "name": "이재석",
           "role": "영업직원",
           "jobTitle": "매니저",
@@ -3885,6 +3832,60 @@
           "tenureBucketLabel": "3개월 이내",
           "latestResponseDate": "2026-09-19",
           "archivedAt": "2026-11-06",
+          "archiveReason": "Sales-DMS 현재 명단 제외"
+        },
+        {
+          "name": "신승희",
+          "role": "영업직원",
+          "jobTitle": "매니저",
+          "hireDate": "2025-03-04",
+          "tenureMonths": 21,
+          "tenureBucket": "1-3y",
+          "tenureBucketLabel": "1~3년",
+          "years": {
+            "2025": {
+              "responses": 4,
+              "scoreSum": 36.0,
+              "sent": 6
+            },
+            "2026": {
+              "responses": 10,
+              "scoreSum": 95.0,
+              "sent": 59,
+              "rateResponses": 10
+            }
+          },
+          "commentResponses": 10,
+          "strengthKeywords": [
+            {
+              "label": "친절·정중 응대",
+              "mentions": 7
+            },
+            {
+              "label": "전문지식·정확성",
+              "mentions": 3
+            },
+            {
+              "label": "상세·꼼꼼한 설명",
+              "mentions": 2
+            },
+            {
+              "label": "시승·차량체험 지원",
+              "mentions": 2
+            },
+            {
+              "label": "성실한 답변",
+              "mentions": 1
+            }
+          ],
+          "improvementKeywords": [
+            {
+              "label": "상담자료 활용미흡",
+              "mentions": 1
+            }
+          ],
+          "latestResponseDate": "2026-11-07",
+          "archivedAt": "2026-12-07",
           "archiveReason": "Sales-DMS 현재 명단 제외"
         },
         {
