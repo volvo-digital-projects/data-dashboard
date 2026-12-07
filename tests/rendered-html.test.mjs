@@ -4395,7 +4395,25 @@ test("ships Google Sheet weekly VOC, CX, and lazy detail series", async () => {
 
   assert.equal(weekly.meta.workbookUrl, undefined);
   assert.ok(weekly.meta.vocLatestWeek >= 37);
-  assert.equal(weekly.meta.cxLatestWeek, 39);
+  const lastFiniteWeek = (series) => series.reduce(
+    (latest, value, index) => Number.isFinite(value) ? index + 1 : latest,
+    0,
+  );
+  const componentLatestWeek = (key) => {
+    const component = details.cx.components.find((item) => item.key === key);
+    assert.ok(component, `Missing CX component: ${key}`);
+    const storeSeries = Object.values(component.byCdsid);
+    assert.equal(storeSeries.length, 39);
+    const completeStoreWeek = Array.from({ length: 52 }, (_, index) => index)
+      .reduce((latest, index) => storeSeries.every((series) => Number.isFinite(series[index])) ? index + 1 : latest, 0);
+    return Math.max(lastFiniteWeek(component.average), completeStoreWeek);
+  };
+  const expectedCxLatestWeek = Math.min(
+    ...["delivery", "testDrive", "emergency", "app"].map(componentLatestWeek),
+  );
+  assert.ok(expectedCxLatestWeek >= 39 && expectedCxLatestWeek <= 52);
+  assert.equal(weekly.meta.cxLatestWeek, expectedCxLatestWeek);
+  assert.equal(lastFiniteWeek(weekly.cx.average), expectedCxLatestWeek);
   assert.equal(weekly.meta.v3sClosedQuarter, 3);
   const vocQuarterSeries = Object.values(weekly.voc.quarters.byCdsid);
   assert.equal(vocQuarterSeries.length, 39);
