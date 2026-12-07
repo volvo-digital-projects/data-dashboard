@@ -3,7 +3,7 @@
     "workbook": "voc회신건수.xlsx",
     "vocThrough": "2026-11-10",
     "rosterCheckedAt": "2026-12-07",
-    "rosterSyncedAt": "2026-12-07T15:01:03+09:00",
+    "rosterSyncedAt": "2026-12-07T18:11:03+09:00",
     "rosterSource": "Volvo Car Korea Sales DMS",
     "rosterRule": "퇴사일자 공란 재직자 · 39개 전시장 · 영업직원/영업팀장 · 직원권한 우선",
     "rosterUpdateSchedule": "매일 06:00·10:00·14:00·18:00 KST",
@@ -10804,6 +10804,20 @@
           "tenureBucket": "under-3m",
           "tenureBucketLabel": "3개월 이내",
           "staffCdsid": "Y-KIM72"
+        },
+        {
+          "years": {},
+          "commentResponses": 0,
+          "strengthKeywords": [],
+          "improvementKeywords": [],
+          "name": "박기현",
+          "role": "영업직원",
+          "jobTitle": "주임",
+          "hireDate": "2026-12-07",
+          "tenureMonths": 0,
+          "tenureBucket": "under-3m",
+          "tenureBucketLabel": "3개월 이내",
+          "staffCdsid": "K-PARK15"
         },
         {
           "name": "박영환",
