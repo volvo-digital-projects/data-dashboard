@@ -455,10 +455,15 @@ test("shows every creator metric together with detail collapsed by default", asy
   rows.forEach((row,index)=>assert.ok(row.includes(sortedNames[index]), "default subscriber descending order"));
   for (const person of roster.creators) {
     const row = rows.find(row => row.includes(`<strong>${person.name}`));
-    const years = voc.showrooms[person.cdsid].employees.find(employee => employee.name === person.name).years;
+    // The reviewed creator list can outlive a current DMS roster entry.
+    // Match only the same showroom; never substitute another employee's history.
+    const employees = voc.showrooms[person.cdsid]?.employees.filter(employee => employee.name === person.name) ?? [];
+    assert.ok(employees.length <= 1, "VOC showroom/name join must be unambiguous");
+    const years = employees[0]?.years ?? {};
     const totals = Object.values(years).reduce((sum, year) => ({responses:sum.responses+year.responses, score:sum.score+year.scoreSum}), {responses:0,score:0});
     const score = totals.responses ? (totals.score / totals.responses).toFixed(1) : "—";
     assert.ok(row.includes(`<td class="yt-cell-voc"><strong>${score}<i>점</i></strong>`), person.name);
+    if (!totals.responses) assert.ok(row.includes("회신 없음"), "missing VOC history is shown explicitly");
   }
   assert.doesNotMatch(html, /class="yt-inline-detail"/);
   assert.doesNotMatch(table, /yt-person-results|yt-score/);
