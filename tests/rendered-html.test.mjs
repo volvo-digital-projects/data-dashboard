@@ -3077,10 +3077,16 @@ test("shows Q1-Q4 badges and available quarter values in the analysis summary ca
     visibleHtml,
     /class="analysis-quarter-values"[^>]*><span><b>Q1<\/b><strong>93\.1<\/strong><\/span><span><b>Q2<\/b><strong>87\.5<\/strong><\/span><span><b>Q3<\/b><strong>\d+\.\d<\/strong><\/span><span class="current"><b>Q4<\/b><strong>―<\/strong><\/span>/,
   );
-  assert.match(
-    visibleHtml,
-    /class="analysis-quarter-values"[^>]*><span><b>Q1<\/b><strong>100<\/strong><\/span><span><b>Q2<\/b><strong>100<\/strong><\/span><span><b>Q3<\/b><strong>\d+(?:\.\d+)?<\/strong><\/span><span class="current"><b>Q4<\/b><strong>―<\/strong><\/span>/,
-  );
+  const weekly = JSON.parse(await readFile(new URL("../app/data/weekly.json", import.meta.url), "utf8"));
+  const happyCallQuarters = weekly.happyCall.newCar.quarters.byCdsid["6KR6834"];
+  assert.equal(happyCallQuarters.length, 4);
+  const happyCallQuarterHtml = happyCallQuarters.map((value, index) => {
+    const score = typeof value === "number"
+      ? Math.abs(value - 100) < Number.EPSILON ? "100" : value.toFixed(1)
+      : "―";
+    return `<span${index === 3 ? ' class="current"' : ""}><b>Q${index + 1}</b><strong>${score}</strong></span>`;
+  }).join("");
+  assert.ok(visibleHtml.includes(happyCallQuarterHtml), "happy-call quarters display available workbook values, including Q4");
   assert.match(
     visibleHtml,
     /분기별 합산점수 평균[\s\S]*?class="analysis-quarter-values"[^>]*><span><b>Q1<\/b><strong>193\.1<\/strong><\/span><span><b>Q2<\/b><strong>187\.5<\/strong><\/span><span><b>Q3<\/b><strong>\d+\.\d<\/strong><\/span><span class="current"><b>Q4<\/b><strong>―<\/strong><\/span>/,
