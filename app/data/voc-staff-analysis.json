@@ -2,15 +2,15 @@
   "source": {
     "workbook": "voc회신건수.xlsx",
     "vocThrough": "2026-11-10",
-    "rosterCheckedAt": "2026-12-07",
-    "rosterSyncedAt": "2026-12-07T18:11:03+09:00",
+    "rosterCheckedAt": "2026-12-08",
+    "rosterSyncedAt": "2026-12-08T08:02:48+09:00",
     "rosterSource": "Volvo Car Korea Sales DMS",
     "rosterRule": "퇴사일자 공란 재직자 · 39개 전시장 · 영업직원/영업팀장 · 직원권한 우선",
     "rosterUpdateSchedule": "매일 06:00·10:00·14:00·18:00 KST",
     "historyRange": "2023-2026 YTD",
     "jobTitleSourceWorkbook": "Sales-DMS 직원등록",
     "jobTitleSourceSheet": "Sales-DMS 직원등록",
-    "jobTitleSourceDate": "2026-12-07",
+    "jobTitleSourceDate": "2026-12-08",
     "sentWorkbook": "VOC발신건수.xlsx",
     "sentThrough": "2026-11-10",
     "latestResponseThrough": "2026-11-10",
@@ -6741,7 +6741,7 @@
           "role": "영업직원",
           "jobTitle": "대리",
           "hireDate": "2024-04-08",
-          "tenureMonths": 31,
+          "tenureMonths": 32,
           "tenureBucket": "1-3y",
           "tenureBucketLabel": "1~3년",
           "years": {
@@ -7662,7 +7662,7 @@
           "role": "영업직원",
           "jobTitle": "과장",
           "hireDate": "2026-06-08",
-          "tenureMonths": 5,
+          "tenureMonths": 6,
           "tenureBucket": "under-1y",
           "tenureBucketLabel": "1년 이내",
           "years": {
@@ -8974,7 +8974,7 @@
           "role": "영업팀장",
           "jobTitle": "팀장",
           "hireDate": "2024-04-08",
-          "tenureMonths": 31,
+          "tenureMonths": 32,
           "tenureBucket": "1-3y",
           "tenureBucketLabel": "1~3년",
           "years": {
@@ -12671,7 +12671,7 @@
           "role": "영업팀장",
           "jobTitle": "팀장",
           "hireDate": "2021-03-08",
-          "tenureMonths": 68,
+          "tenureMonths": 69,
           "tenureBucket": "5-10y",
           "tenureBucketLabel": "5~10년",
           "years": {
@@ -13448,7 +13448,7 @@
           "role": "영업직원",
           "jobTitle": "과장",
           "hireDate": "2018-03-08",
-          "tenureMonths": 104,
+          "tenureMonths": 105,
           "tenureBucket": "5-10y",
           "tenureBucketLabel": "5~10년",
           "years": {
@@ -13850,7 +13850,7 @@
           "role": "영업직원",
           "jobTitle": "부장",
           "hireDate": "2012-11-08",
-          "tenureMonths": 168,
+          "tenureMonths": 169,
           "tenureBucket": "over-10y",
           "tenureBucketLabel": "10년 이상",
           "years": {
@@ -16169,7 +16169,7 @@
           "role": "영업직원",
           "jobTitle": "대리",
           "hireDate": "2024-05-08",
-          "tenureMonths": 30,
+          "tenureMonths": 31,
           "tenureBucket": "1-3y",
           "tenureBucketLabel": "1~3년",
           "years": {
@@ -28526,7 +28526,7 @@
           "role": "영업직원",
           "jobTitle": "차장",
           "hireDate": "2016-08-08",
-          "tenureMonths": 123,
+          "tenureMonths": 124,
           "tenureBucket": "over-10y",
           "tenureBucketLabel": "10년 이상",
           "years": {
@@ -30158,7 +30158,7 @@
           "role": "영업팀장",
           "jobTitle": "팀장",
           "hireDate": "2018-05-08",
-          "tenureMonths": 102,
+          "tenureMonths": 103,
           "tenureBucket": "5-10y",
           "tenureBucketLabel": "5~10년",
           "years": {
