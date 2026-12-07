@@ -451,6 +451,7 @@ test("shows every creator metric together with detail collapsed by default", asy
   const roster = JSON.parse(await readFile(new URL("../app/data/youtube-creators.json", import.meta.url), "utf8"));
   const voc = JSON.parse(await readFile(new URL("../app/data/voc-staff-analysis.json", import.meta.url), "utf8"));
   const rows = [...table.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/g)].map(match => match[1]).filter(row => row.includes('scope="row"'));
+  const sales = JSON.parse(await readFile(new URL("../app/data/sales-activity-analysis.json", import.meta.url), "utf8"));
   const sortedNames = [...roster.creators].sort((a,b)=>(roster.channels.find(c=>c.id===b.channelId).subscribers ?? -1)-(roster.channels.find(c=>c.id===a.channelId).subscribers ?? -1)).map(person=>person.name);
   rows.forEach((row,index)=>assert.ok(row.includes(sortedNames[index]), "default subscriber descending order"));
   for (const person of roster.creators) {
@@ -464,6 +465,9 @@ test("shows every creator metric together with detail collapsed by default", asy
     const score = totals.responses ? (totals.score / totals.responses).toFixed(1) : "—";
     assert.ok(row.includes(`<td class="yt-cell-voc"><strong>${score}<i>점</i></strong>`), person.name);
     if (!totals.responses) assert.ok(row.includes("회신 없음"), "missing VOC history is shown explicitly");
+    const staffSales = sales.showrooms[person.cdsid]?.staff.filter(employee => employee.name === person.name) ?? [];
+    assert.ok(staffSales.length <= 1, "sales showroom/name join must be unambiguous");
+    if (!staffSales.length) assert.ok(row.includes('<td class="yt-cell-sales"><strong>—<i>대</i></strong>'), "missing sales is not displayed as zero");
   }
   assert.doesNotMatch(html, /class="yt-inline-detail"/);
   assert.doesNotMatch(table, /yt-person-results|yt-score/);
