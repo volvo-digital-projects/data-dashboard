@@ -3,7 +3,7 @@
     "activityAsOf": "2026-09-07",
     "activityPeriod": "2026-01-01~2026-09-07",
     "salesAsOf": "2026-12-07",
-    "salesSyncedAt": "2026-12-07T11:39:36+09:00",
+    "salesSyncedAt": "2026-12-07T15:08:06+09:00",
     "salesPeriod": "2026-01-01~2026-12-07",
     "privacy": "고객명은 연결 과정에서만 사용하고 결과에는 저장하지 않음",
     "activityJoin": "현재 직원명이 전국 재직자 명단에서 유일한 경우만 연결",
@@ -12645,48 +12645,6 @@
           }
         },
         {
-          "name": "송찬우",
-          "activityStatus": "missing",
-          "lastActivityDate": null,
-          "activityEvents": {
-            "consultation": 0,
-            "testDrive": 0,
-            "contract": 0
-          },
-          "customers": {
-            "consultation": 0,
-            "testDrive": 0,
-            "contract": 0
-          },
-          "transitions": {
-            "consultationToTestDrive": 0,
-            "testDriveToContract": 0,
-            "contractToDelivered": 0
-          },
-          "deliveredSales": 30,
-          "deliveredCustomers": 30,
-          "monthlyDeliveredSales": [
-            3,
-            1,
-            2,
-            6,
-            1,
-            6,
-            0,
-            0,
-            1,
-            5,
-            5,
-            0
-          ],
-          "segmentSales": {
-            "30": 14,
-            "40": 4,
-            "60": 7,
-            "90": 5
-          }
-        },
-        {
           "name": "안영민",
           "activityStatus": "missing",
           "lastActivityDate": null,
@@ -13108,31 +13066,31 @@
         }
       ],
       "summary": {
-        "staffCount": 13,
+        "staffCount": 12,
         "activityStaffCount": 0,
         "consultationCustomers": 0,
         "testDriveCustomers": 0,
         "contractCustomers": 0,
-        "deliveredSales": 363,
+        "deliveredSales": 333,
         "monthlyDeliveredSales": [
+          21,
+          34,
+          31,
           24,
-          35,
-          33,
-          30,
-          30,
-          46,
+          29,
+          40,
           22,
           14,
-          40,
-          50,
-          37,
+          39,
+          45,
+          32,
           2
         ],
         "segmentSales": {
-          "30": 91,
-          "40": 42,
-          "60": 108,
-          "90": 122
+          "30": 77,
+          "40": 38,
+          "60": 101,
+          "90": 117
         }
       }
     },
