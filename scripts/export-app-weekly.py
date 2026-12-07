@@ -28,7 +28,7 @@ def number(s):
  s=re.sub(r'[,\s명]','',s)
  if not re.fullmatch(r'\d+',s):raise RuntimeError('Non-numeric aggregate count')
  return int(s)
-def aggregate(frame,allow_missing=False):
+def aggregate(frame,allow_missing=False,allow_empty=False):
  tables=frame.locator('table').evaluate_all("ts=>ts.map(t=>Array.from(t.rows).map(r=>Array.from(r.cells).map(c=>(c.innerText||'').trim())))")
  for rows in sorted(tables,key=len):
   hi=next((i for i,r in enumerate(rows) if len(r)==4 and '지점명' in r and any('고객' in x and 'Total' in x for x in r) and '앱 가입 고객 수' in r),None)
@@ -45,6 +45,11 @@ def aggregate(frame,allow_missing=False):
    total,registered=number(r[ti]),number(r[ai])
    if registered>total:raise RuntimeError('Registered exceeds total: '+key)
    out[key]={'cdsid':key,'showroom':shops[key]['showroom'],'dealer':shops[key]['dealer'],'systemName':label,'total':total,'registered':registered}
+  if not out and sums is None and allow_empty:
+   empty_text=' '.join(' '.join(r) for r in rows[hi+1:])
+   if re.search(r'없|no\s*(?:data|record)|not\s*found',empty_text,re.I):
+    sums={'total':0,'registered':0}
+   else:raise RuntimeError('Scoped empty table without explicit no-data message: '+repr(empty_text[:160]))
   if (not allow_missing and set(out)!=set(ORDER)) or sums is None:raise RuntimeError('Expected 39 showrooms plus national total; missing='+','.join(k for k in ORDER if k not in out)+'; sum_present='+str(sums is not None))
   if sum(x['total'] for x in out.values())!=sums['total'] or sum(x['registered'] for x in out.values())!=sums['registered']:raise RuntimeError('National total reconciliation failed')
   return [out[k] for k in ORDER if k in out],sums
@@ -90,7 +95,7 @@ with sync_playwright() as p:
       H['visible_control'](f,'검색').click(timeout=20000);pg.wait_for_timeout(1800);pg,f=wait_report(page)
       tab=f.get_by_text('집계표',exact=True)
       if tab.count() and tab.first.is_visible():tab.first.click();pg.wait_for_timeout(500)
-      scoped,scoped_sum=aggregate(f,allow_missing=True)
+      scoped,scoped_sum=aggregate(f,allow_missing=True,allow_empty=True)
       if scoped_sum!={'total':0,'registered':0} or any(x['total'] or x['registered'] for x in scoped):raise RuntimeError('Absent row not verified zero: '+key)
       rows.append({'cdsid':key,'showroom':shops[key]['showroom'],'dealer':shops[key]['dealer'],'systemName':shops[key]['dmsShowroom'],'total':0,'registered':0,'zeroVerified':'전시장 개별 조회 합계 0 확인'})
       f.locator('select').nth(si).select_option(value=original)
