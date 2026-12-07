@@ -3,7 +3,7 @@
     "workbook": "voc회신건수.xlsx",
     "vocThrough": "2026-11-10",
     "rosterCheckedAt": "2026-12-07",
-    "rosterSyncedAt": "2026-12-07T11:01:02+09:00",
+    "rosterSyncedAt": "2026-12-07T15:01:03+09:00",
     "rosterSource": "Volvo Car Korea Sales DMS",
     "rosterRule": "퇴사일자 공란 재직자 · 39개 전시장 · 영업직원/영업팀장 · 직원권한 우선",
     "rosterUpdateSchedule": "매일 06:00·10:00·14:00·18:00 KST",
@@ -24408,105 +24408,6 @@
           "staffCdsid": "H-KIM50"
         },
         {
-          "name": "송찬우",
-          "role": "영업직원",
-          "jobTitle": "대리",
-          "hireDate": "2020-10-22",
-          "tenureMonths": 73,
-          "tenureBucket": "5-10y",
-          "tenureBucketLabel": "5~10년",
-          "years": {
-            "2023": {
-              "responses": 18,
-              "scoreSum": 161.0,
-              "sent": 66
-            },
-            "2024": {
-              "responses": 11,
-              "scoreSum": 104.0,
-              "sent": 78
-            },
-            "2025": {
-              "responses": 4,
-              "scoreSum": 38.0,
-              "sent": 14
-            },
-            "2026": {
-              "responses": 6,
-              "scoreSum": 58.0,
-              "sent": 43,
-              "rateResponses": 6
-            }
-          },
-          "commentResponses": 37,
-          "strengthKeywords": [
-            {
-              "label": "친절·정중 응대",
-              "mentions": 18
-            },
-            {
-              "label": "상세·꼼꼼한 설명",
-              "mentions": 16
-            },
-            {
-              "label": "비교·장단점 안내",
-              "mentions": 11
-            },
-            {
-              "label": "적극적 응대",
-              "mentions": 7
-            },
-            {
-              "label": "전문지식·정확성",
-              "mentions": 7
-            },
-            {
-              "label": "성실한 답변",
-              "mentions": 6
-            },
-            {
-              "label": "시승·차량체험 지원",
-              "mentions": 5
-            },
-            {
-              "label": "신뢰·솔직한 상담",
-              "mentions": 4
-            },
-            {
-              "label": "신속한 응답",
-              "mentions": 4
-            },
-            {
-              "label": "이해하기 쉬운 설명",
-              "mentions": 3
-            },
-            {
-              "label": "편안한 상담",
-              "mentions": 3
-            },
-            {
-              "label": "구매결정 지원",
-              "mentions": 2
-            },
-            {
-              "label": "맞춤형 설명",
-              "mentions": 1
-            }
-          ],
-          "improvementKeywords": [
-            {
-              "label": "전시차량 다양화 필요",
-              "mentions": 2
-            },
-            {
-              "label": "구체적 설명 부족",
-              "mentions": 1
-            }
-          ],
-          "latestResponseDate": "2026-11-07",
-          "staffCdsid": "C-SONG15"
-        },
-        {
           "name": "안영민",
           "role": "영업직원",
           "jobTitle": "과장",
@@ -25347,6 +25248,106 @@
         }
       ],
       "formerEmployees": [
+        {
+          "name": "송찬우",
+          "role": "영업직원",
+          "jobTitle": "대리",
+          "hireDate": "2020-10-22",
+          "tenureMonths": 73,
+          "tenureBucket": "5-10y",
+          "tenureBucketLabel": "5~10년",
+          "years": {
+            "2023": {
+              "responses": 18,
+              "scoreSum": 161.0,
+              "sent": 66
+            },
+            "2024": {
+              "responses": 11,
+              "scoreSum": 104.0,
+              "sent": 78
+            },
+            "2025": {
+              "responses": 4,
+              "scoreSum": 38.0,
+              "sent": 14
+            },
+            "2026": {
+              "responses": 6,
+              "scoreSum": 58.0,
+              "sent": 43,
+              "rateResponses": 6
+            }
+          },
+          "commentResponses": 37,
+          "strengthKeywords": [
+            {
+              "label": "친절·정중 응대",
+              "mentions": 18
+            },
+            {
+              "label": "상세·꼼꼼한 설명",
+              "mentions": 16
+            },
+            {
+              "label": "비교·장단점 안내",
+              "mentions": 11
+            },
+            {
+              "label": "적극적 응대",
+              "mentions": 7
+            },
+            {
+              "label": "전문지식·정확성",
+              "mentions": 7
+            },
+            {
+              "label": "성실한 답변",
+              "mentions": 6
+            },
+            {
+              "label": "시승·차량체험 지원",
+              "mentions": 5
+            },
+            {
+              "label": "신뢰·솔직한 상담",
+              "mentions": 4
+            },
+            {
+              "label": "신속한 응답",
+              "mentions": 4
+            },
+            {
+              "label": "이해하기 쉬운 설명",
+              "mentions": 3
+            },
+            {
+              "label": "편안한 상담",
+              "mentions": 3
+            },
+            {
+              "label": "구매결정 지원",
+              "mentions": 2
+            },
+            {
+              "label": "맞춤형 설명",
+              "mentions": 1
+            }
+          ],
+          "improvementKeywords": [
+            {
+              "label": "전시차량 다양화 필요",
+              "mentions": 2
+            },
+            {
+              "label": "구체적 설명 부족",
+              "mentions": 1
+            }
+          ],
+          "latestResponseDate": "2026-11-07",
+          "archivedAt": "2026-12-07",
+          "archiveReason": "Sales-DMS 현재 명단 제외"
+        },
         {
           "name": "신동규",
           "role": "영업직원",
