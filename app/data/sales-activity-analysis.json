@@ -3,7 +3,7 @@
     "activityAsOf": "2026-09-07",
     "activityPeriod": "2026-01-01~2026-09-07",
     "salesAsOf": "2026-12-08",
-    "salesSyncedAt": "2026-12-08T11:12:48+09:00",
+    "salesSyncedAt": "2026-12-08T15:18:01+09:00",
     "salesPeriod": "2026-01-01~2026-12-08",
     "privacy": "고객명은 연결 과정에서만 사용하고 결과에는 저장하지 않음",
     "activityJoin": "현재 직원명이 전국 재직자 명단에서 유일한 경우만 연결",
@@ -2221,8 +2221,8 @@
             "testDriveToContract": 0,
             "contractToDelivered": 0
           },
-          "deliveredSales": 6,
-          "deliveredCustomers": 6,
+          "deliveredSales": 7,
+          "deliveredCustomers": 7,
           "monthlyDeliveredSales": [
             0,
             0,
@@ -2235,11 +2235,11 @@
             0,
             1,
             2,
-            0
+            1
           ],
           "segmentSales": {
             "30": 0,
-            "40": 1,
+            "40": 2,
             "60": 4,
             "90": 1
           }
@@ -2503,7 +2503,7 @@
         "consultationCustomers": 0,
         "testDriveCustomers": 0,
         "contractCustomers": 0,
-        "deliveredSales": 352,
+        "deliveredSales": 353,
         "monthlyDeliveredSales": [
           29,
           30,
@@ -2516,11 +2516,11 @@
           42,
           52,
           35,
-          0
+          1
         ],
         "segmentSales": {
           "30": 77,
-          "40": 35,
+          "40": 36,
           "60": 127,
           "90": 113
         }
