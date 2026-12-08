@@ -3,7 +3,7 @@
     "activityAsOf": "2026-09-07",
     "activityPeriod": "2026-01-01~2026-09-07",
     "salesAsOf": "2026-12-08",
-    "salesSyncedAt": "2026-12-08T08:11:23+09:00",
+    "salesSyncedAt": "2026-12-08T11:12:48+09:00",
     "salesPeriod": "2026-01-01~2026-12-08",
     "privacy": "고객명은 연결 과정에서만 사용하고 결과에는 저장하지 않음",
     "activityJoin": "현재 직원명이 전국 재직자 명단에서 유일한 경우만 연결",
@@ -2633,8 +2633,8 @@
             "testDriveToContract": 0,
             "contractToDelivered": 0
           },
-          "deliveredSales": 27,
-          "deliveredCustomers": 27,
+          "deliveredSales": 28,
+          "deliveredCustomers": 28,
           "monthlyDeliveredSales": [
             3,
             3,
@@ -2647,10 +2647,10 @@
             3,
             2,
             4,
-            0
+            1
           ],
           "segmentSales": {
-            "30": 9,
+            "30": 10,
             "40": 4,
             "60": 6,
             "90": 8
@@ -2915,7 +2915,7 @@
         "consultationCustomers": 0,
         "testDriveCustomers": 0,
         "contractCustomers": 0,
-        "deliveredSales": 289,
+        "deliveredSales": 290,
         "monthlyDeliveredSales": [
           31,
           25,
@@ -2928,10 +2928,10 @@
           25,
           33,
           32,
-          2
+          3
         ],
         "segmentSales": {
-          "30": 76,
+          "30": 77,
           "40": 27,
           "60": 92,
           "90": 94
@@ -4079,8 +4079,8 @@
             "testDriveToContract": 0,
             "contractToDelivered": 0
           },
-          "deliveredSales": 25,
-          "deliveredCustomers": 25,
+          "deliveredSales": 26,
+          "deliveredCustomers": 26,
           "monthlyDeliveredSales": [
             4,
             2,
@@ -4093,11 +4093,11 @@
             3,
             4,
             1,
-            0
+            1
           ],
           "segmentSales": {
             "30": 4,
-            "40": 4,
+            "40": 5,
             "60": 8,
             "90": 9
           }
@@ -4655,7 +4655,7 @@
         "consultationCustomers": 0,
         "testDriveCustomers": 0,
         "contractCustomers": 0,
-        "deliveredSales": 419,
+        "deliveredSales": 420,
         "monthlyDeliveredSales": [
           30,
           35,
@@ -4668,11 +4668,11 @@
           50,
           56,
           40,
-          2
+          3
         ],
         "segmentSales": {
           "30": 104,
-          "40": 39,
+          "40": 40,
           "60": 147,
           "90": 129
         }
@@ -6777,8 +6777,8 @@
             "testDriveToContract": 0,
             "contractToDelivered": 0
           },
-          "deliveredSales": 17,
-          "deliveredCustomers": 17,
+          "deliveredSales": 18,
+          "deliveredCustomers": 18,
           "monthlyDeliveredSales": [
             2,
             1,
@@ -6791,12 +6791,12 @@
             2,
             2,
             1,
-            0
+            1
           ],
           "segmentSales": {
             "30": 2,
             "40": 3,
-            "60": 6,
+            "60": 7,
             "90": 6
           }
         },
@@ -6975,7 +6975,7 @@
         "consultationCustomers": 119,
         "testDriveCustomers": 16,
         "contractCustomers": 17,
-        "deliveredSales": 363,
+        "deliveredSales": 364,
         "monthlyDeliveredSales": [
           29,
           26,
@@ -6988,12 +6988,12 @@
           34,
           53,
           36,
-          0
+          1
         ],
         "segmentSales": {
           "30": 92,
           "40": 41,
-          "60": 118,
+          "60": 119,
           "90": 112
         }
       }
@@ -8517,8 +8517,8 @@
             "testDriveToContract": 0,
             "contractToDelivered": 0
           },
-          "deliveredSales": 48,
-          "deliveredCustomers": 38,
+          "deliveredSales": 50,
+          "deliveredCustomers": 40,
           "monthlyDeliveredSales": [
             5,
             1,
@@ -8531,13 +8531,13 @@
             5,
             5,
             1,
-            0
+            2
           ],
           "segmentSales": {
             "30": 10,
             "40": 7,
             "60": 21,
-            "90": 10
+            "90": 12
           }
         }
       ],
@@ -8547,7 +8547,7 @@
         "consultationCustomers": 0,
         "testDriveCustomers": 0,
         "contractCustomers": 0,
-        "deliveredSales": 68,
+        "deliveredSales": 70,
         "monthlyDeliveredSales": [
           5,
           1,
@@ -8560,13 +8560,13 @@
           7,
           6,
           2,
-          0
+          2
         ],
         "segmentSales": {
           "30": 17,
           "40": 9,
           "60": 29,
-          "90": 13
+          "90": 15
         }
       }
     },
@@ -12747,8 +12747,8 @@
             "testDriveToContract": 0,
             "contractToDelivered": 0
           },
-          "deliveredSales": 27,
-          "deliveredCustomers": 27,
+          "deliveredSales": 28,
+          "deliveredCustomers": 28,
           "monthlyDeliveredSales": [
             4,
             2,
@@ -12761,12 +12761,12 @@
             1,
             6,
             4,
-            0
+            1
           ],
           "segmentSales": {
             "30": 9,
             "40": 1,
-            "60": 9,
+            "60": 10,
             "90": 8
           }
         },
@@ -13113,7 +13113,7 @@
         "consultationCustomers": 0,
         "testDriveCustomers": 0,
         "contractCustomers": 0,
-        "deliveredSales": 333,
+        "deliveredSales": 334,
         "monthlyDeliveredSales": [
           21,
           34,
@@ -13126,12 +13126,12 @@
           39,
           45,
           32,
-          2
+          3
         ],
         "segmentSales": {
           "30": 77,
           "40": 38,
-          "60": 101,
+          "60": 102,
           "90": 117
         }
       }
@@ -14395,8 +14395,8 @@
             "testDriveToContract": 0,
             "contractToDelivered": 0
           },
-          "deliveredSales": 26,
-          "deliveredCustomers": 26,
+          "deliveredSales": 27,
+          "deliveredCustomers": 27,
           "monthlyDeliveredSales": [
             3,
             2,
@@ -14409,12 +14409,12 @@
             3,
             3,
             2,
-            2
+            3
           ],
           "segmentSales": {
             "30": 4,
             "40": 3,
-            "60": 9,
+            "60": 10,
             "90": 10
           }
         },
@@ -14467,7 +14467,7 @@
         "consultationCustomers": 0,
         "testDriveCustomers": 0,
         "contractCustomers": 0,
-        "deliveredSales": 384,
+        "deliveredSales": 385,
         "monthlyDeliveredSales": [
           32,
           40,
@@ -14480,12 +14480,12 @@
           30,
           72,
           32,
-          4
+          5
         ],
         "segmentSales": {
           "30": 68,
           "40": 35,
-          "60": 137,
+          "60": 138,
           "90": 144
         }
       }
@@ -15589,8 +15589,8 @@
             "testDriveToContract": 0,
             "contractToDelivered": 0
           },
-          "deliveredSales": 45,
-          "deliveredCustomers": 45,
+          "deliveredSales": 46,
+          "deliveredCustomers": 46,
           "monthlyDeliveredSales": [
             0,
             6,
@@ -15603,11 +15603,11 @@
             4,
             2,
             4,
-            0
+            1
           ],
           "segmentSales": {
             "30": 16,
-            "40": 3,
+            "40": 4,
             "60": 16,
             "90": 10
           }
@@ -15703,7 +15703,7 @@
         "consultationCustomers": 0,
         "testDriveCustomers": 0,
         "contractCustomers": 0,
-        "deliveredSales": 199,
+        "deliveredSales": 200,
         "monthlyDeliveredSales": [
           8,
           16,
@@ -15716,11 +15716,11 @@
           31,
           19,
           14,
-          0
+          1
         ],
         "segmentSales": {
           "30": 68,
-          "40": 24,
+          "40": 25,
           "60": 55,
           "90": 52
         }
@@ -16531,8 +16531,8 @@
             "testDriveToContract": 0,
             "contractToDelivered": 0
           },
-          "deliveredSales": 21,
-          "deliveredCustomers": 21,
+          "deliveredSales": 22,
+          "deliveredCustomers": 22,
           "monthlyDeliveredSales": [
             0,
             1,
@@ -16545,10 +16545,10 @@
             2,
             5,
             1,
-            0
+            1
           ],
           "segmentSales": {
-            "30": 3,
+            "30": 4,
             "40": 2,
             "60": 5,
             "90": 11
@@ -16897,7 +16897,7 @@
         "consultationCustomers": 0,
         "testDriveCustomers": 0,
         "contractCustomers": 0,
-        "deliveredSales": 238,
+        "deliveredSales": 239,
         "monthlyDeliveredSales": [
           17,
           18,
@@ -16910,10 +16910,10 @@
           25,
           42,
           26,
-          4
+          5
         ],
         "segmentSales": {
-          "30": 58,
+          "30": 59,
           "40": 22,
           "60": 71,
           "90": 87
