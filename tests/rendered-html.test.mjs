@@ -2771,7 +2771,9 @@ test("renders the simplified VOC and CX weekly detail pages", async () => {
   assert.match(vocBody, />W52<\/text>/);
   assert.match(vocBody, /class="metric-detail-score-label"/);
   assert.match(vocBody, /class="metric-detail-score-label"[^>]*y="14"[^>]*>100<\/text>/);
-  assert.match(vocBody, new RegExp(`class="metric-detail-update-guide-layer" role="note" aria-label="현재 업데이트 기준 W${weekly.meta.vocLatestWeek}"`));
+  const vocDetailWeek = weeklyDetails.voc.components[0].latestWeek;
+  assert.ok(Number.isInteger(vocDetailWeek) && vocDetailWeek >= 1 && vocDetailWeek <= 52);
+  assert.match(vocBody, new RegExp(`class="metric-detail-update-guide-layer" role="note" aria-label="현재 업데이트 기준 W${vocDetailWeek}"`));
   assert.match(vocBody, /class="metric-detail-update-guide" style="left:\d+\.\d+%"/);
   assert.match(vocBody, /<span>업데이트<\/span>/);
   assert.doesNotMatch(vocBody, /metric-detail-complete-(?:marker|check|arrow)/);
