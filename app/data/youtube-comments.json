@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-08T06:19:14.091051+00:00",
+  "checkedAt": "2026-12-08T10:19:11.526723+00:00",
   "method": "YouTube Data API v3 · 채널 전체 공개 댓글·답글 순회 · 운영자 전화번호 홍보 제외 · 부정 표현은 문맥 검토 대기",
   "channels": {
     "UCcV36lNLeotgr02P605R2yA": {
@@ -10904,7 +10904,7 @@
       "excludedOwnerPromotions": 47
     },
     "UCk1BctjD6nPVTIEA52FACcw": {
-      "total": 1023,
+      "total": 1029,
       "videos": 53,
       "completeVideos": 53,
       "partialVideos": 0,
@@ -10912,11 +10912,29 @@
       "counts": {
         "positive": 36,
         "suggestion": 0,
-        "other": 535,
+        "other": 536,
         "review": 39,
-        "owner": 413
+        "owner": 418
       },
       "entries": [
+        {
+          "id": "UgxNxUMgOkFvIqxEn4Z4AaABAg",
+          "category": "other",
+          "topic": "중립·기타",
+          "summary": "긍정·개선 방향을 단정할 수 없는 질문 또는 기타 의견입니다.",
+          "videoId": "zmdtSm_1uKw",
+          "kind": "video",
+          "url": "https://www.youtube.com/watch?v=zmdtSm_1uKw&lc=UgxNxUMgOkFvIqxEn4Z4AaABAg"
+        },
+        {
+          "id": "UgxNxUMgOkFvIqxEn4Z4AaABAg.Ae8tV-ZqVVsAe96ihPCWDs",
+          "category": "owner",
+          "topic": "운영자 답글",
+          "summary": "채널 운영자 답글로 의견 분석에서 분리했습니다.",
+          "videoId": "zmdtSm_1uKw",
+          "kind": "video",
+          "url": "https://www.youtube.com/watch?v=zmdtSm_1uKw&lc=UgxNxUMgOkFvIqxEn4Z4AaABAg.Ae8tV-ZqVVsAe96ihPCWDs"
+        },
         {
           "id": "UgzDeNK5qzsAcsUg53J4AaABAg",
           "category": "positive",
@@ -10925,6 +10943,15 @@
           "videoId": "zmdtSm_1uKw",
           "kind": "video",
           "url": "https://www.youtube.com/watch?v=zmdtSm_1uKw&lc=UgzDeNK5qzsAcsUg53J4AaABAg"
+        },
+        {
+          "id": "UgzDeNK5qzsAcsUg53J4AaABAg.Ae4dNbczylbAe97B4DFpX1",
+          "category": "owner",
+          "topic": "운영자 답글",
+          "summary": "채널 운영자 답글로 의견 분석에서 분리했습니다.",
+          "videoId": "zmdtSm_1uKw",
+          "kind": "video",
+          "url": "https://www.youtube.com/watch?v=zmdtSm_1uKw&lc=UgzDeNK5qzsAcsUg53J4AaABAg.Ae4dNbczylbAe97B4DFpX1"
         },
         {
           "id": "UgyuIImtWxIOfTsbsxB4AaABAg",
@@ -10963,6 +10990,15 @@
           "url": "https://www.youtube.com/watch?v=zmdtSm_1uKw&lc=UgyplDGlAPZyR8OZ87J4AaABAg"
         },
         {
+          "id": "UgyplDGlAPZyR8OZ87J4AaABAg.Ae3wQ5CDTDpAe975R6x0BK",
+          "category": "owner",
+          "topic": "운영자 답글",
+          "summary": "채널 운영자 답글로 의견 분석에서 분리했습니다.",
+          "videoId": "zmdtSm_1uKw",
+          "kind": "video",
+          "url": "https://www.youtube.com/watch?v=zmdtSm_1uKw&lc=UgyplDGlAPZyR8OZ87J4AaABAg.Ae3wQ5CDTDpAe975R6x0BK"
+        },
+        {
           "id": "Ugx6jYnEsLXifVxbwb94AaABAg",
           "category": "other",
           "topic": "중립·기타",
@@ -10970,6 +11006,15 @@
           "videoId": "zmdtSm_1uKw",
           "kind": "video",
           "url": "https://www.youtube.com/watch?v=zmdtSm_1uKw&lc=Ugx6jYnEsLXifVxbwb94AaABAg"
+        },
+        {
+          "id": "Ugx6jYnEsLXifVxbwb94AaABAg.Ae3pUsGp01PAe974YWlh00",
+          "category": "owner",
+          "topic": "운영자 답글",
+          "summary": "채널 운영자 답글로 의견 분석에서 분리했습니다.",
+          "videoId": "zmdtSm_1uKw",
+          "kind": "video",
+          "url": "https://www.youtube.com/watch?v=zmdtSm_1uKw&lc=Ugx6jYnEsLXifVxbwb94AaABAg.Ae3pUsGp01PAe974YWlh00"
         },
         {
           "id": "UgzKQBcxxI8wCjOOYLZ4AaABAg",
@@ -10997,6 +11042,15 @@
           "videoId": "zmdtSm_1uKw",
           "kind": "video",
           "url": "https://www.youtube.com/watch?v=zmdtSm_1uKw&lc=UgwooZCw5WU_4d-i2td4AaABAg"
+        },
+        {
+          "id": "UgwooZCw5WU_4d-i2td4AaABAg.Ae21uLBlpX3Ae971zul9_T",
+          "category": "owner",
+          "topic": "운영자 답글",
+          "summary": "채널 운영자 답글로 의견 분석에서 분리했습니다.",
+          "videoId": "zmdtSm_1uKw",
+          "kind": "video",
+          "url": "https://www.youtube.com/watch?v=zmdtSm_1uKw&lc=UgwooZCw5WU_4d-i2td4AaABAg.Ae21uLBlpX3Ae971zul9_T"
         },
         {
           "id": "UgyGBaH7D7vcP6oGoat4AaABAg",
