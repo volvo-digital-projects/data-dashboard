@@ -1330,9 +1330,9 @@ function ConsultationSatisfactionHistory({ showroom }: { showroom: Showroom }) {
   const deltaTone =
     cumulativeDelta === null
       ? "neutral"
-      : cumulativeDelta > 0.049
+      : cumulativeDelta >= 0.005
         ? "above"
-        : cumulativeDelta < -0.049
+        : cumulativeDelta <= -0.005
           ? "below"
           : "neutral";
   const yearly = vocConsultation.years.map((year, index) => {
@@ -1439,21 +1439,21 @@ function ConsultationSatisfactionHistory({ showroom }: { showroom: Showroom }) {
                 {displayShowroomNameWithoutBrand(showroom.showroom)}
               </span>
               <span className="comparison-value">
-                {displayNumber(cumulativeAverage)}점
+                {displayNumber(cumulativeAverage, 2)}점
               </span>
             </b>
             <em>
               <span className="comparison-name">전국</span>
               <span className="comparison-value">
-                {displayNumber(nationalCumulativeAverage)}점
+                {displayNumber(nationalCumulativeAverage, 2)}점
               </span>
             </em>
             <strong className={deltaTone}>
               {cumulativeDelta === null
                 ? "—"
-                : `${cumulativeDelta > 0.049 ? "▲" : cumulativeDelta < -0.049 ? "▼" : "±"}${Math.abs(
+                : `${cumulativeDelta >= 0.005 ? "▲" : cumulativeDelta <= -0.005 ? "▼" : "±"}${Math.abs(
                     cumulativeDelta,
-                  ).toFixed(1)}점`}
+                  ).toFixed(2)}점`}
             </strong>
           </div>
           <div className="voc-consultation-comparison response">
