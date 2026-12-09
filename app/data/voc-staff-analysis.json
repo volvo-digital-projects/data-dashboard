@@ -53,19 +53,19 @@
     {
       "id": "under-3m",
       "label": "3개월 이내",
-      "employeeCount": 14,
-      "respondingEmployees": 7,
-      "responses": 102,
-      "scoreSum": 965.0,
+      "employeeCount": 13,
+      "respondingEmployees": 6,
+      "responses": 101,
+      "scoreSum": 955.0,
       "average": 9.46
     },
     {
       "id": "under-1y",
       "label": "1년 이내",
-      "employeeCount": 45,
-      "respondingEmployees": 44,
-      "responses": 429,
-      "scoreSum": 4006.0,
+      "employeeCount": 46,
+      "respondingEmployees": 45,
+      "responses": 430,
+      "scoreSum": 4016.0,
       "average": 9.34
     },
     {
@@ -89,19 +89,19 @@
     {
       "id": "5-10y",
       "label": "5~10년",
-      "employeeCount": 122,
-      "respondingEmployees": 122,
-      "responses": 5112,
-      "scoreSum": 47335.0,
+      "employeeCount": 121,
+      "respondingEmployees": 121,
+      "responses": 5079,
+      "scoreSum": 47032.0,
       "average": 9.26
     },
     {
       "id": "over-10y",
       "label": "10년 이상",
-      "employeeCount": 32,
-      "respondingEmployees": 32,
-      "responses": 1597,
-      "scoreSum": 14748.0,
+      "employeeCount": 33,
+      "respondingEmployees": 33,
+      "responses": 1630,
+      "scoreSum": 15051.0,
       "average": 9.23
     }
   ],
