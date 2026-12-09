@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-09T05:28:08.760381+00:00",
+  "checkedAt": "2026-12-09T13:02:18.581517+00:00",
   "method": "YouTube Data API v3 · 채널 전체 공개 댓글·답글 순회 · 운영자 전화번호 홍보 제외 · 부정 표현은 문맥 검토 대기",
   "channels": {
     "UCcV36lNLeotgr02P605R2yA": {
@@ -21786,7 +21786,7 @@
       "excludedOwnerPromotions": 12
     },
     "UCUGnMnHdpXTdEI_j8-Vk7Eg": {
-      "total": 958,
+      "total": 959,
       "videos": 106,
       "completeVideos": 106,
       "partialVideos": 0,
@@ -21794,11 +21794,20 @@
       "counts": {
         "positive": 105,
         "suggestion": 0,
-        "other": 558,
+        "other": 559,
         "review": 35,
         "owner": 260
       },
       "entries": [
+        {
+          "id": "UgyGIYtOgYddN47r6h14AaABAg",
+          "category": "other",
+          "topic": "중립·기타",
+          "summary": "긍정·개선 방향을 단정할 수 없는 질문 또는 기타 의견입니다.",
+          "videoId": "W9g7_hTbY2M",
+          "kind": "video",
+          "url": "https://www.youtube.com/watch?v=W9g7_hTbY2M&lc=UgyGIYtOgYddN47r6h14AaABAg"
+        },
         {
           "id": "UgymLcerQwS4R_TcjV14AaABAg",
           "category": "other",
@@ -30424,6 +30433,12 @@
       ],
       "coverage": [
         {
+          "id": "W9g7_hTbY2M",
+          "kind": "video",
+          "status": "complete",
+          "reported": null
+        },
+        {
           "id": "USj4Nxl9h9E",
           "kind": "video",
           "status": "complete",
@@ -30611,12 +30626,6 @@
         },
         {
           "id": "gxic8XN8_BI",
-          "kind": "video",
-          "status": "complete",
-          "reported": null
-        },
-        {
-          "id": "W9g7_hTbY2M",
           "kind": "video",
           "status": "complete",
           "reported": null
