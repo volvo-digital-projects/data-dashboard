@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-09T13:02:18.581517+00:00",
+  "checkedAt": "2026-12-10T02:04:38.625092+00:00",
   "method": "YouTube Data API v3 · 채널 전체 공개 댓글·답글 순회 · 운영자 전화번호 홍보 제외 · 부정 표현은 문맥 검토 대기",
   "channels": {
     "UCcV36lNLeotgr02P605R2yA": {
@@ -45654,5 +45654,5 @@
       "excludedOwnerPromotions": 13
     }
   },
-  "apiCalls": 50
+  "apiCalls": 51
 }
