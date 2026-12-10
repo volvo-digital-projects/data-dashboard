@@ -26,6 +26,19 @@ def number(text):
     return round(float(m[1].replace(',','')) * {'만':10000,'천':1000,'억':100000000,None:1}[m[2]]) if m else None
 def txt(v):
     return v.get('simpleText',v.get('content','')) or ''.join(x.get('text','') for x in v.get('runs',[]))
+
+def shorts_views(overlay):
+    legacy = number(txt(overlay.get('secondaryText', {})))
+    if legacy is not None:
+        return legacy
+    # New Shorts cards place views in secondRow metadata, not secondaryText.
+    # Read only the explicitly labelled metric; missing counts remain unknown.
+    for content in nodes(overlay.get('secondRow', {}), 'content'):
+        if isinstance(content, str) and '조회수' in content:
+            value = number(content)
+            if value is not None:
+                return value
+    return None
 def collect(url):
     result = {'url':url,'checkedAt':datetime.datetime.now(datetime.timezone.utc).isoformat(),'videos':[],'errors':[]}
     try:
@@ -59,7 +72,7 @@ def collect(url):
                 rid=v.get('entityId','').replace('shorts-shelf-item-','')
                 ids=list(nodes(v,'videoId'))
                 vid=ids[0] if ids else rid
-                videos.append({'id':vid,'title':txt(v.get('overlayMetadata',{}).get('primaryText',{})),'views':number(txt(v.get('overlayMetadata',{}).get('secondaryText',{}))),'kind':kind})
+                videos.append({'id':vid,'title':txt(v.get('overlayMetadata',{}).get('primaryText',{})),'views':shorts_views(v.get('overlayMetadata',{})),'kind':kind})
             unique={v['id']:v for v in videos}
             result['videos'].extend(unique.values())
             # Counts are only exact when all public videos in this tab were enumerated.
