@@ -1,7 +1,7 @@
 {
   "source": {
     "workbook": "voc회신건수.xlsx",
-    "vocThrough": "2026-11-10",
+    "vocThrough": "2026-11-24",
     "rosterCheckedAt": "2026-12-10",
     "rosterSyncedAt": "2026-12-10T19:13:34+09:00",
     "rosterSource": "Volvo Car Korea Sales DMS",
@@ -12,8 +12,8 @@
     "jobTitleSourceSheet": "Sales-DMS 직원등록",
     "jobTitleSourceDate": "2026-12-10",
     "sentWorkbook": "VOC발신건수.xlsx",
-    "sentThrough": "2026-11-10",
-    "latestResponseThrough": "2026-11-10",
+    "sentThrough": "2026-12-02",
+    "latestResponseThrough": "2026-11-24",
     "commentAnalysis": "2023-2026 YTD 원문 문장별 긍정·부정 맥락 분리 · 14개 강점/18개 보완 주제",
     "commentAnalysisEmployees": 383,
     "refreshScope": "기존 2023-2025 집계 보존 · 기존 원문 분석 보존 · 2026 점수/회신 갱신 · 이름이 유일한 재직 직원의 전시장 이동 이력 자동 통합",
@@ -42,11 +42,11 @@
       "averageResponsesPerEmployee": 4.4
     },
     "2026": {
-      "responses": 3006,
-      "scoreSum": 27942.0,
-      "average": 9.295,
-      "respondingEmployees": 403,
-      "averageResponsesPerEmployee": 7.5
+      "responses": 3156,
+      "scoreSum": 29378.0,
+      "average": 9.309,
+      "respondingEmployees": 404,
+      "averageResponsesPerEmployee": 7.8
     }
   },
   "tenureCohorts": [
@@ -55,26 +55,26 @@
       "label": "3개월 이내",
       "employeeCount": 13,
       "respondingEmployees": 6,
-      "responses": 101,
-      "scoreSum": 955.0,
-      "average": 9.46
+      "responses": 106,
+      "scoreSum": 1002.0,
+      "average": 9.45
     },
     {
       "id": "under-1y",
       "label": "1년 이내",
       "employeeCount": 46,
       "respondingEmployees": 45,
-      "responses": 430,
-      "scoreSum": 4016.0,
-      "average": 9.34
+      "responses": 447,
+      "scoreSum": 4180.0,
+      "average": 9.35
     },
     {
       "id": "1-3y",
       "label": "1~3년",
       "employeeCount": 88,
       "respondingEmployees": 88,
-      "responses": 1361,
-      "scoreSum": 12732.0,
+      "responses": 1398,
+      "scoreSum": 13075.0,
       "average": 9.35
     },
     {
@@ -82,17 +82,17 @@
       "label": "3~5년",
       "employeeCount": 70,
       "respondingEmployees": 70,
-      "responses": 2808,
-      "scoreSum": 26352.0,
-      "average": 9.38
+      "responses": 2836,
+      "scoreSum": 26628.0,
+      "average": 9.39
     },
     {
       "id": "5-10y",
       "label": "5~10년",
       "employeeCount": 121,
       "respondingEmployees": 121,
-      "responses": 5079,
-      "scoreSum": 47032.0,
+      "responses": 5129,
+      "scoreSum": 47511.0,
       "average": 9.26
     },
     {
@@ -100,9 +100,9 @@
       "label": "10년 이상",
       "employeeCount": 33,
       "respondingEmployees": 33,
-      "responses": 1630,
-      "scoreSum": 15051.0,
-      "average": 9.23
+      "responses": 1642,
+      "scoreSum": 15168.0,
+      "average": 9.24
     }
   ],
   "showrooms": {
@@ -123,7 +123,7 @@
             "2026": {
               "responses": 4,
               "scoreSum": 38.0,
-              "sent": 9,
+              "sent": 12,
               "rateResponses": 4
             }
           },
@@ -160,7 +160,7 @@
             "2026": {
               "responses": 16,
               "scoreSum": 142.0,
-              "sent": 86,
+              "sent": 93,
               "rateResponses": 16
             }
           },
@@ -279,7 +279,7 @@
             "2026": {
               "responses": 12,
               "scoreSum": 116.0,
-              "sent": 65,
+              "sent": 72,
               "rateResponses": 12
             }
           },
@@ -360,10 +360,10 @@
               "sent": 18
             },
             "2026": {
-              "responses": 15,
-              "scoreSum": 130.0,
-              "sent": 74,
-              "rateResponses": 15
+              "responses": 16,
+              "scoreSum": 140.0,
+              "sent": 79,
+              "rateResponses": 16
             }
           },
           "commentResponses": 35,
@@ -427,7 +427,7 @@
               "mentions": 1
             }
           ],
-          "latestResponseDate": "2026-11-05",
+          "latestResponseDate": "2026-11-16",
           "staffCdsid": "J-HA7"
         },
         {
@@ -447,7 +447,7 @@
             "2026": {
               "responses": 2,
               "scoreSum": 18.0,
-              "sent": 18,
+              "sent": 20,
               "rateResponses": 2
             },
             "2025": {
@@ -514,7 +514,7 @@
             "2026": {
               "responses": 9,
               "scoreSum": 79.0,
-              "sent": 68,
+              "sent": 69,
               "rateResponses": 9
             }
           },
@@ -647,10 +647,10 @@
               "sent": 14
             },
             "2026": {
-              "responses": 17,
-              "scoreSum": 160.0,
-              "sent": 95,
-              "rateResponses": 17
+              "responses": 21,
+              "scoreSum": 200.0,
+              "sent": 107,
+              "rateResponses": 21
             }
           },
           "commentResponses": 87,
@@ -734,7 +734,7 @@
               "mentions": 1
             }
           ],
-          "latestResponseDate": "2026-11-02",
+          "latestResponseDate": "2026-11-23",
           "staffCdsid": "S-SIN"
         }
       ],
@@ -804,7 +804,7 @@
             "2026": {
               "responses": 6,
               "scoreSum": 57.0,
-              "sent": 47,
+              "sent": 49,
               "rateResponses": 6
             }
           },
@@ -880,7 +880,7 @@
             "2026": {
               "responses": 5,
               "scoreSum": 48.0,
-              "sent": 77,
+              "sent": 79,
               "rateResponses": 5
             }
           },
@@ -927,10 +927,10 @@
               "sent": 3
             },
             "2026": {
-              "responses": 5,
-              "scoreSum": 44.0,
-              "sent": 46,
-              "rateResponses": 5
+              "responses": 6,
+              "scoreSum": 54.0,
+              "sent": 50,
+              "rateResponses": 6
             }
           },
           "commentResponses": 6,
@@ -966,7 +966,7 @@
               "mentions": 1
             }
           ],
-          "latestResponseDate": "2026-10-10",
+          "latestResponseDate": "2026-11-21",
           "staffCdsid": "J-KIM129"
         },
         {
@@ -994,10 +994,10 @@
               "sent": 19
             },
             "2026": {
-              "responses": 4,
-              "scoreSum": 38.0,
-              "sent": 54,
-              "rateResponses": 4
+              "responses": 5,
+              "scoreSum": 48.0,
+              "sent": 60,
+              "rateResponses": 5
             }
           },
           "commentResponses": 25,
@@ -1057,7 +1057,7 @@
               "mentions": 1
             }
           ],
-          "latestResponseDate": "2026-10-17",
+          "latestResponseDate": "2026-11-11",
           "staffCdsid": "J-KIM59"
         },
         {
@@ -1099,10 +1099,10 @@
               "sent": 14
             },
             "2026": {
-              "responses": 2,
-              "scoreSum": 20.0,
-              "sent": 28,
-              "rateResponses": 2
+              "responses": 3,
+              "scoreSum": 30.0,
+              "sent": 29,
+              "rateResponses": 3
             }
           },
           "commentResponses": 43,
@@ -1170,7 +1170,7 @@
               "mentions": 1
             }
           ],
-          "latestResponseDate": "2026-01-05",
+          "latestResponseDate": "2026-11-11",
           "staffCdsid": "H-PARK18"
         },
         {
@@ -1200,7 +1200,7 @@
             "2026": {
               "responses": 3,
               "scoreSum": 25.0,
-              "sent": 63,
+              "sent": 66,
               "rateResponses": 3
             }
           },
@@ -1293,10 +1293,10 @@
               "sent": 12
             },
             "2026": {
-              "responses": 8,
-              "scoreSum": 79.0,
-              "sent": 58,
-              "rateResponses": 8
+              "responses": 9,
+              "scoreSum": 89.0,
+              "sent": 62,
+              "rateResponses": 9
             }
           },
           "commentResponses": 47,
@@ -1364,7 +1364,7 @@
               "mentions": 1
             }
           ],
-          "latestResponseDate": "2026-10-25",
+          "latestResponseDate": "2026-11-11",
           "staffCdsid": "T-KIM21"
         },
         {
@@ -1392,10 +1392,10 @@
               "sent": 4
             },
             "2026": {
-              "responses": 10,
-              "scoreSum": 96.0,
-              "sent": 68,
-              "rateResponses": 10
+              "responses": 11,
+              "scoreSum": 106.0,
+              "sent": 76,
+              "rateResponses": 11
             }
           },
           "commentResponses": 49,
@@ -1451,7 +1451,7 @@
               "mentions": 1
             }
           ],
-          "latestResponseDate": "2026-10-24",
+          "latestResponseDate": "2026-11-21",
           "staffCdsid": "M-SONG11"
         }
       ],
@@ -1543,10 +1543,10 @@
           "tenureBucketLabel": "1년 이내",
           "years": {
             "2026": {
-              "responses": 7,
-              "scoreSum": 64.0,
-              "sent": 33,
-              "rateResponses": 7
+              "responses": 8,
+              "scoreSum": 71.0,
+              "sent": 39,
+              "rateResponses": 8
             }
           },
           "commentResponses": 5,
@@ -1569,7 +1569,7 @@
             }
           ],
           "improvementKeywords": [],
-          "latestResponseDate": "2026-10-20",
+          "latestResponseDate": "2026-11-14",
           "staffCdsid": "H-KANG17"
         },
         {
@@ -1584,7 +1584,7 @@
             "2026": {
               "responses": 11,
               "scoreSum": 104.0,
-              "sent": 34,
+              "sent": 38,
               "rateResponses": 11
             }
           },
@@ -1647,7 +1647,7 @@
             "2026": {
               "responses": 10,
               "scoreSum": 94.0,
-              "sent": 60,
+              "sent": 67,
               "rateResponses": 10
             }
           },
@@ -1703,10 +1703,10 @@
               "sent": 15
             },
             "2026": {
-              "responses": 5,
-              "scoreSum": 49.0,
-              "sent": 39,
-              "rateResponses": 5
+              "responses": 6,
+              "scoreSum": 59.0,
+              "sent": 45,
+              "rateResponses": 6
             }
           },
           "commentResponses": 50,
@@ -1782,7 +1782,7 @@
               "mentions": 1
             }
           ],
-          "latestResponseDate": "2026-10-16",
+          "latestResponseDate": "2026-11-23",
           "staffCdsid": "J-YANG97"
         },
         {
@@ -1807,7 +1807,7 @@
             "2026": {
               "responses": 9,
               "scoreSum": 81.0,
-              "sent": 46,
+              "sent": 50,
               "rateResponses": 9
             }
           },
@@ -1883,10 +1883,10 @@
               "sent": 7
             },
             "2026": {
-              "responses": 7,
-              "scoreSum": 63.0,
-              "sent": 37,
-              "rateResponses": 7
+              "responses": 8,
+              "scoreSum": 73.0,
+              "sent": 44,
+              "rateResponses": 8
             }
           },
           "commentResponses": 42,
@@ -1962,7 +1962,7 @@
               "mentions": 1
             }
           ],
-          "latestResponseDate": "2026-10-12",
+          "latestResponseDate": "2026-11-23",
           "staffCdsid": "D-HONG5"
         },
         {
@@ -1982,7 +1982,7 @@
             "2026": {
               "responses": 9,
               "scoreSum": 85.0,
-              "sent": 52,
+              "sent": 59,
               "rateResponses": 9
             },
             "2023": {
@@ -2097,10 +2097,10 @@
               "sent": 10
             },
             "2026": {
-              "responses": 9,
-              "scoreSum": 89.0,
-              "sent": 51,
-              "rateResponses": 9
+              "responses": 10,
+              "scoreSum": 97.0,
+              "sent": 58,
+              "rateResponses": 10
             }
           },
           "commentResponses": 40,
@@ -2155,7 +2155,7 @@
             }
           ],
           "improvementKeywords": [],
-          "latestResponseDate": "2026-11-08",
+          "latestResponseDate": "2026-11-17",
           "staffCdsid": "G-JUNG2"
         }
       ],
@@ -2213,10 +2213,10 @@
               "sent": 28
             },
             "2026": {
-              "responses": 11,
-              "scoreSum": 101.0,
-              "sent": 89,
-              "rateResponses": 11
+              "responses": 12,
+              "scoreSum": 111.0,
+              "sent": 100,
+              "rateResponses": 12
             }
           },
           "commentResponses": 46,
@@ -2288,7 +2288,7 @@
               "mentions": 1
             }
           ],
-          "latestResponseDate": "2026-11-10",
+          "latestResponseDate": "2026-11-19",
           "staffCdsid": "K-KIM24"
         },
         {
@@ -2303,7 +2303,7 @@
             "2026": {
               "responses": 5,
               "scoreSum": 46.0,
-              "sent": 38,
+              "sent": 40,
               "rateResponses": 5
             }
           },
@@ -2351,10 +2351,10 @@
               "sent": 13
             },
             "2026": {
-              "responses": 7,
-              "scoreSum": 70.0,
-              "sent": 37,
-              "rateResponses": 7
+              "responses": 8,
+              "scoreSum": 80.0,
+              "sent": 39,
+              "rateResponses": 8
             }
           },
           "commentResponses": 31,
@@ -2414,7 +2414,7 @@
               "mentions": 1
             }
           ],
-          "latestResponseDate": "2026-11-01",
+          "latestResponseDate": "2026-11-15",
           "staffCdsid": "H-KIM27"
         },
         {
@@ -2444,7 +2444,7 @@
             "2026": {
               "responses": 2,
               "scoreSum": 19.0,
-              "sent": 6,
+              "sent": 7,
               "rateResponses": 2
             }
           },
@@ -2527,10 +2527,10 @@
               "sent": 7
             },
             "2026": {
-              "responses": 11,
-              "scoreSum": 108.0,
-              "sent": 64,
-              "rateResponses": 11
+              "responses": 12,
+              "scoreSum": 118.0,
+              "sent": 68,
+              "rateResponses": 12
             }
           },
           "commentResponses": 9,
@@ -2557,7 +2557,7 @@
             }
           ],
           "improvementKeywords": [],
-          "latestResponseDate": "2026-10-21",
+          "latestResponseDate": "2026-11-24",
           "staffCdsid": "B-JUNG8"
         },
         {
@@ -2587,7 +2587,7 @@
             "2026": {
               "responses": 13,
               "scoreSum": 126.0,
-              "sent": 46,
+              "sent": 51,
               "rateResponses": 13
             }
           },
@@ -2673,7 +2673,7 @@
             "2026": {
               "responses": 8,
               "scoreSum": 73.0,
-              "sent": 61,
+              "sent": 64,
               "rateResponses": 8
             }
           },
@@ -2770,10 +2770,10 @@
               "sent": 4
             },
             "2026": {
-              "responses": 8,
-              "scoreSum": 73.0,
-              "sent": 53,
-              "rateResponses": 8
+              "responses": 9,
+              "scoreSum": 83.0,
+              "sent": 56,
+              "rateResponses": 9
             }
           },
           "commentResponses": 14,
@@ -2829,7 +2829,7 @@
               "mentions": 1
             }
           ],
-          "latestResponseDate": "2026-11-10",
+          "latestResponseDate": "2026-11-17",
           "staffCdsid": "C-CHOI2"
         },
         {
@@ -2847,10 +2847,10 @@
               "sent": 3
             },
             "2026": {
-              "responses": 15,
-              "scoreSum": 145.0,
-              "sent": 86,
-              "rateResponses": 15
+              "responses": 17,
+              "scoreSum": 165.0,
+              "sent": 95,
+              "rateResponses": 17
             }
           },
           "commentResponses": 5,
@@ -2874,7 +2874,7 @@
               "mentions": 1
             }
           ],
-          "latestResponseDate": "2026-10-28",
+          "latestResponseDate": "2026-11-24",
           "staffCdsid": "S-HWANG6"
         },
         {
@@ -2902,10 +2902,10 @@
               "sent": 25
             },
             "2026": {
-              "responses": 14,
-              "scoreSum": 129.0,
-              "sent": 95,
-              "rateResponses": 14
+              "responses": 15,
+              "scoreSum": 137.0,
+              "sent": 104,
+              "rateResponses": 15
             }
           },
           "commentResponses": 62,
@@ -2981,7 +2981,7 @@
               "mentions": 1
             }
           ],
-          "latestResponseDate": "2026-11-07",
+          "latestResponseDate": "2026-11-22",
           "staffCdsid": "Y-LEE13"
         },
         {
@@ -3009,10 +3009,10 @@
               "sent": 18
             },
             "2026": {
-              "responses": 8,
-              "scoreSum": 63.0,
-              "sent": 87,
-              "rateResponses": 8
+              "responses": 9,
+              "scoreSum": 73.0,
+              "sent": 90,
+              "rateResponses": 9
             }
           },
           "commentResponses": 61,
@@ -3092,7 +3092,7 @@
               "mentions": 1
             }
           ],
-          "latestResponseDate": "2026-10-22",
+          "latestResponseDate": "2026-11-19",
           "staffCdsid": "J-LEE78"
         },
         {
@@ -3122,7 +3122,7 @@
             "2026": {
               "responses": 8,
               "scoreSum": 75.0,
-              "sent": 81,
+              "sent": 85,
               "rateResponses": 8
             }
           },
@@ -3239,7 +3239,7 @@
             "2026": {
               "responses": 13,
               "scoreSum": 115.0,
-              "sent": 56,
+              "sent": 59,
               "rateResponses": 13
             }
           },
@@ -3304,10 +3304,10 @@
           "tenureBucketLabel": "1~3년",
           "years": {
             "2026": {
-              "responses": 4,
-              "scoreSum": 38.0,
-              "sent": 44,
-              "rateResponses": 4
+              "responses": 5,
+              "scoreSum": 48.0,
+              "sent": 47,
+              "rateResponses": 5
             },
             "2025": {
               "responses": 0,
@@ -3331,7 +3331,7 @@
             }
           ],
           "improvementKeywords": [],
-          "latestResponseDate": "2026-10-06",
+          "latestResponseDate": "2026-11-17",
           "staffCdsid": "P-A707"
         },
         {
@@ -3351,7 +3351,7 @@
             "2026": {
               "responses": 7,
               "scoreSum": 57.0,
-              "sent": 55,
+              "sent": 58,
               "rateResponses": 7
             }
           },
@@ -3410,7 +3410,7 @@
             "2026": {
               "responses": 6,
               "scoreSum": 56.0,
-              "sent": 66,
+              "sent": 70,
               "rateResponses": 6
             }
           },
@@ -3494,10 +3494,10 @@
               "sent": 22
             },
             "2026": {
-              "responses": 11,
-              "scoreSum": 104.0,
-              "sent": 65,
-              "rateResponses": 11
+              "responses": 12,
+              "scoreSum": 114.0,
+              "sent": 73,
+              "rateResponses": 12
             }
           },
           "commentResponses": 20,
@@ -3553,7 +3553,7 @@
               "mentions": 1
             }
           ],
-          "latestResponseDate": "2026-10-26",
+          "latestResponseDate": "2026-11-24",
           "staffCdsid": "N-JUNG10"
         },
         {
@@ -3578,7 +3578,7 @@
             "2026": {
               "responses": 9,
               "scoreSum": 83.0,
-              "sent": 50,
+              "sent": 51,
               "rateResponses": 9
             },
             "2023": {
@@ -4014,7 +4014,7 @@
             "2026": {
               "responses": 2,
               "scoreSum": 19.0,
-              "sent": 14,
+              "sent": 16,
               "rateResponses": 2
             }
           },
@@ -4098,7 +4098,7 @@
             "2026": {
               "responses": 6,
               "scoreSum": 58.0,
-              "sent": 29,
+              "sent": 31,
               "rateResponses": 6
             }
           },
@@ -4146,7 +4146,7 @@
             "2026": {
               "responses": 3,
               "scoreSum": 30.0,
-              "sent": 18,
+              "sent": 20,
               "rateResponses": 3
             }
           },
@@ -4177,7 +4177,7 @@
             "2026": {
               "responses": 4,
               "scoreSum": 34.0,
-              "sent": 28,
+              "sent": 32,
               "rateResponses": 4
             }
           },
@@ -4206,10 +4206,10 @@
           "tenureBucketLabel": "1년 이내",
           "years": {
             "2026": {
-              "responses": 2,
-              "scoreSum": 19.0,
-              "sent": 29,
-              "rateResponses": 2
+              "responses": 4,
+              "scoreSum": 38.0,
+              "sent": 33,
+              "rateResponses": 4
             }
           },
           "commentResponses": 1,
@@ -4220,7 +4220,7 @@
             }
           ],
           "improvementKeywords": [],
-          "latestResponseDate": "2026-09-18",
+          "latestResponseDate": "2026-11-23",
           "staffCdsid": "O-SEO"
         },
         {
@@ -4235,7 +4235,7 @@
             "2026": {
               "responses": 4,
               "scoreSum": 37.0,
-              "sent": 21,
+              "sent": 23,
               "rateResponses": 4
             }
           },
@@ -4281,7 +4281,7 @@
             "2026": {
               "responses": 3,
               "scoreSum": 29.0,
-              "sent": 21,
+              "sent": 23,
               "rateResponses": 3
             }
           },
@@ -4367,10 +4367,10 @@
           "tenureBucketLabel": "1년 이내",
           "years": {
             "2026": {
-              "responses": 7,
-              "scoreSum": 65.0,
-              "sent": 24,
-              "rateResponses": 7
+              "responses": 8,
+              "scoreSum": 75.0,
+              "sent": 29,
+              "rateResponses": 8
             }
           },
           "commentResponses": 7,
@@ -4414,7 +4414,7 @@
               "mentions": 1
             }
           ],
-          "latestResponseDate": "2026-09-05",
+          "latestResponseDate": "2026-11-14",
           "staffCdsid": "J-JUNG15"
         },
         {
@@ -4518,7 +4518,7 @@
             "2026": {
               "responses": 4,
               "scoreSum": 40.0,
-              "sent": 19,
+              "sent": 20,
               "rateResponses": 4
             }
           },
@@ -4608,7 +4608,7 @@
             "2026": {
               "responses": 4,
               "scoreSum": 39.0,
-              "sent": 25,
+              "sent": 29,
               "rateResponses": 4
             }
           },
@@ -4692,10 +4692,10 @@
               "sent": 16
             },
             "2026": {
-              "responses": 11,
-              "scoreSum": 110.0,
-              "sent": 45,
-              "rateResponses": 11
+              "responses": 12,
+              "scoreSum": 120.0,
+              "sent": 47,
+              "rateResponses": 12
             }
           },
           "commentResponses": 28,
@@ -4767,7 +4767,7 @@
               "mentions": 1
             }
           ],
-          "latestResponseDate": "2026-11-06",
+          "latestResponseDate": "2026-11-17",
           "staffCdsid": "S-LEE83"
         }
       ],
@@ -4965,10 +4965,10 @@
               "sent": 1
             },
             "2026": {
-              "responses": 1,
-              "scoreSum": 10.0,
-              "sent": 26,
-              "rateResponses": 1
+              "responses": 2,
+              "scoreSum": 20.0,
+              "sent": 32,
+              "rateResponses": 2
             }
           },
           "commentResponses": 1,
@@ -4983,7 +4983,7 @@
             }
           ],
           "improvementKeywords": [],
-          "latestResponseDate": "2026-07-04",
+          "latestResponseDate": "2026-11-14",
           "staffCdsid": "N-KIM12"
         },
         {
@@ -5006,10 +5006,10 @@
               "sent": 9
             },
             "2026": {
-              "responses": 5,
-              "scoreSum": 49.0,
-              "sent": 39,
-              "rateResponses": 5
+              "responses": 6,
+              "scoreSum": 58.0,
+              "sent": 45,
+              "rateResponses": 6
             }
           },
           "commentResponses": 12,
@@ -5044,7 +5044,7 @@
             }
           ],
           "improvementKeywords": [],
-          "latestResponseDate": "2026-09-27",
+          "latestResponseDate": "2026-11-24",
           "staffCdsid": "D-KIM56"
         },
         {
@@ -5072,10 +5072,10 @@
               "sent": 10
             },
             "2026": {
-              "responses": 7,
-              "scoreSum": 61.0,
-              "sent": 38,
-              "rateResponses": 7
+              "responses": 9,
+              "scoreSum": 81.0,
+              "sent": 46,
+              "rateResponses": 9
             }
           },
           "commentResponses": 35,
@@ -5135,7 +5135,7 @@
               "mentions": 1
             }
           ],
-          "latestResponseDate": "2026-10-04",
+          "latestResponseDate": "2026-11-20",
           "staffCdsid": "S-KIM49"
         },
         {
@@ -5150,7 +5150,7 @@
             "2026": {
               "responses": 4,
               "scoreSum": 40.0,
-              "sent": 34,
+              "sent": 35,
               "rateResponses": 4
             }
           },
@@ -5195,7 +5195,7 @@
             "2026": {
               "responses": 1,
               "scoreSum": 10.0,
-              "sent": 21,
+              "sent": 24,
               "rateResponses": 1
             }
           },
@@ -5231,7 +5231,7 @@
             "2026": {
               "responses": 1,
               "scoreSum": 10.0,
-              "sent": 20,
+              "sent": 21,
               "rateResponses": 1
             }
           },
@@ -5287,10 +5287,10 @@
               "sent": 18
             },
             "2026": {
-              "responses": 2,
-              "scoreSum": 20.0,
-              "sent": 29,
-              "rateResponses": 2
+              "responses": 3,
+              "scoreSum": 30.0,
+              "sent": 34,
+              "rateResponses": 3
             }
           },
           "commentResponses": 68,
@@ -5366,7 +5366,7 @@
               "mentions": 1
             }
           ],
-          "latestResponseDate": "2026-09-10",
+          "latestResponseDate": "2026-11-14",
           "staffCdsid": "D-KIM37"
         },
         {
@@ -5386,7 +5386,7 @@
             "2026": {
               "responses": 6,
               "scoreSum": 52.0,
-              "sent": 30,
+              "sent": 33,
               "rateResponses": 6
             },
             "2025": {
@@ -5459,10 +5459,10 @@
               "sent": 8
             },
             "2026": {
-              "responses": 9,
-              "scoreSum": 88.0,
-              "sent": 34,
-              "rateResponses": 9
+              "responses": 10,
+              "scoreSum": 98.0,
+              "sent": 37,
+              "rateResponses": 10
             }
           },
           "commentResponses": 29,
@@ -5526,7 +5526,7 @@
               "mentions": 1
             }
           ],
-          "latestResponseDate": "2026-10-09",
+          "latestResponseDate": "2026-11-21",
           "staffCdsid": "Y-LEE28"
         }
       ],
@@ -5586,7 +5586,7 @@
             "2026": {
               "responses": 1,
               "scoreSum": 10.0,
-              "sent": 5,
+              "sent": 6,
               "rateResponses": 1
             }
           },
@@ -5613,7 +5613,7 @@
             "2026": {
               "responses": 2,
               "scoreSum": 20.0,
-              "sent": 7,
+              "sent": 8,
               "rateResponses": 2
             }
           },
@@ -5709,10 +5709,10 @@
               "sent": 50
             },
             "2026": {
-              "responses": 7,
-              "scoreSum": 58.0,
-              "sent": 40,
-              "rateResponses": 7
+              "responses": 8,
+              "scoreSum": 68.0,
+              "sent": 46,
+              "rateResponses": 8
             },
             "2025": {
               "responses": 0,
@@ -5793,7 +5793,7 @@
               "mentions": 1
             }
           ],
-          "latestResponseDate": "2026-11-08",
+          "latestResponseDate": "2026-11-17",
           "staffCdsid": "Y-OH5"
         },
         {
@@ -5818,7 +5818,7 @@
             "2026": {
               "responses": 2,
               "scoreSum": 20.0,
-              "sent": 25,
+              "sent": 29,
               "rateResponses": 2
             },
             "2023": {
@@ -5912,10 +5912,10 @@
               "sent": 12
             },
             "2026": {
-              "responses": 5,
-              "scoreSum": 50.0,
-              "sent": 39,
-              "rateResponses": 5
+              "responses": 7,
+              "scoreSum": 70.0,
+              "sent": 45,
+              "rateResponses": 7
             }
           },
           "commentResponses": 30,
@@ -5987,7 +5987,7 @@
               "mentions": 1
             }
           ],
-          "latestResponseDate": "2026-11-07",
+          "latestResponseDate": "2026-11-23",
           "staffCdsid": "S-LEE71"
         },
         {
@@ -6091,7 +6091,7 @@
             "2026": {
               "responses": 5,
               "scoreSum": 48.0,
-              "sent": 29,
+              "sent": 34,
               "rateResponses": 5
             }
           },
@@ -6137,7 +6137,7 @@
             "2026": {
               "responses": 13,
               "scoreSum": 120.0,
-              "sent": 81,
+              "sent": 88,
               "rateResponses": 13
             }
           },
@@ -6236,7 +6236,7 @@
             "2026": {
               "responses": 5,
               "scoreSum": 43.0,
-              "sent": 42,
+              "sent": 44,
               "rateResponses": 5
             }
           },
@@ -6323,7 +6323,7 @@
             "2026": {
               "responses": 4,
               "scoreSum": 40.0,
-              "sent": 41,
+              "sent": 43,
               "rateResponses": 4
             }
           },
@@ -6531,7 +6531,7 @@
             "2026": {
               "responses": 5,
               "scoreSum": 45.0,
-              "sent": 29,
+              "sent": 33,
               "rateResponses": 5
             }
           },
@@ -6588,10 +6588,10 @@
           "tenureBucketLabel": "1~3년",
           "years": {
             "2026": {
-              "responses": 5,
-              "scoreSum": 43.0,
-              "sent": 17,
-              "rateResponses": 5
+              "responses": 6,
+              "scoreSum": 53.0,
+              "sent": 20,
+              "rateResponses": 6
             }
           },
           "commentResponses": 5,
@@ -6627,7 +6627,7 @@
               "mentions": 1
             }
           ],
-          "latestResponseDate": "2026-09-12",
+          "latestResponseDate": "2026-11-14",
           "staffCdsid": "M-KIM53"
         },
         {
@@ -6642,7 +6642,7 @@
             "2026": {
               "responses": 4,
               "scoreSum": 40.0,
-              "sent": 10,
+              "sent": 13,
               "rateResponses": 4
             },
             "2025": {
@@ -6684,7 +6684,7 @@
             "2026": {
               "responses": 9,
               "scoreSum": 84.0,
-              "sent": 30,
+              "sent": 32,
               "rateResponses": 9
             }
           },
@@ -6756,10 +6756,10 @@
               "sent": 5
             },
             "2026": {
-              "responses": 4,
-              "scoreSum": 38.0,
-              "sent": 11,
-              "rateResponses": 4
+              "responses": 5,
+              "scoreSum": 48.0,
+              "sent": 14,
+              "rateResponses": 5
             }
           },
           "commentResponses": 10,
@@ -6794,7 +6794,7 @@
             }
           ],
           "improvementKeywords": [],
-          "latestResponseDate": "2026-10-10",
+          "latestResponseDate": "2026-11-15",
           "staffCdsid": "J-SEO10"
         },
         {
@@ -6819,7 +6819,7 @@
             "2026": {
               "responses": 1,
               "scoreSum": 9.0,
-              "sent": 8,
+              "sent": 9,
               "rateResponses": 1
             }
           },
@@ -7060,7 +7060,7 @@
             "2026": {
               "responses": 3,
               "scoreSum": 29.0,
-              "sent": 15,
+              "sent": 16,
               "rateResponses": 3
             }
           },
@@ -7252,10 +7252,10 @@
               "sent": 44
             },
             "2026": {
-              "responses": 1,
-              "scoreSum": 8.0,
-              "sent": 16,
-              "rateResponses": 1
+              "responses": 2,
+              "scoreSum": 17.0,
+              "sent": 19,
+              "rateResponses": 2
             }
           },
           "commentResponses": 15,
@@ -7302,7 +7302,7 @@
             }
           ],
           "improvementKeywords": [],
-          "latestResponseDate": "2026-08-04",
+          "latestResponseDate": "2026-11-11",
           "staffCdsid": "S-LIM11"
         },
         {
@@ -7416,10 +7416,10 @@
               "sent": 32
             },
             "2026": {
-              "responses": 8,
-              "scoreSum": 68.0,
-              "sent": 60,
-              "rateResponses": 8
+              "responses": 9,
+              "scoreSum": 77.0,
+              "sent": 63,
+              "rateResponses": 9
             }
           },
           "commentResponses": 59,
@@ -7495,7 +7495,7 @@
               "mentions": 1
             }
           ],
-          "latestResponseDate": "2026-10-02",
+          "latestResponseDate": "2026-11-18",
           "staffCdsid": "E-KIM9"
         },
         {
@@ -7525,7 +7525,7 @@
             "2026": {
               "responses": 13,
               "scoreSum": 121.0,
-              "sent": 63,
+              "sent": 65,
               "rateResponses": 13
             }
           },
@@ -7614,7 +7614,7 @@
             "2026": {
               "responses": 9,
               "scoreSum": 83.0,
-              "sent": 47,
+              "sent": 50,
               "rateResponses": 9
             }
           },
@@ -7669,7 +7669,7 @@
             "2026": {
               "responses": 7,
               "scoreSum": 68.0,
-              "sent": 40,
+              "sent": 46,
               "rateResponses": 7
             }
           },
@@ -7704,7 +7704,7 @@
             "2026": {
               "responses": 0,
               "scoreSum": 0,
-              "sent": 16
+              "sent": 18
             }
           },
           "commentResponses": 0,
@@ -7724,7 +7724,7 @@
             "2026": {
               "responses": 11,
               "scoreSum": 96.0,
-              "sent": 42,
+              "sent": 44,
               "rateResponses": 11
             }
           },
@@ -7774,7 +7774,7 @@
             "2026": {
               "responses": 7,
               "scoreSum": 67.0,
-              "sent": 51,
+              "sent": 54,
               "rateResponses": 7
             }
           },
@@ -7842,10 +7842,10 @@
               "sent": 42
             },
             "2026": {
-              "responses": 17,
-              "scoreSum": 165.0,
-              "sent": 49,
-              "rateResponses": 17
+              "responses": 18,
+              "scoreSum": 173.0,
+              "sent": 52,
+              "rateResponses": 18
             }
           },
           "commentResponses": 42,
@@ -7917,7 +7917,7 @@
               "mentions": 1
             }
           ],
-          "latestResponseDate": "2026-10-26",
+          "latestResponseDate": "2026-11-20",
           "staffCdsid": "J-LEE86"
         },
         {
@@ -8211,7 +8211,7 @@
             "2026": {
               "responses": 6,
               "scoreSum": 58.0,
-              "sent": 48,
+              "sent": 50,
               "rateResponses": 6
             }
           },
@@ -8310,7 +8310,7 @@
             "2026": {
               "responses": 4,
               "scoreSum": 40.0,
-              "sent": 18,
+              "sent": 19,
               "rateResponses": 4
             }
           },
@@ -8395,10 +8395,10 @@
               "sent": 28
             },
             "2026": {
-              "responses": 13,
-              "scoreSum": 126.0,
-              "sent": 69,
-              "rateResponses": 13
+              "responses": 14,
+              "scoreSum": 136.0,
+              "sent": 74,
+              "rateResponses": 14
             }
           },
           "commentResponses": 31,
@@ -8462,7 +8462,7 @@
               "mentions": 2
             }
           ],
-          "latestResponseDate": "2026-11-04",
+          "latestResponseDate": "2026-11-13",
           "staffCdsid": "D-LEE28"
         }
       ],
@@ -8522,7 +8522,7 @@
             "2026": {
               "responses": 6,
               "scoreSum": 57.0,
-              "sent": 39,
+              "sent": 40,
               "rateResponses": 6
             },
             "2024": {
@@ -8583,7 +8583,7 @@
             "2026": {
               "responses": 14,
               "scoreSum": 136.0,
-              "sent": 47,
+              "sent": 53,
               "rateResponses": 14
             }
           },
@@ -8616,10 +8616,10 @@
           "tenureBucketLabel": "1년 이내",
           "years": {
             "2026": {
-              "responses": 3,
-              "scoreSum": 30.0,
-              "sent": 42,
-              "rateResponses": 3
+              "responses": 4,
+              "scoreSum": 40.0,
+              "sent": 46,
+              "rateResponses": 4
             }
           },
           "commentResponses": 2,
@@ -8634,7 +8634,7 @@
             }
           ],
           "improvementKeywords": [],
-          "latestResponseDate": "2026-09-20",
+          "latestResponseDate": "2026-11-21",
           "staffCdsid": "G-KIM15"
         },
         {
@@ -8659,7 +8659,7 @@
             "2026": {
               "responses": 18,
               "scoreSum": 177.0,
-              "sent": 76,
+              "sent": 79,
               "rateResponses": 18
             }
           },
@@ -8745,7 +8745,7 @@
             "2026": {
               "responses": 10,
               "scoreSum": 87.0,
-              "sent": 59,
+              "sent": 64,
               "rateResponses": 10
             }
           },
@@ -8831,7 +8831,7 @@
             "2026": {
               "responses": 12,
               "scoreSum": 103.0,
-              "sent": 121,
+              "sent": 126,
               "rateResponses": 12
             }
           },
@@ -8909,7 +8909,7 @@
             "2026": {
               "responses": 6,
               "scoreSum": 55.0,
-              "sent": 21,
+              "sent": 22,
               "rateResponses": 6
             }
           },
@@ -8991,7 +8991,7 @@
             "2026": {
               "responses": 13,
               "scoreSum": 122.0,
-              "sent": 42,
+              "sent": 44,
               "rateResponses": 13
             }
           },
@@ -9097,7 +9097,7 @@
             "2026": {
               "responses": 3,
               "scoreSum": 30.0,
-              "sent": 27,
+              "sent": 29,
               "rateResponses": 3
             },
             "2025": {
@@ -9185,10 +9185,10 @@
               "sent": 19
             },
             "2026": {
-              "responses": 13,
-              "scoreSum": 126.0,
-              "sent": 110,
-              "rateResponses": 13
+              "responses": 14,
+              "scoreSum": 133.0,
+              "sent": 115,
+              "rateResponses": 14
             }
           },
           "commentResponses": 25,
@@ -9240,7 +9240,7 @@
               "mentions": 1
             }
           ],
-          "latestResponseDate": "2026-11-05",
+          "latestResponseDate": "2026-11-14",
           "staffCdsid": "J-KIM127"
         },
         {
@@ -9268,10 +9268,10 @@
               "sent": 25
             },
             "2026": {
-              "responses": 13,
-              "scoreSum": 121.0,
-              "sent": 41,
-              "rateResponses": 13
+              "responses": 14,
+              "scoreSum": 131.0,
+              "sent": 46,
+              "rateResponses": 14
             }
           },
           "commentResponses": 54,
@@ -9335,7 +9335,7 @@
               "mentions": 1
             }
           ],
-          "latestResponseDate": "2026-10-17",
+          "latestResponseDate": "2026-11-15",
           "staffCdsid": "S-SONG18"
         },
         {
@@ -9363,10 +9363,10 @@
               "sent": 46
             },
             "2026": {
-              "responses": 18,
-              "scoreSum": 171.0,
-              "sent": 123,
-              "rateResponses": 18
+              "responses": 19,
+              "scoreSum": 181.0,
+              "sent": 128,
+              "rateResponses": 19
             }
           },
           "commentResponses": 82,
@@ -9446,7 +9446,7 @@
               "mentions": 1
             }
           ],
-          "latestResponseDate": "2026-11-04",
+          "latestResponseDate": "2026-11-15",
           "staffCdsid": "B-LEE15"
         },
         {
@@ -9476,7 +9476,7 @@
             "2026": {
               "responses": 10,
               "scoreSum": 92.0,
-              "sent": 64,
+              "sent": 65,
               "rateResponses": 10
             }
           },
@@ -9575,7 +9575,7 @@
             "2026": {
               "responses": 13,
               "scoreSum": 127.0,
-              "sent": 72,
+              "sent": 73,
               "rateResponses": 13
             }
           },
@@ -9690,7 +9690,7 @@
             "2026": {
               "responses": 10,
               "scoreSum": 91.0,
-              "sent": 47,
+              "sent": 49,
               "rateResponses": 10
             }
           },
@@ -9793,7 +9793,7 @@
             "2026": {
               "responses": 9,
               "scoreSum": 83.0,
-              "sent": 95,
+              "sent": 97,
               "rateResponses": 9
             }
           },
@@ -10011,7 +10011,7 @@
             "2026": {
               "responses": 8,
               "scoreSum": 73.0,
-              "sent": 58,
+              "sent": 61,
               "rateResponses": 8
             }
           },
@@ -10116,10 +10116,10 @@
               "sent": 2
             },
             "2026": {
-              "responses": 11,
-              "scoreSum": 95.0,
-              "sent": 112,
-              "rateResponses": 11
+              "responses": 12,
+              "scoreSum": 104.0,
+              "sent": 115,
+              "rateResponses": 12
             }
           },
           "commentResponses": 40,
@@ -10183,7 +10183,7 @@
               "mentions": 1
             }
           ],
-          "latestResponseDate": "2026-10-21",
+          "latestResponseDate": "2026-11-17",
           "staffCdsid": "J-CHOI35"
         },
         {
@@ -10203,7 +10203,7 @@
             "2026": {
               "responses": 16,
               "scoreSum": 147.0,
-              "sent": 105,
+              "sent": 110,
               "rateResponses": 16
             }
           },
@@ -10285,7 +10285,7 @@
             "2026": {
               "responses": 2,
               "scoreSum": 11.0,
-              "sent": 39,
+              "sent": 40,
               "rateResponses": 2
             }
           },
@@ -10374,10 +10374,10 @@
               "sent": 26
             },
             "2026": {
-              "responses": 14,
-              "scoreSum": 130.0,
-              "sent": 116,
-              "rateResponses": 14
+              "responses": 15,
+              "scoreSum": 140.0,
+              "sent": 123,
+              "rateResponses": 15
             }
           },
           "commentResponses": 58,
@@ -10461,7 +10461,7 @@
               "mentions": 1
             }
           ],
-          "latestResponseDate": "2026-10-26",
+          "latestResponseDate": "2026-11-17",
           "staffCdsid": "Y-SHIN6"
         },
         {
@@ -10491,7 +10491,7 @@
             "2026": {
               "responses": 16,
               "scoreSum": 134.0,
-              "sent": 50,
+              "sent": 51,
               "rateResponses": 16
             }
           },
@@ -10639,10 +10639,10 @@
               "sent": 20
             },
             "2026": {
-              "responses": 8,
-              "scoreSum": 76.0,
-              "sent": 57,
-              "rateResponses": 8
+              "responses": 10,
+              "scoreSum": 96.0,
+              "sent": 60,
+              "rateResponses": 10
             }
           },
           "commentResponses": 29,
@@ -10693,7 +10693,7 @@
             }
           ],
           "improvementKeywords": [],
-          "latestResponseDate": "2026-11-06",
+          "latestResponseDate": "2026-11-24",
           "staffCdsid": "D-KIM34"
         },
         {
@@ -10844,10 +10844,10 @@
               "sent": 8
             },
             "2026": {
-              "responses": 7,
-              "scoreSum": 68.0,
-              "sent": 32,
-              "rateResponses": 7
+              "responses": 8,
+              "scoreSum": 78.0,
+              "sent": 34,
+              "rateResponses": 8
             }
           },
           "commentResponses": 18,
@@ -10902,7 +10902,7 @@
             }
           ],
           "improvementKeywords": [],
-          "latestResponseDate": "2026-11-09",
+          "latestResponseDate": "2026-11-11",
           "staffCdsid": "Y-PARK20"
         },
         {
@@ -10917,7 +10917,7 @@
             "2026": {
               "responses": 5,
               "scoreSum": 38.0,
-              "sent": 42,
+              "sent": 44,
               "rateResponses": 5
             }
           },
@@ -10949,7 +10949,13 @@
           "staffCdsid": "J-PARK85"
         },
         {
-          "years": {},
+          "years": {
+            "2026": {
+              "responses": 0,
+              "scoreSum": 0,
+              "sent": 1
+            }
+          },
           "commentResponses": 0,
           "strengthKeywords": [],
           "improvementKeywords": [],
@@ -11135,7 +11141,7 @@
             "2026": {
               "responses": 15,
               "scoreSum": 129.0,
-              "sent": 59,
+              "sent": 61,
               "rateResponses": 15
             }
           },
@@ -11210,7 +11216,7 @@
             "2026": {
               "responses": 8,
               "scoreSum": 72.0,
-              "sent": 51,
+              "sent": 52,
               "rateResponses": 8
             }
           },
@@ -11497,7 +11503,7 @@
             "2026": {
               "responses": 2,
               "scoreSum": 18.0,
-              "sent": 32,
+              "sent": 34,
               "rateResponses": 2
             }
           },
@@ -11583,7 +11589,7 @@
             "2026": {
               "responses": 8,
               "scoreSum": 69.0,
-              "sent": 35,
+              "sent": 37,
               "rateResponses": 8
             }
           },
@@ -11684,9 +11690,10 @@
               "sent": 10
             },
             "2026": {
-              "responses": 0,
-              "scoreSum": 0,
-              "sent": 3
+              "responses": 1,
+              "scoreSum": 10.0,
+              "sent": 4,
+              "rateResponses": 1
             }
           },
           "commentResponses": 15,
@@ -11750,7 +11757,8 @@
               "mentions": 1
             }
           ],
-          "staffCdsid": "G-JANG1"
+          "staffCdsid": "G-JANG1",
+          "latestResponseDate": "2026-11-16"
         }
       ],
       "excludedRawNames": [
@@ -11882,7 +11890,7 @@
             "2026": {
               "responses": 3,
               "scoreSum": 30.0,
-              "sent": 16,
+              "sent": 19,
               "rateResponses": 3
             }
           },
@@ -11969,7 +11977,7 @@
             "2026": {
               "responses": 4,
               "scoreSum": 39.0,
-              "sent": 28,
+              "sent": 29,
               "rateResponses": 4
             }
           },
@@ -12060,7 +12068,7 @@
             "2026": {
               "responses": 5,
               "scoreSum": 45.0,
-              "sent": 26,
+              "sent": 27,
               "rateResponses": 5
             }
           },
@@ -12254,10 +12262,10 @@
               "sent": 4
             },
             "2026": {
-              "responses": 6,
-              "scoreSum": 55.0,
-              "sent": 29,
-              "rateResponses": 6
+              "responses": 7,
+              "scoreSum": 65.0,
+              "sent": 32,
+              "rateResponses": 7
             }
           },
           "commentResponses": 9,
@@ -12292,7 +12300,7 @@
             }
           ],
           "improvementKeywords": [],
-          "latestResponseDate": "2026-10-19",
+          "latestResponseDate": "2026-11-20",
           "staffCdsid": "H-AN4"
         },
         {
@@ -12322,7 +12330,7 @@
             "2026": {
               "responses": 7,
               "scoreSum": 67.0,
-              "sent": 28,
+              "sent": 30,
               "rateResponses": 7
             }
           },
@@ -12396,10 +12404,10 @@
           "tenureBucketLabel": "3개월 이내",
           "years": {
             "2026": {
-              "responses": 2,
-              "scoreSum": 20.0,
-              "sent": 15,
-              "rateResponses": 2
+              "responses": 4,
+              "scoreSum": 40.0,
+              "sent": 19,
+              "rateResponses": 4
             }
           },
           "commentResponses": 1,
@@ -12410,7 +12418,7 @@
             }
           ],
           "improvementKeywords": [],
-          "latestResponseDate": "2026-10-08",
+          "latestResponseDate": "2026-11-14",
           "staffCdsid": "M-LEE46"
         },
         {
@@ -12440,7 +12448,7 @@
             "2026": {
               "responses": 3,
               "scoreSum": 30.0,
-              "sent": 37,
+              "sent": 38,
               "rateResponses": 3
             }
           },
@@ -12527,7 +12535,7 @@
             "2026": {
               "responses": 4,
               "scoreSum": 40.0,
-              "sent": 28,
+              "sent": 34,
               "rateResponses": 4
             }
           },
@@ -12610,7 +12618,7 @@
             "2026": {
               "responses": 5,
               "scoreSum": 49.0,
-              "sent": 27,
+              "sent": 30,
               "rateResponses": 5
             }
           },
@@ -12691,10 +12699,10 @@
               "sent": 15
             },
             "2026": {
-              "responses": 2,
-              "scoreSum": 17.0,
-              "sent": 20,
-              "rateResponses": 2
+              "responses": 3,
+              "scoreSum": 27.0,
+              "sent": 23,
+              "rateResponses": 3
             }
           },
           "commentResponses": 7,
@@ -12726,7 +12734,7 @@
               "mentions": 1
             }
           ],
-          "latestResponseDate": "2026-08-27",
+          "latestResponseDate": "2026-11-20",
           "staffCdsid": "H-PARK23"
         },
         {
@@ -12754,10 +12762,10 @@
               "sent": 8
             },
             "2026": {
-              "responses": 2,
-              "scoreSum": 20.0,
-              "sent": 25,
-              "rateResponses": 2
+              "responses": 5,
+              "scoreSum": 50.0,
+              "sent": 33,
+              "rateResponses": 5
             }
           },
           "commentResponses": 13,
@@ -12788,7 +12796,7 @@
             }
           ],
           "improvementKeywords": [],
-          "latestResponseDate": "2026-06-05",
+          "latestResponseDate": "2026-11-23",
           "staffCdsid": "B-LEE16"
         },
         {
@@ -12818,7 +12826,7 @@
             "2026": {
               "responses": 4,
               "scoreSum": 40.0,
-              "sent": 18,
+              "sent": 19,
               "rateResponses": 4
             }
           },
@@ -13083,10 +13091,10 @@
           "tenureBucketLabel": "1년 이내",
           "years": {
             "2026": {
-              "responses": 6,
-              "scoreSum": 57.0,
-              "sent": 25,
-              "rateResponses": 6
+              "responses": 7,
+              "scoreSum": 67.0,
+              "sent": 39,
+              "rateResponses": 7
             },
             "2024": {
               "responses": 7,
@@ -13147,7 +13155,7 @@
             }
           ],
           "improvementKeywords": [],
-          "latestResponseDate": "2026-11-08",
+          "latestResponseDate": "2026-11-17",
           "staffCdsid": "K-KIM51"
         },
         {
@@ -13170,10 +13178,10 @@
               "sent": 18
             },
             "2026": {
-              "responses": 10,
-              "scoreSum": 98.0,
-              "sent": 78,
-              "rateResponses": 10
+              "responses": 13,
+              "scoreSum": 121.0,
+              "sent": 86,
+              "rateResponses": 13
             }
           },
           "commentResponses": 20,
@@ -13225,7 +13233,7 @@
               "mentions": 1
             }
           ],
-          "latestResponseDate": "2026-11-03",
+          "latestResponseDate": "2026-11-20",
           "staffCdsid": "M-KIM50"
         },
         {
@@ -13253,10 +13261,10 @@
               "sent": 16
             },
             "2026": {
-              "responses": 7,
-              "scoreSum": 64.0,
-              "sent": 39,
-              "rateResponses": 7
+              "responses": 8,
+              "scoreSum": 74.0,
+              "sent": 43,
+              "rateResponses": 8
             }
           },
           "commentResponses": 45,
@@ -13336,7 +13344,7 @@
               "mentions": 1
             }
           ],
-          "latestResponseDate": "2026-09-28",
+          "latestResponseDate": "2026-11-15",
           "staffCdsid": "T-KIM23"
         },
         {
@@ -13356,7 +13364,7 @@
             "2026": {
               "responses": 16,
               "scoreSum": 144.0,
-              "sent": 99,
+              "sent": 102,
               "rateResponses": 16
             }
           },
@@ -13420,7 +13428,7 @@
             "2026": {
               "responses": 5,
               "scoreSum": 50.0,
-              "sent": 47,
+              "sent": 49,
               "rateResponses": 5
             }
           },
@@ -13557,7 +13565,7 @@
             "2026": {
               "responses": 8,
               "scoreSum": 61.0,
-              "sent": 58,
+              "sent": 61,
               "rateResponses": 8
             }
           },
@@ -13641,7 +13649,7 @@
             "2026": {
               "responses": 4,
               "scoreSum": 37.0,
-              "sent": 40,
+              "sent": 47,
               "rateResponses": 4
             }
           },
@@ -13686,7 +13694,7 @@
             "2026": {
               "responses": 13,
               "scoreSum": 104.0,
-              "sent": 63,
+              "sent": 70,
               "rateResponses": 13
             }
           },
@@ -13771,10 +13779,10 @@
               "sent": 11
             },
             "2026": {
-              "responses": 10,
-              "scoreSum": 93.0,
-              "sent": 48,
-              "rateResponses": 10
+              "responses": 11,
+              "scoreSum": 103.0,
+              "sent": 55,
+              "rateResponses": 11
             }
           },
           "commentResponses": 28,
@@ -13842,7 +13850,7 @@
               "mentions": 1
             }
           ],
-          "latestResponseDate": "2026-10-20",
+          "latestResponseDate": "2026-11-14",
           "staffCdsid": "S-HAN22"
         },
         {
@@ -13870,10 +13878,10 @@
               "sent": 57
             },
             "2026": {
-              "responses": 42,
-              "scoreSum": 380.0,
-              "sent": 167,
-              "rateResponses": 42
+              "responses": 43,
+              "scoreSum": 390.0,
+              "sent": 181,
+              "rateResponses": 43
             }
           },
           "commentResponses": 131,
@@ -13965,7 +13973,7 @@
               "mentions": 1
             }
           ],
-          "latestResponseDate": "2026-11-01",
+          "latestResponseDate": "2026-11-14",
           "staffCdsid": "S-HAM"
         },
         {
@@ -13988,10 +13996,10 @@
               "sent": 22
             },
             "2026": {
-              "responses": 19,
-              "scoreSum": 184.0,
-              "sent": 75,
-              "rateResponses": 19
+              "responses": 20,
+              "scoreSum": 194.0,
+              "sent": 85,
+              "rateResponses": 20
             }
           },
           "commentResponses": 29,
@@ -14046,7 +14054,7 @@
             }
           ],
           "improvementKeywords": [],
-          "latestResponseDate": "2026-10-06",
+          "latestResponseDate": "2026-11-14",
           "staffCdsid": "K-KIM38"
         },
         {
@@ -14076,7 +14084,7 @@
             "2026": {
               "responses": 20,
               "scoreSum": 190.0,
-              "sent": 108,
+              "sent": 117,
               "rateResponses": 20
             }
           },
@@ -14187,7 +14195,7 @@
             "2026": {
               "responses": 11,
               "scoreSum": 109.0,
-              "sent": 55,
+              "sent": 63,
               "rateResponses": 11
             }
           },
@@ -14283,10 +14291,10 @@
           "tenureBucketLabel": "1년 이내",
           "years": {
             "2026": {
-              "responses": 12,
-              "scoreSum": 114.0,
-              "sent": 54,
-              "rateResponses": 12
+              "responses": 13,
+              "scoreSum": 124.0,
+              "sent": 64,
+              "rateResponses": 13
             }
           },
           "commentResponses": 3,
@@ -14305,7 +14313,7 @@
             }
           ],
           "improvementKeywords": [],
-          "latestResponseDate": "2026-10-29",
+          "latestResponseDate": "2026-11-17",
           "staffCdsid": "D-KIM79"
         },
         {
@@ -14335,7 +14343,7 @@
             "2026": {
               "responses": 5,
               "scoreSum": 49.0,
-              "sent": 31,
+              "sent": 33,
               "rateResponses": 5
             }
           },
@@ -14421,7 +14429,7 @@
             "2026": {
               "responses": 5,
               "scoreSum": 41.0,
-              "sent": 43,
+              "sent": 44,
               "rateResponses": 5
             }
           },
@@ -14613,10 +14621,10 @@
               "sent": 26
             },
             "2026": {
-              "responses": 5,
-              "scoreSum": 47.0,
-              "sent": 39,
-              "rateResponses": 5
+              "responses": 6,
+              "scoreSum": 57.0,
+              "sent": 44,
+              "rateResponses": 6
             }
           },
           "commentResponses": 29,
@@ -14672,7 +14680,7 @@
               "mentions": 1
             }
           ],
-          "latestResponseDate": "2026-08-29",
+          "latestResponseDate": "2026-11-17",
           "staffCdsid": "H-KIM52"
         },
         {
@@ -14702,7 +14710,7 @@
             "2026": {
               "responses": 4,
               "scoreSum": 35.0,
-              "sent": 34,
+              "sent": 36,
               "rateResponses": 4
             }
           },
@@ -14809,7 +14817,7 @@
             "2026": {
               "responses": 11,
               "scoreSum": 98.0,
-              "sent": 71,
+              "sent": 74,
               "rateResponses": 11
             }
           },
@@ -14892,10 +14900,10 @@
               "sent": 96
             },
             "2026": {
-              "responses": 7,
-              "scoreSum": 51.0,
-              "sent": 63,
-              "rateResponses": 7
+              "responses": 8,
+              "scoreSum": 58.0,
+              "sent": 69,
+              "rateResponses": 8
             },
             "2025": {
               "responses": 0,
@@ -14968,7 +14976,7 @@
               "mentions": 1
             }
           ],
-          "latestResponseDate": "2026-10-04",
+          "latestResponseDate": "2026-11-14",
           "staffCdsid": "K-LEE36"
         },
         {
@@ -14991,10 +14999,10 @@
               "sent": 1
             },
             "2026": {
-              "responses": 5,
-              "scoreSum": 43.0,
-              "sent": 53,
-              "rateResponses": 5
+              "responses": 6,
+              "scoreSum": 53.0,
+              "sent": 60,
+              "rateResponses": 6
             }
           },
           "commentResponses": 5,
@@ -15033,7 +15041,7 @@
             }
           ],
           "improvementKeywords": [],
-          "latestResponseDate": "2026-10-04",
+          "latestResponseDate": "2026-11-14",
           "staffCdsid": "Y-LEE34"
         },
         {
@@ -15063,7 +15071,7 @@
             "2026": {
               "responses": 11,
               "scoreSum": 93.0,
-              "sent": 45,
+              "sent": 47,
               "rateResponses": 11
             }
           },
@@ -15158,7 +15166,7 @@
             "2026": {
               "responses": 8,
               "scoreSum": 75.0,
-              "sent": 71,
+              "sent": 76,
               "rateResponses": 8
             }
           },
@@ -15261,7 +15269,7 @@
             "2026": {
               "responses": 4,
               "scoreSum": 32.0,
-              "sent": 40,
+              "sent": 41,
               "rateResponses": 4
             }
           },
@@ -15451,7 +15459,7 @@
             "2026": {
               "responses": 6,
               "scoreSum": 49.0,
-              "sent": 42,
+              "sent": 43,
               "rateResponses": 6
             }
           },
@@ -15558,7 +15566,7 @@
             "2026": {
               "responses": 17,
               "scoreSum": 161.0,
-              "sent": 60,
+              "sent": 65,
               "rateResponses": 17
             }
           },
@@ -15663,10 +15671,10 @@
               "sent": 14
             },
             "2026": {
-              "responses": 16,
-              "scoreSum": 146.0,
-              "sent": 51,
-              "rateResponses": 16
+              "responses": 18,
+              "scoreSum": 166.0,
+              "sent": 56,
+              "rateResponses": 18
             }
           },
           "commentResponses": 32,
@@ -15717,7 +15725,7 @@
             }
           ],
           "improvementKeywords": [],
-          "latestResponseDate": "2026-11-06",
+          "latestResponseDate": "2026-11-17",
           "staffCdsid": "S-KIM53"
         },
         {
@@ -15747,7 +15755,7 @@
             "2026": {
               "responses": 6,
               "scoreSum": 57.0,
-              "sent": 41,
+              "sent": 46,
               "rateResponses": 6
             }
           },
@@ -15850,7 +15858,7 @@
             "2026": {
               "responses": 15,
               "scoreSum": 129.0,
-              "sent": 95,
+              "sent": 99,
               "rateResponses": 15
             }
           },
@@ -16072,10 +16080,10 @@
           "tenureBucketLabel": "1년 이내",
           "years": {
             "2026": {
-              "responses": 10,
-              "scoreSum": 92.0,
-              "sent": 71,
-              "rateResponses": 10
+              "responses": 11,
+              "scoreSum": 102.0,
+              "sent": 78,
+              "rateResponses": 11
             },
             "2023": {
               "responses": 24,
@@ -16161,7 +16169,7 @@
               "mentions": 1
             }
           ],
-          "latestResponseDate": "2026-10-31",
+          "latestResponseDate": "2026-11-13",
           "staffCdsid": "J-KIM146"
         },
         {
@@ -16179,10 +16187,10 @@
               "sent": 45
             },
             "2026": {
-              "responses": 1,
-              "scoreSum": 10.0,
-              "sent": 36,
-              "rateResponses": 1
+              "responses": 2,
+              "scoreSum": 20.0,
+              "sent": 41,
+              "rateResponses": 2
             },
             "2025": {
               "responses": 0,
@@ -16243,7 +16251,7 @@
               "mentions": 1
             }
           ],
-          "latestResponseDate": "2026-09-05",
+          "latestResponseDate": "2026-11-17",
           "staffCdsid": "J-YOON7"
         }
       ],
@@ -16291,10 +16299,10 @@
               "sent": 14
             },
             "2026": {
-              "responses": 15,
-              "scoreSum": 137.0,
-              "sent": 138,
-              "rateResponses": 15
+              "responses": 16,
+              "scoreSum": 147.0,
+              "sent": 149,
+              "rateResponses": 16
             }
           },
           "commentResponses": 56,
@@ -16358,7 +16366,7 @@
               "mentions": 1
             }
           ],
-          "latestResponseDate": "2026-11-01",
+          "latestResponseDate": "2026-11-15",
           "staffCdsid": "H-KWON1"
         },
         {
@@ -16386,10 +16394,10 @@
               "sent": 12
             },
             "2026": {
-              "responses": 8,
-              "scoreSum": 78.0,
-              "sent": 68,
-              "rateResponses": 8
+              "responses": 9,
+              "scoreSum": 88.0,
+              "sent": 72,
+              "rateResponses": 9
             }
           },
           "commentResponses": 69,
@@ -16453,7 +16461,7 @@
               "mentions": 1
             }
           ],
-          "latestResponseDate": "2026-09-29",
+          "latestResponseDate": "2026-11-21",
           "staffCdsid": "S-KIM77"
         },
         {
@@ -16481,10 +16489,10 @@
               "sent": 66
             },
             "2026": {
-              "responses": 14,
-              "scoreSum": 130.0,
-              "sent": 121,
-              "rateResponses": 14
+              "responses": 16,
+              "scoreSum": 148.0,
+              "sent": 131,
+              "rateResponses": 16
             }
           },
           "commentResponses": 97,
@@ -16556,7 +16564,7 @@
               "mentions": 1
             }
           ],
-          "latestResponseDate": "2026-10-03",
+          "latestResponseDate": "2026-11-19",
           "staffCdsid": "Y-KIM12"
         },
         {
@@ -16579,10 +16587,10 @@
               "sent": 6
             },
             "2026": {
-              "responses": 5,
-              "scoreSum": 47.0,
-              "sent": 56,
-              "rateResponses": 5
+              "responses": 6,
+              "scoreSum": 57.0,
+              "sent": 59,
+              "rateResponses": 6
             },
             "2023": {
               "responses": 0,
@@ -16659,7 +16667,7 @@
               "mentions": 1
             }
           ],
-          "latestResponseDate": "2026-10-01",
+          "latestResponseDate": "2026-11-24",
           "staffCdsid": "H-KIM60"
         },
         {
@@ -16775,7 +16783,7 @@
             "2026": {
               "responses": 11,
               "scoreSum": 106.0,
-              "sent": 105,
+              "sent": 111,
               "rateResponses": 11
             }
           },
@@ -16872,10 +16880,10 @@
               "sent": 20
             },
             "2026": {
-              "responses": 6,
-              "scoreSum": 53.0,
-              "sent": 62,
-              "rateResponses": 6
+              "responses": 8,
+              "scoreSum": 73.0,
+              "sent": 65,
+              "rateResponses": 8
             }
           },
           "commentResponses": 38,
@@ -16947,7 +16955,7 @@
               "mentions": 1
             }
           ],
-          "latestResponseDate": "2026-09-15",
+          "latestResponseDate": "2026-11-21",
           "staffCdsid": "K-JO"
         },
         {
@@ -16977,7 +16985,7 @@
             "2026": {
               "responses": 18,
               "scoreSum": 163.0,
-              "sent": 115,
+              "sent": 119,
               "rateResponses": 18
             }
           },
@@ -17191,7 +17199,7 @@
             "2026": {
               "responses": 21,
               "scoreSum": 192.0,
-              "sent": 208,
+              "sent": 212,
               "rateResponses": 21
             }
           },
@@ -17286,7 +17294,7 @@
             "2026": {
               "responses": 18,
               "scoreSum": 170.0,
-              "sent": 102,
+              "sent": 109,
               "rateResponses": 18
             }
           },
@@ -17420,10 +17428,10 @@
               "sent": 14
             },
             "2026": {
-              "responses": 2,
-              "scoreSum": 20.0,
-              "sent": 58,
-              "rateResponses": 2
+              "responses": 3,
+              "scoreSum": 29.0,
+              "sent": 72,
+              "rateResponses": 3
             }
           },
           "commentResponses": 22,
@@ -17483,7 +17491,7 @@
               "mentions": 1
             }
           ],
-          "latestResponseDate": "2026-08-12",
+          "latestResponseDate": "2026-11-11",
           "staffCdsid": "Y-KO"
         },
         {
@@ -17508,7 +17516,7 @@
             "2026": {
               "responses": 11,
               "scoreSum": 105.0,
-              "sent": 67,
+              "sent": 71,
               "rateResponses": 11
             }
           },
@@ -17588,10 +17596,10 @@
               "sent": 7
             },
             "2026": {
-              "responses": 8,
-              "scoreSum": 77.0,
-              "sent": 84,
-              "rateResponses": 8
+              "responses": 9,
+              "scoreSum": 87.0,
+              "sent": 91,
+              "rateResponses": 9
             },
             "2023": {
               "responses": 0,
@@ -17644,7 +17652,7 @@
               "mentions": 1
             }
           ],
-          "latestResponseDate": "2026-09-12",
+          "latestResponseDate": "2026-11-19",
           "staffCdsid": "S-KIM82"
         },
         {
@@ -17672,10 +17680,10 @@
               "sent": 28
             },
             "2026": {
-              "responses": 13,
-              "scoreSum": 121.0,
-              "sent": 112,
-              "rateResponses": 13
+              "responses": 14,
+              "scoreSum": 131.0,
+              "sent": 114,
+              "rateResponses": 14
             }
           },
           "commentResponses": 27,
@@ -17735,7 +17743,7 @@
               "mentions": 1
             }
           ],
-          "latestResponseDate": "2026-10-20",
+          "latestResponseDate": "2026-11-14",
           "staffCdsid": "K-IM"
         },
         {
@@ -17763,10 +17771,10 @@
               "sent": 22
             },
             "2026": {
-              "responses": 7,
-              "scoreSum": 69.0,
-              "sent": 64,
-              "rateResponses": 7
+              "responses": 8,
+              "scoreSum": 79.0,
+              "sent": 69,
+              "rateResponses": 8
             }
           },
           "commentResponses": 21,
@@ -17826,7 +17834,7 @@
               "mentions": 1
             }
           ],
-          "latestResponseDate": "2026-10-31",
+          "latestResponseDate": "2026-11-20",
           "staffCdsid": "B-KIM11"
         }
       ],
@@ -17886,7 +17894,7 @@
             "2026": {
               "responses": 8,
               "scoreSum": 78.0,
-              "sent": 59,
+              "sent": 63,
               "rateResponses": 8
             }
           },
@@ -17958,7 +17966,7 @@
             "2026": {
               "responses": 6,
               "scoreSum": 58.0,
-              "sent": 70,
+              "sent": 76,
               "rateResponses": 6
             }
           },
@@ -17990,7 +17998,7 @@
             "2026": {
               "responses": 9,
               "scoreSum": 81.0,
-              "sent": 107,
+              "sent": 109,
               "rateResponses": 9
             }
           },
@@ -18057,10 +18065,10 @@
               "sent": 18
             },
             "2026": {
-              "responses": 15,
-              "scoreSum": 138.0,
-              "sent": 61,
-              "rateResponses": 15
+              "responses": 16,
+              "scoreSum": 148.0,
+              "sent": 62,
+              "rateResponses": 16
             }
           },
           "commentResponses": 17,
@@ -18112,7 +18120,7 @@
               "mentions": 1
             }
           ],
-          "latestResponseDate": "2026-10-27",
+          "latestResponseDate": "2026-11-24",
           "staffCdsid": "S-HAN34"
         },
         {
@@ -18142,7 +18150,7 @@
             "2026": {
               "responses": 14,
               "scoreSum": 133.0,
-              "sent": 79,
+              "sent": 85,
               "rateResponses": 14
             }
           },
@@ -18298,7 +18306,7 @@
             "2026": {
               "responses": 21,
               "scoreSum": 186.0,
-              "sent": 98,
+              "sent": 105,
               "rateResponses": 21
             }
           },
@@ -18384,17 +18392,17 @@
           "tenureBucketLabel": "1년 이내",
           "years": {
             "2026": {
-              "responses": 5,
-              "scoreSum": 50.0,
-              "sent": 13,
-              "rateResponses": 5
+              "responses": 7,
+              "scoreSum": 68.0,
+              "sent": 16,
+              "rateResponses": 7
             }
           },
           "commentResponses": 0,
           "strengthKeywords": [],
           "improvementKeywords": [],
           "staffCdsid": "J-BAE2",
-          "latestResponseDate": "2026-10-30"
+          "latestResponseDate": "2026-11-23"
         },
         {
           "name": "신환욱",
@@ -18411,10 +18419,10 @@
               "sent": 2
             },
             "2026": {
-              "responses": 14,
-              "scoreSum": 134.0,
-              "sent": 77,
-              "rateResponses": 14
+              "responses": 15,
+              "scoreSum": 144.0,
+              "sent": 82,
+              "rateResponses": 15
             }
           },
           "commentResponses": 13,
@@ -18457,7 +18465,7 @@
             }
           ],
           "improvementKeywords": [],
-          "latestResponseDate": "2026-10-17",
+          "latestResponseDate": "2026-11-16",
           "staffCdsid": "H-SHIN3"
         },
         {
@@ -18576,7 +18584,7 @@
             "2026": {
               "responses": 12,
               "scoreSum": 116.0,
-              "sent": 68,
+              "sent": 70,
               "rateResponses": 12
             }
           },
@@ -18628,10 +18636,10 @@
               "sent": 21
             },
             "2026": {
-              "responses": 20,
-              "scoreSum": 184.0,
-              "sent": 85,
-              "rateResponses": 20
+              "responses": 21,
+              "scoreSum": 194.0,
+              "sent": 91,
+              "rateResponses": 21
             }
           },
           "commentResponses": 84,
@@ -18711,7 +18719,7 @@
               "mentions": 1
             }
           ],
-          "latestResponseDate": "2026-10-18",
+          "latestResponseDate": "2026-11-15",
           "staffCdsid": "N-KIM6"
         },
         {
@@ -18739,10 +18747,10 @@
               "sent": 31
             },
             "2026": {
-              "responses": 10,
-              "scoreSum": 99.0,
-              "sent": 34,
-              "rateResponses": 10
+              "responses": 11,
+              "scoreSum": 109.0,
+              "sent": 36,
+              "rateResponses": 11
             }
           },
           "commentResponses": 48,
@@ -18806,7 +18814,7 @@
               "mentions": 1
             }
           ],
-          "latestResponseDate": "2026-10-17",
+          "latestResponseDate": "2026-11-19",
           "staffCdsid": "S-KIM90"
         }
       ],
@@ -18871,7 +18879,7 @@
             "2026": {
               "responses": 14,
               "scoreSum": 135.0,
-              "sent": 78,
+              "sent": 82,
               "rateResponses": 14
             }
           },
@@ -18939,10 +18947,10 @@
               "sent": 24
             },
             "2026": {
-              "responses": 10,
-              "scoreSum": 96.0,
-              "sent": 96,
-              "rateResponses": 10
+              "responses": 11,
+              "scoreSum": 104.0,
+              "sent": 100,
+              "rateResponses": 11
             }
           },
           "commentResponses": 28,
@@ -19010,7 +19018,7 @@
               "mentions": 1
             }
           ],
-          "latestResponseDate": "2026-11-10",
+          "latestResponseDate": "2026-11-24",
           "staffCdsid": "J-PARK62"
         },
         {
@@ -19030,7 +19038,7 @@
             "2026": {
               "responses": 15,
               "scoreSum": 141.0,
-              "sent": 91,
+              "sent": 101,
               "rateResponses": 15
             }
           },
@@ -19079,7 +19087,7 @@
             "2026": {
               "responses": 17,
               "scoreSum": 156.0,
-              "sent": 107,
+              "sent": 114,
               "rateResponses": 17
             }
           },
@@ -19155,10 +19163,10 @@
               "sent": 17
             },
             "2026": {
-              "responses": 11,
-              "scoreSum": 110.0,
-              "sent": 65,
-              "rateResponses": 11
+              "responses": 12,
+              "scoreSum": 117.0,
+              "sent": 68,
+              "rateResponses": 12
             }
           },
           "commentResponses": 50,
@@ -19226,7 +19234,7 @@
               "mentions": 1
             }
           ],
-          "latestResponseDate": "2026-10-23",
+          "latestResponseDate": "2026-11-15",
           "staffCdsid": "T-LIM3"
         },
         {
@@ -19256,7 +19264,7 @@
             "2026": {
               "responses": 6,
               "scoreSum": 58.0,
-              "sent": 61,
+              "sent": 64,
               "rateResponses": 6
             }
           },
@@ -19351,7 +19359,7 @@
             "2026": {
               "responses": 21,
               "scoreSum": 200.0,
-              "sent": 103,
+              "sent": 111,
               "rateResponses": 21
             }
           },
@@ -19450,7 +19458,7 @@
             "2026": {
               "responses": 8,
               "scoreSum": 66.0,
-              "sent": 66,
+              "sent": 70,
               "rateResponses": 8
             }
           },
@@ -19553,7 +19561,7 @@
             "2026": {
               "responses": 12,
               "scoreSum": 108.0,
-              "sent": 93,
+              "sent": 99,
               "rateResponses": 12
             }
           },
@@ -19713,10 +19721,10 @@
               "sent": 15
             },
             "2026": {
-              "responses": 13,
-              "scoreSum": 121.0,
-              "sent": 81,
-              "rateResponses": 13
+              "responses": 14,
+              "scoreSum": 131.0,
+              "sent": 88,
+              "rateResponses": 14
             },
             "2023": {
               "responses": 0,
@@ -19793,7 +19801,7 @@
               "mentions": 1
             }
           ],
-          "latestResponseDate": "2026-11-08",
+          "latestResponseDate": "2026-11-16",
           "staffCdsid": "S-KIM93"
         },
         {
@@ -19808,7 +19816,7 @@
             "2026": {
               "responses": 8,
               "scoreSum": 77.0,
-              "sent": 51,
+              "sent": 61,
               "rateResponses": 8
             }
           },
@@ -19863,10 +19871,10 @@
               "sent": 18
             },
             "2026": {
-              "responses": 15,
-              "scoreSum": 147.0,
-              "sent": 72,
-              "rateResponses": 15
+              "responses": 16,
+              "scoreSum": 157.0,
+              "sent": 79,
+              "rateResponses": 16
             }
           },
           "commentResponses": 33,
@@ -19926,7 +19934,7 @@
               "mentions": 1
             }
           ],
-          "latestResponseDate": "2026-11-07",
+          "latestResponseDate": "2026-11-15",
           "staffCdsid": "S-RYU"
         },
         {
@@ -19939,10 +19947,10 @@
           "tenureBucketLabel": "1년 이내",
           "years": {
             "2026": {
-              "responses": 12,
-              "scoreSum": 115.0,
-              "sent": 66,
-              "rateResponses": 12
+              "responses": 13,
+              "scoreSum": 125.0,
+              "sent": 71,
+              "rateResponses": 13
             }
           },
           "commentResponses": 8,
@@ -19978,7 +19986,7 @@
               "mentions": 1
             }
           ],
-          "latestResponseDate": "2026-10-18",
+          "latestResponseDate": "2026-11-16",
           "staffCdsid": "M-JEON3"
         },
         {
@@ -20006,10 +20014,10 @@
               "sent": 38
             },
             "2026": {
-              "responses": 10,
-              "scoreSum": 95.0,
-              "sent": 53,
-              "rateResponses": 10
+              "responses": 12,
+              "scoreSum": 115.0,
+              "sent": 58,
+              "rateResponses": 12
             }
           },
           "commentResponses": 72,
@@ -20073,7 +20081,7 @@
               "mentions": 2
             }
           ],
-          "latestResponseDate": "2026-10-14",
+          "latestResponseDate": "2026-11-22",
           "staffCdsid": "H-PARK14"
         },
         {
@@ -20103,7 +20111,7 @@
             "2026": {
               "responses": 17,
               "scoreSum": 163.0,
-              "sent": 69,
+              "sent": 75,
               "rateResponses": 17
             }
           },
@@ -20299,7 +20307,7 @@
             "2026": {
               "responses": 9,
               "scoreSum": 87.0,
-              "sent": 21,
+              "sent": 22,
               "rateResponses": 9
             }
           },
@@ -20409,7 +20417,7 @@
             "2026": {
               "responses": 5,
               "scoreSum": 49.0,
-              "sent": 49,
+              "sent": 52,
               "rateResponses": 5
             },
             "2023": {
@@ -20519,7 +20527,7 @@
             "2026": {
               "responses": 10,
               "scoreSum": 99.0,
-              "sent": 60,
+              "sent": 67,
               "rateResponses": 10
             }
           },
@@ -20566,10 +20574,10 @@
               "sent": 9
             },
             "2026": {
-              "responses": 3,
-              "scoreSum": 27.0,
-              "sent": 48,
-              "rateResponses": 3
+              "responses": 5,
+              "scoreSum": 47.0,
+              "sent": 56,
+              "rateResponses": 5
             }
           },
           "commentResponses": 11,
@@ -20624,7 +20632,7 @@
             }
           ],
           "improvementKeywords": [],
-          "latestResponseDate": "2026-08-15",
+          "latestResponseDate": "2026-11-21",
           "staffCdsid": "J-KIM128"
         },
         {
@@ -20654,7 +20662,7 @@
             "2026": {
               "responses": 6,
               "scoreSum": 57.0,
-              "sent": 54,
+              "sent": 59,
               "rateResponses": 6
             }
           },
@@ -20733,10 +20741,10 @@
               "sent": 2
             },
             "2026": {
-              "responses": 13,
-              "scoreSum": 120.0,
-              "sent": 56,
-              "rateResponses": 13
+              "responses": 14,
+              "scoreSum": 130.0,
+              "sent": 58,
+              "rateResponses": 14
             }
           },
           "commentResponses": 12,
@@ -20772,7 +20780,7 @@
               "mentions": 1
             }
           ],
-          "latestResponseDate": "2026-10-04",
+          "latestResponseDate": "2026-11-17",
           "staffCdsid": "S-PARK21"
         }
       ],
@@ -20840,10 +20848,10 @@
               "sent": 4
             },
             "2026": {
-              "responses": 10,
-              "scoreSum": 95.0,
-              "sent": 63,
-              "rateResponses": 10
+              "responses": 11,
+              "scoreSum": 103.0,
+              "sent": 67,
+              "rateResponses": 11
             },
             "2023": {
               "responses": 16,
@@ -20933,7 +20941,7 @@
               "mentions": 1
             }
           ],
-          "latestResponseDate": "2026-10-04",
+          "latestResponseDate": "2026-11-12",
           "staffCdsid": "J-KIM71"
         },
         {
@@ -20963,7 +20971,7 @@
             "2026": {
               "responses": 7,
               "scoreSum": 70.0,
-              "sent": 31,
+              "sent": 34,
               "rateResponses": 7
             }
           },
@@ -21049,7 +21057,7 @@
             "2026": {
               "responses": 9,
               "scoreSum": 88.0,
-              "sent": 69,
+              "sent": 71,
               "rateResponses": 9
             }
           },
@@ -21150,10 +21158,10 @@
               "sent": 5
             },
             "2026": {
-              "responses": 2,
-              "scoreSum": 20.0,
-              "sent": 29,
-              "rateResponses": 2
+              "responses": 3,
+              "scoreSum": 29.0,
+              "sent": 33,
+              "rateResponses": 3
             },
             "2024": {
               "responses": 11,
@@ -21222,7 +21230,7 @@
               "mentions": 1
             }
           ],
-          "latestResponseDate": "2026-08-08",
+          "latestResponseDate": "2026-11-11",
           "staffCdsid": "I-EOM"
         },
         {
@@ -21235,10 +21243,10 @@
           "tenureBucketLabel": "1년 이내",
           "years": {
             "2026": {
-              "responses": 7,
-              "scoreSum": 64.0,
-              "sent": 49,
-              "rateResponses": 7
+              "responses": 8,
+              "scoreSum": 74.0,
+              "sent": 56,
+              "rateResponses": 8
             }
           },
           "commentResponses": 4,
@@ -21269,7 +21277,7 @@
             }
           ],
           "improvementKeywords": [],
-          "latestResponseDate": "2026-10-03",
+          "latestResponseDate": "2026-11-15",
           "staffCdsid": "J-OH9"
         },
         {
@@ -21297,10 +21305,10 @@
               "sent": 13
             },
             "2026": {
-              "responses": 4,
-              "scoreSum": 40.0,
-              "sent": 46,
-              "rateResponses": 4
+              "responses": 5,
+              "scoreSum": 49.0,
+              "sent": 51,
+              "rateResponses": 5
             }
           },
           "commentResponses": 61,
@@ -21363,16 +21371,16 @@
             }
           ],
           "improvementKeywords": [],
-          "latestResponseDate": "2026-09-26",
+          "latestResponseDate": "2026-11-11",
           "staffCdsid": "C-LEE23"
         },
         {
           "years": {
             "2026": {
-              "responses": 4,
-              "scoreSum": 38.0,
-              "sent": 16,
-              "rateResponses": 4
+              "responses": 5,
+              "scoreSum": 47.0,
+              "sent": 20,
+              "rateResponses": 5
             }
           },
           "commentResponses": 0,
@@ -21386,7 +21394,7 @@
           "tenureBucket": "under-3m",
           "tenureBucketLabel": "3개월 이내",
           "staffCdsid": "S-CHOI23",
-          "latestResponseDate": "2026-11-08"
+          "latestResponseDate": "2026-11-11"
         },
         {
           "name": "한창우",
@@ -21415,7 +21423,7 @@
             "2026": {
               "responses": 9,
               "scoreSum": 87.0,
-              "sent": 67,
+              "sent": 69,
               "rateResponses": 9
             }
           },
@@ -21518,7 +21526,7 @@
             "2026": {
               "responses": 9,
               "scoreSum": 86.0,
-              "sent": 45,
+              "sent": 46,
               "rateResponses": 9
             }
           },
@@ -21866,7 +21874,7 @@
             "2026": {
               "responses": 11,
               "scoreSum": 99.0,
-              "sent": 83,
+              "sent": 92,
               "rateResponses": 11
             },
             "2023": {
@@ -21963,7 +21971,7 @@
             "2026": {
               "responses": 6,
               "scoreSum": 53.0,
-              "sent": 55,
+              "sent": 59,
               "rateResponses": 6
             }
           },
@@ -22008,7 +22016,7 @@
             "2026": {
               "responses": 6,
               "scoreSum": 48.0,
-              "sent": 51,
+              "sent": 57,
               "rateResponses": 6
             }
           },
@@ -22088,7 +22096,7 @@
             "2026": {
               "responses": 7,
               "scoreSum": 70.0,
-              "sent": 43,
+              "sent": 47,
               "rateResponses": 7
             },
             "2025": {
@@ -22142,7 +22150,7 @@
             "2026": {
               "responses": 10,
               "scoreSum": 88.0,
-              "sent": 65,
+              "sent": 68,
               "rateResponses": 10
             }
           },
@@ -22226,10 +22234,10 @@
               "sent": 14
             },
             "2026": {
-              "responses": 20,
-              "scoreSum": 189.0,
-              "sent": 81,
-              "rateResponses": 20
+              "responses": 22,
+              "scoreSum": 208.0,
+              "sent": 87,
+              "rateResponses": 22
             }
           },
           "commentResponses": 42,
@@ -22293,7 +22301,7 @@
               "mentions": 2
             }
           ],
-          "latestResponseDate": "2026-11-09",
+          "latestResponseDate": "2026-11-12",
           "staffCdsid": "J-SEONG2"
         }
       ],
@@ -22336,10 +22344,10 @@
           "tenureBucketLabel": "1~3년",
           "years": {
             "2026": {
-              "responses": 5,
-              "scoreSum": 49.0,
-              "sent": 40,
-              "rateResponses": 5
+              "responses": 6,
+              "scoreSum": 55.0,
+              "sent": 50,
+              "rateResponses": 6
             },
             "2025": {
               "responses": 0,
@@ -22367,7 +22375,7 @@
             }
           ],
           "improvementKeywords": [],
-          "latestResponseDate": "2026-09-27",
+          "latestResponseDate": "2026-11-13",
           "staffCdsid": "J-KANG25"
         },
         {
@@ -22395,10 +22403,10 @@
               "sent": 12
             },
             "2026": {
-              "responses": 8,
-              "scoreSum": 67.0,
-              "sent": 47,
-              "rateResponses": 8
+              "responses": 10,
+              "scoreSum": 85.0,
+              "sent": 52,
+              "rateResponses": 10
             }
           },
           "commentResponses": 49,
@@ -22462,7 +22470,7 @@
               "mentions": 1
             }
           ],
-          "latestResponseDate": "2026-10-16",
+          "latestResponseDate": "2026-11-21",
           "staffCdsid": "Y-KIM43"
         },
         {
@@ -22480,10 +22488,10 @@
               "sent": 3
             },
             "2026": {
-              "responses": 11,
-              "scoreSum": 104.0,
-              "sent": 47,
-              "rateResponses": 11
+              "responses": 13,
+              "scoreSum": 122.0,
+              "sent": 55,
+              "rateResponses": 13
             }
           },
           "commentResponses": 6,
@@ -22515,7 +22523,7 @@
               "mentions": 1
             }
           ],
-          "latestResponseDate": "2026-10-31",
+          "latestResponseDate": "2026-11-24",
           "staffCdsid": "K-NOH"
         },
         {
@@ -22528,10 +22536,10 @@
           "tenureBucketLabel": "10년 이상",
           "years": {
             "2026": {
-              "responses": 12,
-              "scoreSum": 116.0,
-              "sent": 32,
-              "rateResponses": 12
+              "responses": 13,
+              "scoreSum": 125.0,
+              "sent": 39,
+              "rateResponses": 13
             },
             "2023": {
               "responses": 13,
@@ -22634,7 +22642,7 @@
               "mentions": 1
             }
           ],
-          "latestResponseDate": "2026-10-31",
+          "latestResponseDate": "2026-11-11",
           "staffCdsid": "K-JUN"
         },
         {
@@ -22664,7 +22672,7 @@
             "2026": {
               "responses": 4,
               "scoreSum": 39.0,
-              "sent": 34,
+              "sent": 39,
               "rateResponses": 4
             }
           },
@@ -22742,7 +22750,7 @@
             "2026": {
               "responses": 10,
               "scoreSum": 93.0,
-              "sent": 62,
+              "sent": 67,
               "rateResponses": 10
             }
           },
@@ -22886,7 +22894,7 @@
             "2026": {
               "responses": 5,
               "scoreSum": 47.0,
-              "sent": 41,
+              "sent": 46,
               "rateResponses": 5
             }
           },
@@ -22964,7 +22972,7 @@
             "2026": {
               "responses": 5,
               "scoreSum": 48.0,
-              "sent": 29,
+              "sent": 30,
               "rateResponses": 5
             }
           },
@@ -23049,10 +23057,10 @@
               "sent": 10
             },
             "2026": {
-              "responses": 10,
-              "scoreSum": 94.0,
-              "sent": 48,
-              "rateResponses": 10
+              "responses": 11,
+              "scoreSum": 104.0,
+              "sent": 50,
+              "rateResponses": 11
             }
           },
           "commentResponses": 32,
@@ -23112,7 +23120,7 @@
               "mentions": 1
             }
           ],
-          "latestResponseDate": "2026-10-15",
+          "latestResponseDate": "2026-11-15",
           "staffCdsid": "H-KIM51"
         },
         {
@@ -23125,10 +23133,10 @@
           "tenureBucketLabel": "1년 이내",
           "years": {
             "2026": {
-              "responses": 7,
-              "scoreSum": 69.0,
-              "sent": 55,
-              "rateResponses": 7
+              "responses": 8,
+              "scoreSum": 79.0,
+              "sent": 58,
+              "rateResponses": 8
             }
           },
           "commentResponses": 4,
@@ -23148,7 +23156,7 @@
               "mentions": 1
             }
           ],
-          "latestResponseDate": "2026-11-10",
+          "latestResponseDate": "2026-11-21",
           "staffCdsid": "S-NA1"
         },
         {
@@ -23178,7 +23186,7 @@
             "2026": {
               "responses": 1,
               "scoreSum": 7.0,
-              "sent": 48,
+              "sent": 49,
               "rateResponses": 1
             }
           },
@@ -23254,7 +23262,7 @@
             "2026": {
               "responses": 12,
               "scoreSum": 108.0,
-              "sent": 57,
+              "sent": 61,
               "rateResponses": 12
             }
           },
@@ -23303,7 +23311,13 @@
           "staffCdsid": "W-YANG71"
         },
         {
-          "years": {},
+          "years": {
+            "2026": {
+              "responses": 0,
+              "scoreSum": 0,
+              "sent": 1
+            }
+          },
           "commentResponses": 0,
           "strengthKeywords": [],
           "improvementKeywords": [],
@@ -23343,7 +23357,7 @@
             "2026": {
               "responses": 7,
               "scoreSum": 69.0,
-              "sent": 54,
+              "sent": 56,
               "rateResponses": 7
             }
           },
@@ -23442,7 +23456,7 @@
             "2026": {
               "responses": 2,
               "scoreSum": 14.0,
-              "sent": 39,
+              "sent": 41,
               "rateResponses": 2
             }
           },
@@ -23531,10 +23545,10 @@
               "sent": 14
             },
             "2026": {
-              "responses": 8,
-              "scoreSum": 70.0,
-              "sent": 59,
-              "rateResponses": 8
+              "responses": 9,
+              "scoreSum": 80.0,
+              "sent": 62,
+              "rateResponses": 9
             }
           },
           "commentResponses": 39,
@@ -23610,7 +23624,7 @@
               "mentions": 1
             }
           ],
-          "latestResponseDate": "2026-10-10",
+          "latestResponseDate": "2026-11-23",
           "staffCdsid": "J-JEON11"
         },
         {
@@ -23625,7 +23639,7 @@
             "2026": {
               "responses": 7,
               "scoreSum": 68.0,
-              "sent": 50,
+              "sent": 53,
               "rateResponses": 7
             }
           },
@@ -23671,10 +23685,10 @@
               "sent": 3
             },
             "2026": {
-              "responses": 7,
-              "scoreSum": 57.0,
-              "sent": 61,
-              "rateResponses": 7
+              "responses": 8,
+              "scoreSum": 67.0,
+              "sent": 64,
+              "rateResponses": 8
             }
           },
           "commentResponses": 5,
@@ -23705,7 +23719,7 @@
             }
           ],
           "improvementKeywords": [],
-          "latestResponseDate": "2026-11-07",
+          "latestResponseDate": "2026-11-24",
           "staffCdsid": "M-HUH"
         },
         {
@@ -23735,7 +23749,7 @@
             "2026": {
               "responses": 5,
               "scoreSum": 45.0,
-              "sent": 42,
+              "sent": 44,
               "rateResponses": 5
             }
           },
@@ -23834,7 +23848,7 @@
             "2026": {
               "responses": 6,
               "scoreSum": 57.0,
-              "sent": 46,
+              "sent": 48,
               "rateResponses": 6
             }
           },
@@ -23933,7 +23947,7 @@
             "2026": {
               "responses": 6,
               "scoreSum": 56.0,
-              "sent": 37,
+              "sent": 41,
               "rateResponses": 6
             }
           },
@@ -24040,7 +24054,7 @@
             "2026": {
               "responses": 6,
               "scoreSum": 56.0,
-              "sent": 43,
+              "sent": 46,
               "rateResponses": 6
             }
           },
@@ -24242,7 +24256,7 @@
             "2026": {
               "responses": 9,
               "scoreSum": 87.0,
-              "sent": 86,
+              "sent": 91,
               "rateResponses": 9
             }
           },
@@ -24353,7 +24367,7 @@
             "2026": {
               "responses": 11,
               "scoreSum": 107.0,
-              "sent": 54,
+              "sent": 62,
               "rateResponses": 11
             }
           },
@@ -24448,7 +24462,7 @@
             "2026": {
               "responses": 10,
               "scoreSum": 95.0,
-              "sent": 44,
+              "sent": 49,
               "rateResponses": 10
             }
           },
@@ -24543,7 +24557,7 @@
             "2026": {
               "responses": 12,
               "scoreSum": 108.0,
-              "sent": 64,
+              "sent": 68,
               "rateResponses": 12
             }
           },
@@ -24619,7 +24633,7 @@
             "2026": {
               "responses": 4,
               "scoreSum": 37.0,
-              "sent": 67,
+              "sent": 74,
               "rateResponses": 4
             },
             "2025": {
@@ -24674,7 +24688,7 @@
             "2026": {
               "responses": 7,
               "scoreSum": 63.0,
-              "sent": 58,
+              "sent": 61,
               "rateResponses": 7
             }
           },
@@ -24777,7 +24791,7 @@
             "2026": {
               "responses": 8,
               "scoreSum": 77.0,
-              "sent": 60,
+              "sent": 63,
               "rateResponses": 8
             }
           },
@@ -24859,10 +24873,10 @@
           "tenureBucketLabel": "1~3년",
           "years": {
             "2026": {
-              "responses": 8,
-              "scoreSum": 70.0,
-              "sent": 53,
-              "rateResponses": 8
+              "responses": 9,
+              "scoreSum": 80.0,
+              "sent": 58,
+              "rateResponses": 9
             }
           },
           "commentResponses": 3,
@@ -24877,7 +24891,7 @@
             }
           ],
           "improvementKeywords": [],
-          "latestResponseDate": "2026-11-10",
+          "latestResponseDate": "2026-11-22",
           "staffCdsid": "J-LEE179"
         },
         {
@@ -24907,7 +24921,7 @@
             "2026": {
               "responses": 8,
               "scoreSum": 75.0,
-              "sent": 61,
+              "sent": 63,
               "rateResponses": 8
             }
           },
@@ -25014,7 +25028,7 @@
             "2026": {
               "responses": 11,
               "scoreSum": 103.0,
-              "sent": 66,
+              "sent": 71,
               "rateResponses": 11
             }
           },
@@ -25098,10 +25112,10 @@
               "sent": 11
             },
             "2026": {
-              "responses": 11,
-              "scoreSum": 104.0,
-              "sent": 73,
-              "rateResponses": 11
+              "responses": 12,
+              "scoreSum": 114.0,
+              "sent": 79,
+              "rateResponses": 12
             },
             "2023": {
               "responses": 0,
@@ -25170,7 +25184,7 @@
               "mentions": 2
             }
           ],
-          "latestResponseDate": "2026-10-10",
+          "latestResponseDate": "2026-11-15",
           "staffCdsid": "D-YANG16"
         },
         {
@@ -25200,7 +25214,7 @@
             "2026": {
               "responses": 6,
               "scoreSum": 56.0,
-              "sent": 32,
+              "sent": 36,
               "rateResponses": 6
             }
           },
@@ -25596,7 +25610,7 @@
             "2026": {
               "responses": 10,
               "scoreSum": 96.0,
-              "sent": 74,
+              "sent": 82,
               "rateResponses": 10
             }
           },
@@ -25672,7 +25686,7 @@
             "2026": {
               "responses": 11,
               "scoreSum": 103.0,
-              "sent": 77,
+              "sent": 84,
               "rateResponses": 11
             }
           },
@@ -25730,7 +25744,7 @@
             "2026": {
               "responses": 8,
               "scoreSum": 76.0,
-              "sent": 97,
+              "sent": 107,
               "rateResponses": 8
             }
           },
@@ -25824,7 +25838,7 @@
             "2026": {
               "responses": 5,
               "scoreSum": 41.0,
-              "sent": 41,
+              "sent": 45,
               "rateResponses": 5
             }
           },
@@ -26013,7 +26027,7 @@
             "2026": {
               "responses": 13,
               "scoreSum": 119.0,
-              "sent": 82,
+              "sent": 87,
               "rateResponses": 13
             }
           },
@@ -26102,7 +26116,7 @@
             "2026": {
               "responses": 4,
               "scoreSum": 36.0,
-              "sent": 66,
+              "sent": 71,
               "rateResponses": 4
             }
           },
@@ -26146,10 +26160,10 @@
               "sent": 18
             },
             "2026": {
-              "responses": 5,
-              "scoreSum": 46.0,
-              "sent": 46,
-              "rateResponses": 5
+              "responses": 7,
+              "scoreSum": 66.0,
+              "sent": 54,
+              "rateResponses": 7
             }
           },
           "commentResponses": 22,
@@ -26213,7 +26227,7 @@
               "mentions": 1
             }
           ],
-          "latestResponseDate": "2026-10-17",
+          "latestResponseDate": "2026-11-20",
           "staffCdsid": "T-KIM22"
         },
         {
@@ -26241,10 +26255,10 @@
               "sent": 13
             },
             "2026": {
-              "responses": 20,
-              "scoreSum": 159.0,
-              "sent": 85,
-              "rateResponses": 20
+              "responses": 21,
+              "scoreSum": 169.0,
+              "sent": 91,
+              "rateResponses": 21
             }
           },
           "commentResponses": 48,
@@ -26320,7 +26334,7 @@
               "mentions": 1
             }
           ],
-          "latestResponseDate": "2026-10-21",
+          "latestResponseDate": "2026-11-15",
           "staffCdsid": "H-MOON1"
         },
         {
@@ -26348,10 +26362,10 @@
               "sent": 13
             },
             "2026": {
-              "responses": 3,
-              "scoreSum": 29.0,
-              "sent": 47,
-              "rateResponses": 3
+              "responses": 5,
+              "scoreSum": 48.0,
+              "sent": 53,
+              "rateResponses": 5
             }
           },
           "commentResponses": 29,
@@ -26419,7 +26433,7 @@
               "mentions": 1
             }
           ],
-          "latestResponseDate": "2026-10-17",
+          "latestResponseDate": "2026-11-21",
           "staffCdsid": "K-LIM5"
         }
       ],
@@ -26489,7 +26503,7 @@
             "2026": {
               "responses": 8,
               "scoreSum": 79.0,
-              "sent": 44,
+              "sent": 47,
               "rateResponses": 8
             }
           },
@@ -26569,7 +26583,7 @@
             "2026": {
               "responses": 7,
               "scoreSum": 68.0,
-              "sent": 48,
+              "sent": 50,
               "rateResponses": 7
             }
           },
@@ -26619,7 +26633,7 @@
             "2026": {
               "responses": 7,
               "scoreSum": 60.0,
-              "sent": 59,
+              "sent": 60,
               "rateResponses": 7
             }
           },
@@ -26862,7 +26876,7 @@
             "2026": {
               "responses": 1,
               "scoreSum": 8.0,
-              "sent": 23,
+              "sent": 24,
               "rateResponses": 1
             }
           },
@@ -26945,7 +26959,7 @@
             "2026": {
               "responses": 3,
               "scoreSum": 18.0,
-              "sent": 37,
+              "sent": 39,
               "rateResponses": 3
             },
             "2023": {
@@ -27026,7 +27040,7 @@
             "2026": {
               "responses": 1,
               "scoreSum": 10.0,
-              "sent": 19,
+              "sent": 20,
               "rateResponses": 1
             }
           },
@@ -27061,10 +27075,10 @@
               "sent": 10
             },
             "2026": {
-              "responses": 4,
-              "scoreSum": 37.0,
-              "sent": 30,
-              "rateResponses": 4
+              "responses": 5,
+              "scoreSum": 44.0,
+              "sent": 35,
+              "rateResponses": 5
             }
           },
           "commentResponses": 13,
@@ -27115,7 +27129,7 @@
             }
           ],
           "improvementKeywords": [],
-          "latestResponseDate": "2026-11-07",
+          "latestResponseDate": "2026-11-14",
           "staffCdsid": "D-SEOL"
         },
         {
@@ -27130,7 +27144,7 @@
             "2026": {
               "responses": 1,
               "scoreSum": 8.0,
-              "sent": 3,
+              "sent": 5,
               "rateResponses": 1
             }
           },
@@ -27175,7 +27189,7 @@
             "2026": {
               "responses": 5,
               "scoreSum": 43.0,
-              "sent": 24,
+              "sent": 25,
               "rateResponses": 5
             },
             "2025": {
@@ -27258,7 +27272,7 @@
             "2026": {
               "responses": 5,
               "scoreSum": 47.0,
-              "sent": 37,
+              "sent": 39,
               "rateResponses": 5
             }
           },
@@ -27359,10 +27373,10 @@
               "sent": 8
             },
             "2026": {
-              "responses": 9,
-              "scoreSum": 81.0,
-              "sent": 67,
-              "rateResponses": 9
+              "responses": 11,
+              "scoreSum": 101.0,
+              "sent": 76,
+              "rateResponses": 11
             }
           },
           "commentResponses": 24,
@@ -27430,7 +27444,7 @@
               "mentions": 1
             }
           ],
-          "latestResponseDate": "2026-10-14",
+          "latestResponseDate": "2026-11-14",
           "staffCdsid": "J-LEE110"
         },
         {
@@ -27521,7 +27535,7 @@
             "2026": {
               "responses": 3,
               "scoreSum": 30.0,
-              "sent": 18,
+              "sent": 19,
               "rateResponses": 3
             }
           },
@@ -27723,7 +27737,7 @@
             "2026": {
               "responses": 4,
               "scoreSum": 34.0,
-              "sent": 28,
+              "sent": 32,
               "rateResponses": 4
             }
           },
@@ -27800,7 +27814,7 @@
             "2026": {
               "responses": 4,
               "scoreSum": 35.0,
-              "sent": 34,
+              "sent": 37,
               "rateResponses": 4
             },
             "2023": {
@@ -28039,7 +28053,7 @@
             "2026": {
               "responses": 5,
               "scoreSum": 34.0,
-              "sent": 30,
+              "sent": 32,
               "rateResponses": 5
             }
           },
@@ -28088,7 +28102,7 @@
             "2026": {
               "responses": 6,
               "scoreSum": 57.0,
-              "sent": 26,
+              "sent": 28,
               "rateResponses": 6
             }
           },
@@ -28286,7 +28300,7 @@
             "2026": {
               "responses": 11,
               "scoreSum": 98.0,
-              "sent": 50,
+              "sent": 55,
               "rateResponses": 11
             },
             "2025": {
@@ -28548,7 +28562,7 @@
             "2026": {
               "responses": 11,
               "scoreSum": 104.0,
-              "sent": 53,
+              "sent": 54,
               "rateResponses": 11
             }
           },
@@ -28643,7 +28657,7 @@
             "2026": {
               "responses": 8,
               "scoreSum": 74.0,
-              "sent": 64,
+              "sent": 69,
               "rateResponses": 8
             }
           },
@@ -28904,7 +28918,7 @@
             "2026": {
               "responses": 3,
               "scoreSum": 28.0,
-              "sent": 15,
+              "sent": 17,
               "rateResponses": 3
             }
           },
@@ -28950,7 +28964,7 @@
             "2026": {
               "responses": 7,
               "scoreSum": 63.0,
-              "sent": 54,
+              "sent": 57,
               "rateResponses": 7
             }
           },
@@ -29021,10 +29035,10 @@
         {
           "years": {
             "2026": {
-              "responses": 1,
-              "scoreSum": 10.0,
-              "sent": 8,
-              "rateResponses": 1
+              "responses": 2,
+              "scoreSum": 19.0,
+              "sent": 12,
+              "rateResponses": 2
             }
           },
           "commentResponses": 0,
@@ -29038,7 +29052,7 @@
           "tenureBucket": "under-3m",
           "tenureBucketLabel": "3개월 이내",
           "staffCdsid": "J-LEE199",
-          "latestResponseDate": "2026-10-29"
+          "latestResponseDate": "2026-11-14"
         },
         {
           "name": "이진섭",
@@ -29067,7 +29081,7 @@
             "2026": {
               "responses": 4,
               "scoreSum": 28.0,
-              "sent": 39,
+              "sent": 40,
               "rateResponses": 4
             }
           },
@@ -29135,7 +29149,7 @@
             "2026": {
               "responses": 6,
               "scoreSum": 55.0,
-              "sent": 55,
+              "sent": 58,
               "rateResponses": 6
             }
           },
@@ -29271,7 +29285,7 @@
             "2026": {
               "responses": 13,
               "scoreSum": 121.0,
-              "sent": 68,
+              "sent": 69,
               "rateResponses": 13
             }
           },
@@ -29354,7 +29368,7 @@
             "2026": {
               "responses": 9,
               "scoreSum": 83.0,
-              "sent": 55,
+              "sent": 57,
               "rateResponses": 9
             }
           },
@@ -29713,7 +29727,7 @@
             "2026": {
               "responses": 3,
               "scoreSum": 29.0,
-              "sent": 46,
+              "sent": 49,
               "rateResponses": 3
             }
           },
@@ -29764,7 +29778,7 @@
             "2026": {
               "responses": 9,
               "scoreSum": 87.0,
-              "sent": 52,
+              "sent": 55,
               "rateResponses": 9
             }
           },
@@ -29830,7 +29844,7 @@
             "2026": {
               "responses": 4,
               "scoreSum": 38.0,
-              "sent": 44,
+              "sent": 46,
               "rateResponses": 4
             }
           },
@@ -29916,7 +29930,7 @@
             "2026": {
               "responses": 4,
               "scoreSum": 35.0,
-              "sent": 12,
+              "sent": 13,
               "rateResponses": 4
             }
           },
@@ -29980,10 +29994,10 @@
               "sent": 12
             },
             "2026": {
-              "responses": 3,
-              "scoreSum": 30.0,
-              "sent": 65,
-              "rateResponses": 3
+              "responses": 4,
+              "scoreSum": 39.0,
+              "sent": 68,
+              "rateResponses": 4
             }
           },
           "commentResponses": 30,
@@ -30039,7 +30053,7 @@
               "mentions": 1
             }
           ],
-          "latestResponseDate": "2026-08-27",
+          "latestResponseDate": "2026-11-18",
           "staffCdsid": "H-CHOI11"
         },
         {
@@ -30175,7 +30189,7 @@
             "2026": {
               "responses": 5,
               "scoreSum": 49.0,
-              "sent": 25,
+              "sent": 26,
               "rateResponses": 5
             },
             "2025": {
@@ -30280,10 +30294,10 @@
               "sent": 1
             },
             "2026": {
-              "responses": 6,
-              "scoreSum": 58.0,
-              "sent": 116,
-              "rateResponses": 6
+              "responses": 7,
+              "scoreSum": 66.0,
+              "sent": 120,
+              "rateResponses": 7
             }
           },
           "commentResponses": 5,
@@ -30302,7 +30316,7 @@
             }
           ],
           "improvementKeywords": [],
-          "latestResponseDate": "2026-11-05",
+          "latestResponseDate": "2026-11-12",
           "staffCdsid": "K-KIM47"
         },
         {
@@ -30315,10 +30329,10 @@
           "tenureBucketLabel": "1~3년",
           "years": {
             "2026": {
-              "responses": 7,
-              "scoreSum": 69.0,
-              "sent": 65,
-              "rateResponses": 7
+              "responses": 9,
+              "scoreSum": 88.0,
+              "sent": 74,
+              "rateResponses": 9
             },
             "2025": {
               "responses": 0,
@@ -30350,7 +30364,7 @@
             }
           ],
           "improvementKeywords": [],
-          "latestResponseDate": "2026-10-23",
+          "latestResponseDate": "2026-11-21",
           "staffCdsid": "K-KIM48"
         },
         {
@@ -30370,7 +30384,7 @@
             "2026": {
               "responses": 9,
               "scoreSum": 90.0,
-              "sent": 59,
+              "sent": 61,
               "rateResponses": 9
             },
             "2024": {
@@ -30447,10 +30461,10 @@
               "sent": 12
             },
             "2026": {
-              "responses": 6,
-              "scoreSum": 58.0,
-              "sent": 43,
-              "rateResponses": 6
+              "responses": 8,
+              "scoreSum": 78.0,
+              "sent": 53,
+              "rateResponses": 8
             }
           },
           "commentResponses": 39,
@@ -30514,7 +30528,7 @@
               "mentions": 1
             }
           ],
-          "latestResponseDate": "2026-10-21",
+          "latestResponseDate": "2026-11-15",
           "staffCdsid": "D-KIM32"
         },
         {
@@ -30532,10 +30546,10 @@
               "sent": 4
             },
             "2026": {
-              "responses": 13,
-              "scoreSum": 113.0,
-              "sent": 48,
-              "rateResponses": 13
+              "responses": 15,
+              "scoreSum": 130.0,
+              "sent": 51,
+              "rateResponses": 15
             },
             "2024": {
               "responses": 5,
@@ -30600,7 +30614,7 @@
               "mentions": 1
             }
           ],
-          "latestResponseDate": "2026-11-10",
+          "latestResponseDate": "2026-11-19",
           "staffCdsid": "S-KIM113"
         },
         {
@@ -30620,7 +30634,7 @@
             "2026": {
               "responses": 19,
               "scoreSum": 187.0,
-              "sent": 97,
+              "sent": 111,
               "rateResponses": 19
             }
           },
@@ -30677,10 +30691,10 @@
           "tenureBucketLabel": "1년 이내",
           "years": {
             "2026": {
-              "responses": 11,
-              "scoreSum": 103.0,
-              "sent": 79,
-              "rateResponses": 11
+              "responses": 12,
+              "scoreSum": 113.0,
+              "sent": 94,
+              "rateResponses": 12
             },
             "2023": {
               "responses": 2,
@@ -30733,7 +30747,7 @@
               "mentions": 1
             }
           ],
-          "latestResponseDate": "2026-11-05",
+          "latestResponseDate": "2026-11-11",
           "staffCdsid": "J-AHN9"
         },
         {
@@ -30746,10 +30760,10 @@
           "tenureBucketLabel": "1년 이내",
           "years": {
             "2026": {
-              "responses": 16,
-              "scoreSum": 143.0,
-              "sent": 69,
-              "rateResponses": 16
+              "responses": 17,
+              "scoreSum": 153.0,
+              "sent": 77,
+              "rateResponses": 17
             }
           },
           "commentResponses": 8,
@@ -30789,7 +30803,7 @@
               "mentions": 1
             }
           ],
-          "latestResponseDate": "2026-10-25",
+          "latestResponseDate": "2026-11-21",
           "staffCdsid": "H-LIM8"
         },
         {
@@ -30879,7 +30893,7 @@
             "2026": {
               "responses": 15,
               "scoreSum": 144.0,
-              "sent": 59,
+              "sent": 63,
               "rateResponses": 15
             }
           },
@@ -30979,7 +30993,7 @@
             "2026": {
               "responses": 1,
               "scoreSum": 10.0,
-              "sent": 20,
+              "sent": 22,
               "rateResponses": 1
             }
           },
@@ -31092,7 +31106,7 @@
             "2026": {
               "responses": 4,
               "scoreSum": 39.0,
-              "sent": 58,
+              "sent": 61,
               "rateResponses": 4
             },
             "2023": {
@@ -31374,7 +31388,7 @@
             "2026": {
               "responses": 10,
               "scoreSum": 92.0,
-              "sent": 45,
+              "sent": 52,
               "rateResponses": 10
             }
           },
@@ -31455,7 +31469,7 @@
             "2026": {
               "responses": 12,
               "scoreSum": 116.0,
-              "sent": 63,
+              "sent": 68,
               "rateResponses": 12
             }
           },
@@ -31502,7 +31516,7 @@
             "2026": {
               "responses": 4,
               "scoreSum": 38.0,
-              "sent": 33,
+              "sent": 35,
               "rateResponses": 4
             }
           },
@@ -31552,7 +31566,7 @@
             "2026": {
               "responses": 6,
               "scoreSum": 57.0,
-              "sent": 56,
+              "sent": 61,
               "rateResponses": 6
             }
           },
@@ -31645,10 +31659,10 @@
               "sent": 22
             },
             "2026": {
-              "responses": 6,
-              "scoreSum": 59.0,
-              "sent": 58,
-              "rateResponses": 6
+              "responses": 10,
+              "scoreSum": 99.0,
+              "sent": 82,
+              "rateResponses": 10
             }
           },
           "commentResponses": 55,
@@ -31712,7 +31726,7 @@
               "mentions": 1
             }
           ],
-          "latestResponseDate": "2026-10-05",
+          "latestResponseDate": "2026-11-11",
           "staffCdsid": "J-JANG7"
         }
       ],
@@ -31755,10 +31769,10 @@
           "tenureBucketLabel": "1년 이내",
           "years": {
             "2026": {
-              "responses": 8,
-              "scoreSum": 78.0,
-              "sent": 61,
-              "rateResponses": 8
+              "responses": 9,
+              "scoreSum": 88.0,
+              "sent": 69,
+              "rateResponses": 9
             }
           },
           "commentResponses": 4,
@@ -31790,7 +31804,7 @@
               "mentions": 1
             }
           ],
-          "latestResponseDate": "2026-10-24",
+          "latestResponseDate": "2026-11-22",
           "staffCdsid": "C-PARK18"
         },
         {
@@ -31820,7 +31834,7 @@
             "2026": {
               "responses": 20,
               "scoreSum": 186.0,
-              "sent": 90,
+              "sent": 93,
               "rateResponses": 20
             }
           },
@@ -31909,7 +31923,7 @@
             "2026": {
               "responses": 2,
               "scoreSum": 20.0,
-              "sent": 12,
+              "sent": 15,
               "rateResponses": 2
             }
           },
@@ -31941,10 +31955,10 @@
               "sent": 7
             },
             "2026": {
-              "responses": 8,
-              "scoreSum": 78.0,
-              "sent": 75,
-              "rateResponses": 8
+              "responses": 9,
+              "scoreSum": 88.0,
+              "sent": 82,
+              "rateResponses": 9
             }
           },
           "commentResponses": 10,
@@ -31971,7 +31985,7 @@
             }
           ],
           "improvementKeywords": [],
-          "latestResponseDate": "2026-11-06",
+          "latestResponseDate": "2026-11-13",
           "staffCdsid": "Y-LEE36"
         },
         {
@@ -31986,7 +32000,7 @@
             "2026": {
               "responses": 14,
               "scoreSum": 128.0,
-              "sent": 101,
+              "sent": 105,
               "rateResponses": 14
             }
           },
@@ -32039,7 +32053,7 @@
             "2026": {
               "responses": 14,
               "scoreSum": 131.0,
-              "sent": 84,
+              "sent": 89,
               "rateResponses": 14
             }
           },
@@ -32121,10 +32135,10 @@
           "tenureBucketLabel": "1~3년",
           "years": {
             "2026": {
-              "responses": 10,
-              "scoreSum": 93.0,
-              "sent": 79,
-              "rateResponses": 10
+              "responses": 11,
+              "scoreSum": 103.0,
+              "sent": 85,
+              "rateResponses": 11
             },
             "2025": {
               "responses": 0,
@@ -32173,7 +32187,7 @@
               "mentions": 1
             }
           ],
-          "latestResponseDate": "2026-10-24",
+          "latestResponseDate": "2026-11-20",
           "staffCdsid": "D-JO1"
         },
         {
@@ -32203,7 +32217,7 @@
             "2026": {
               "responses": 12,
               "scoreSum": 117.0,
-              "sent": 76,
+              "sent": 80,
               "rateResponses": 12
             }
           },
@@ -32295,10 +32309,10 @@
               "sent": 14
             },
             "2026": {
-              "responses": 19,
-              "scoreSum": 180.0,
-              "sent": 105,
-              "rateResponses": 19
+              "responses": 20,
+              "scoreSum": 190.0,
+              "sent": 108,
+              "rateResponses": 20
             }
           },
           "commentResponses": 22,
@@ -32354,7 +32368,7 @@
               "mentions": 1
             }
           ],
-          "latestResponseDate": "2026-11-07",
+          "latestResponseDate": "2026-11-13",
           "staffCdsid": "S-JUNG11"
         }
       ],
