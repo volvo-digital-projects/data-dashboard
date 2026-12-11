@@ -3,7 +3,7 @@
     "workbook": "voc회신건수.xlsx",
     "vocThrough": "2026-11-24",
     "rosterCheckedAt": "2026-12-11",
-    "rosterSyncedAt": "2026-12-11T11:10:08+09:00",
+    "rosterSyncedAt": "2026-12-11T15:18:12+09:00",
     "rosterSource": "Volvo Car Korea Sales DMS",
     "rosterRule": "퇴사일자 공란 재직자 · 39개 전시장 · 영업직원/영업팀장 · 직원권한 우선",
     "rosterUpdateSchedule": "매일 06:00·10:00·14:00·18:00 KST",
@@ -5646,50 +5646,6 @@
           "staffCdsid": "J-PARK76"
         },
         {
-          "name": "방영민",
-          "role": "영업직원",
-          "jobTitle": "대리",
-          "hireDate": "2025-03-12",
-          "tenureMonths": 20,
-          "tenureBucket": "1-3y",
-          "tenureBucketLabel": "1~3년",
-          "years": {
-            "2025": {
-              "responses": 2,
-              "scoreSum": 20.0,
-              "sent": 7
-            },
-            "2026": {
-              "responses": 4,
-              "scoreSum": 39.0,
-              "sent": 22,
-              "rateResponses": 4
-            }
-          },
-          "commentResponses": 4,
-          "strengthKeywords": [
-            {
-              "label": "친절·정중 응대",
-              "mentions": 3
-            },
-            {
-              "label": "비교·장단점 안내",
-              "mentions": 2
-            },
-            {
-              "label": "이해하기 쉬운 설명",
-              "mentions": 1
-            },
-            {
-              "label": "상세·꼼꼼한 설명",
-              "mentions": 1
-            }
-          ],
-          "improvementKeywords": [],
-          "latestResponseDate": "2026-11-03",
-          "staffCdsid": "Y-BANG2"
-        },
-        {
           "name": "오영재",
           "role": "영업직원",
           "jobTitle": "차장",
@@ -6427,6 +6383,51 @@
         }
       ],
       "formerEmployees": [
+        {
+          "name": "방영민",
+          "role": "영업직원",
+          "jobTitle": "대리",
+          "hireDate": "2025-03-12",
+          "tenureMonths": 20,
+          "tenureBucket": "1-3y",
+          "tenureBucketLabel": "1~3년",
+          "years": {
+            "2025": {
+              "responses": 2,
+              "scoreSum": 20.0,
+              "sent": 7
+            },
+            "2026": {
+              "responses": 4,
+              "scoreSum": 39.0,
+              "sent": 22,
+              "rateResponses": 4
+            }
+          },
+          "commentResponses": 4,
+          "strengthKeywords": [
+            {
+              "label": "친절·정중 응대",
+              "mentions": 3
+            },
+            {
+              "label": "비교·장단점 안내",
+              "mentions": 2
+            },
+            {
+              "label": "이해하기 쉬운 설명",
+              "mentions": 1
+            },
+            {
+              "label": "상세·꼼꼼한 설명",
+              "mentions": 1
+            }
+          ],
+          "improvementKeywords": [],
+          "latestResponseDate": "2026-11-03",
+          "archivedAt": "2026-12-11",
+          "archiveReason": "Sales-DMS 현재 명단 제외"
+        },
         {
           "name": "백승환",
           "role": "영업직원",
