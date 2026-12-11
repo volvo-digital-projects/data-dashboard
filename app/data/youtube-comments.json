@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-11T03:24:54.405573+00:00",
+  "checkedAt": "2026-12-11T06:24:55.122173+00:00",
   "method": "YouTube Data API v3 · 채널 전체 공개 댓글·답글 순회 · 운영자 전화번호 홍보 제외 · 부정 표현은 문맥 검토 대기",
   "channels": {
     "UCcV36lNLeotgr02P605R2yA": {
@@ -10979,15 +10979,15 @@
       "excludedOwnerPromotions": 47
     },
     "UCk1BctjD6nPVTIEA52FACcw": {
-      "total": 1030,
+      "total": 1036,
       "videos": 54,
       "completeVideos": 54,
       "partialVideos": 0,
       "unavailableVideos": 0,
       "counts": {
-        "positive": 36,
+        "positive": 38,
         "suggestion": 0,
-        "other": 536,
+        "other": 540,
         "review": 40,
         "owner": 418
       },
@@ -11000,6 +11000,60 @@
           "videoId": "8RRsHKRw5zI",
           "kind": "video",
           "url": "https://www.youtube.com/watch?v=8RRsHKRw5zI&lc=Ugyr4lPU7GHRlQ8fBIh4AaABAg"
+        },
+        {
+          "id": "Ugyr4lPU7GHRlQ8fBIh4AaABAg.AeE-SWMiswxAeGHSpLrDos",
+          "category": "other",
+          "topic": "중립·기타",
+          "summary": "긍정·개선 방향을 단정할 수 없는 질문 또는 기타 의견입니다.",
+          "videoId": "8RRsHKRw5zI",
+          "kind": "video",
+          "url": "https://www.youtube.com/watch?v=8RRsHKRw5zI&lc=Ugyr4lPU7GHRlQ8fBIh4AaABAg.AeE-SWMiswxAeGHSpLrDos"
+        },
+        {
+          "id": "Ugyr4lPU7GHRlQ8fBIh4AaABAg.AeE-SWMiswxAeGJ5R8SBHb",
+          "category": "other",
+          "topic": "중립·기타",
+          "summary": "긍정·개선 방향을 단정할 수 없는 질문 또는 기타 의견입니다.",
+          "videoId": "8RRsHKRw5zI",
+          "kind": "video",
+          "url": "https://www.youtube.com/watch?v=8RRsHKRw5zI&lc=Ugyr4lPU7GHRlQ8fBIh4AaABAg.AeE-SWMiswxAeGJ5R8SBHb"
+        },
+        {
+          "id": "Ugyr4lPU7GHRlQ8fBIh4AaABAg.AeE-SWMiswxAeGL2MP9vSH",
+          "category": "other",
+          "topic": "중립·기타",
+          "summary": "긍정·개선 방향을 단정할 수 없는 질문 또는 기타 의견입니다.",
+          "videoId": "8RRsHKRw5zI",
+          "kind": "video",
+          "url": "https://www.youtube.com/watch?v=8RRsHKRw5zI&lc=Ugyr4lPU7GHRlQ8fBIh4AaABAg.AeE-SWMiswxAeGL2MP9vSH"
+        },
+        {
+          "id": "Ugyr4lPU7GHRlQ8fBIh4AaABAg.AeE-SWMiswxAeGRmwYhvkL",
+          "category": "other",
+          "topic": "중립·기타",
+          "summary": "긍정·개선 방향을 단정할 수 없는 질문 또는 기타 의견입니다.",
+          "videoId": "8RRsHKRw5zI",
+          "kind": "video",
+          "url": "https://www.youtube.com/watch?v=8RRsHKRw5zI&lc=Ugyr4lPU7GHRlQ8fBIh4AaABAg.AeE-SWMiswxAeGRmwYhvkL"
+        },
+        {
+          "id": "Ugyr4lPU7GHRlQ8fBIh4AaABAg.AeE-SWMiswxAeGSkny2ld9",
+          "category": "positive",
+          "topic": "영상·콘텐츠 반응",
+          "summary": "관련 긍정 표현을 자동 탐지했습니다. 직원 능력 판정은 아닙니다.",
+          "videoId": "8RRsHKRw5zI",
+          "kind": "video",
+          "url": "https://www.youtube.com/watch?v=8RRsHKRw5zI&lc=Ugyr4lPU7GHRlQ8fBIh4AaABAg.AeE-SWMiswxAeGSkny2ld9"
+        },
+        {
+          "id": "Ugyr4lPU7GHRlQ8fBIh4AaABAg.AeE-SWMiswxAeGTHtoUzj4",
+          "category": "positive",
+          "topic": "영상·콘텐츠 반응",
+          "summary": "관련 긍정 표현을 자동 탐지했습니다. 직원 능력 판정은 아닙니다.",
+          "videoId": "8RRsHKRw5zI",
+          "kind": "video",
+          "url": "https://www.youtube.com/watch?v=8RRsHKRw5zI&lc=Ugyr4lPU7GHRlQ8fBIh4AaABAg.AeE-SWMiswxAeGTHtoUzj4"
         },
         {
           "id": "UgxNxUMgOkFvIqxEn4Z4AaABAg",
@@ -21876,7 +21930,7 @@
       "excludedOwnerPromotions": 12
     },
     "UCUGnMnHdpXTdEI_j8-Vk7Eg": {
-      "total": 962,
+      "total": 963,
       "videos": 106,
       "completeVideos": 106,
       "partialVideos": 0,
@@ -21884,11 +21938,20 @@
       "counts": {
         "positive": 105,
         "suggestion": 0,
-        "other": 562,
+        "other": 563,
         "review": 35,
         "owner": 260
       },
       "entries": [
+        {
+          "id": "Ugx1VO9IFcS6H1RNk014AaABAg",
+          "category": "other",
+          "topic": "중립·기타",
+          "summary": "긍정·개선 방향을 단정할 수 없는 질문 또는 기타 의견입니다.",
+          "videoId": "P24hOkq2BwQ",
+          "kind": "video",
+          "url": "https://www.youtube.com/watch?v=P24hOkq2BwQ&lc=Ugx1VO9IFcS6H1RNk014AaABAg"
+        },
         {
           "id": "UgxmwtLmWYZ7U7Pg0_F4AaABAg",
           "category": "other",
@@ -42967,5 +43030,5 @@
       "excludedOwnerPromotions": 13
     }
   },
-  "apiCalls": 49
+  "apiCalls": 50
 }
