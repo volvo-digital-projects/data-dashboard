@@ -71,19 +71,19 @@
     {
       "id": "1-3y",
       "label": "1~3년",
-      "employeeCount": 87,
-      "respondingEmployees": 87,
-      "responses": 1392,
-      "scoreSum": 13016.0,
+      "employeeCount": 86,
+      "respondingEmployees": 86,
+      "responses": 1352,
+      "scoreSum": 12637.0,
       "average": 9.35
     },
     {
       "id": "3-5y",
       "label": "3~5년",
-      "employeeCount": 70,
-      "respondingEmployees": 70,
-      "responses": 2836,
-      "scoreSum": 26628.0,
+      "employeeCount": 71,
+      "respondingEmployees": 71,
+      "responses": 2876,
+      "scoreSum": 27007.0,
       "average": 9.39
     },
     {
