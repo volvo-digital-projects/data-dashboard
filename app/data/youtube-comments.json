@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-13T03:40:45.742373+00:00",
+  "checkedAt": "2026-12-13T05:43:51.162768+00:00",
   "method": "YouTube Data API v3 · 채널 전체 공개 댓글·답글 순회 · 운영자 전화번호 홍보 제외 · 부정 표현은 문맥 검토 대기",
   "channels": {
     "UCcV36lNLeotgr02P605R2yA": {
@@ -11102,19 +11102,37 @@
       "excludedOwnerPromotions": 47
     },
     "UCk1BctjD6nPVTIEA52FACcw": {
-      "total": 1036,
-      "videos": 54,
-      "completeVideos": 54,
+      "total": 1038,
+      "videos": 55,
+      "completeVideos": 55,
       "partialVideos": 0,
       "unavailableVideos": 0,
       "counts": {
-        "positive": 38,
+        "positive": 39,
         "suggestion": 0,
         "other": 540,
         "review": 40,
-        "owner": 418
+        "owner": 419
       },
       "entries": [
+        {
+          "id": "UgxIvl87-mNov_UVUnl4AaABAg",
+          "category": "positive",
+          "topic": "영상·콘텐츠 반응",
+          "summary": "관련 긍정 표현을 자동 탐지했습니다. 직원 능력 판정은 아닙니다.",
+          "videoId": "wB0FPN66rKo",
+          "kind": "video",
+          "url": "https://www.youtube.com/watch?v=wB0FPN66rKo&lc=UgxIvl87-mNov_UVUnl4AaABAg"
+        },
+        {
+          "id": "UgxIvl87-mNov_UVUnl4AaABAg.AeLV7ldxvxMAeLVOT8cRNT",
+          "category": "owner",
+          "topic": "운영자 답글",
+          "summary": "채널 운영자 답글로 의견 분석에서 분리했습니다.",
+          "videoId": "wB0FPN66rKo",
+          "kind": "video",
+          "url": "https://www.youtube.com/watch?v=wB0FPN66rKo&lc=UgxIvl87-mNov_UVUnl4AaABAg.AeLV7ldxvxMAeLVOT8cRNT"
+        },
         {
           "id": "Ugyr4lPU7GHRlQ8fBIh4AaABAg",
           "category": "review",
@@ -20442,6 +20460,12 @@
       ],
       "coverage": [
         {
+          "id": "wB0FPN66rKo",
+          "kind": "video",
+          "status": "complete",
+          "reported": null
+        },
+        {
           "id": "8RRsHKRw5zI",
           "kind": "video",
           "status": "complete",
@@ -22053,19 +22077,28 @@
       "excludedOwnerPromotions": 12
     },
     "UCUGnMnHdpXTdEI_j8-Vk7Eg": {
-      "total": 967,
+      "total": 968,
       "videos": 106,
       "completeVideos": 106,
       "partialVideos": 0,
       "unavailableVideos": 0,
       "counts": {
-        "positive": 106,
+        "positive": 107,
         "suggestion": 0,
         "other": 565,
         "review": 36,
         "owner": 260
       },
       "entries": [
+        {
+          "id": "Ugy6PpCh_mbZwMMDt-l4AaABAg",
+          "category": "positive",
+          "topic": "친절·상담 응대",
+          "summary": "관련 긍정 표현을 자동 탐지했습니다. 직원 능력 판정은 아닙니다.",
+          "videoId": "P24hOkq2BwQ",
+          "kind": "video",
+          "url": "https://www.youtube.com/watch?v=P24hOkq2BwQ&lc=Ugy6PpCh_mbZwMMDt-l4AaABAg"
+        },
         {
           "id": "UgxblU8h-j3MnuHALLF4AaABAg",
           "category": "other",
@@ -30772,6 +30805,12 @@
       ],
       "coverage": [
         {
+          "id": "P24hOkq2BwQ",
+          "kind": "video",
+          "status": "complete",
+          "reported": null
+        },
+        {
           "id": "KNBRPPPEMTs",
           "kind": "video",
           "status": "complete",
@@ -30785,12 +30824,6 @@
         },
         {
           "id": "Xse1ChNfah0",
-          "kind": "video",
-          "status": "complete",
-          "reported": null
-        },
-        {
-          "id": "P24hOkq2BwQ",
           "kind": "video",
           "status": "complete",
           "reported": null
@@ -33793,7 +33826,7 @@
         }
       ],
       "status": "complete",
-      "excludedOwnerPromotions": 97
+      "excludedOwnerPromotions": 98
     },
     "UCurMOPSGnB1qrFabcfzu7Ig": {
       "total": 0,
@@ -33814,7 +33847,7 @@
       "excludedOwnerPromotions": 0
     },
     "UC6LM-e4xY2PkXzE1-f3qSrg": {
-      "total": 76,
+      "total": 77,
       "videos": 15,
       "completeVideos": 15,
       "partialVideos": 0,
@@ -33824,7 +33857,7 @@
         "suggestion": 0,
         "other": 39,
         "review": 3,
-        "owner": 26
+        "owner": 27
       },
       "entries": [
         {
@@ -33835,6 +33868,15 @@
           "videoId": "ndUkWB9axHU",
           "kind": "video",
           "url": "https://www.youtube.com/watch?v=ndUkWB9axHU&lc=UgxyBZQGfgFnduNDv3x4AaABAg"
+        },
+        {
+          "id": "UgxyBZQGfgFnduNDv3x4AaABAg.AeABJfOlTl3AeLZPY57MHn",
+          "category": "owner",
+          "topic": "운영자 답글",
+          "summary": "채널 운영자 답글로 의견 분석에서 분리했습니다.",
+          "videoId": "ndUkWB9axHU",
+          "kind": "video",
+          "url": "https://www.youtube.com/watch?v=ndUkWB9axHU&lc=UgxyBZQGfgFnduNDv3x4AaABAg.AeABJfOlTl3AeLZPY57MHn"
         },
         {
           "id": "UgwzNkk3VpvlWvepFUJ4AaABAg",
