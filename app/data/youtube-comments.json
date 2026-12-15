@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-15T06:14:52.734827+00:00",
+  "checkedAt": "2026-12-15T23:20:02.355822+00:00",
   "method": "YouTube Data API v3 · 채널 전체 공개 댓글·답글 순회 · 운영자 전화번호 홍보 제외 · 부정 표현은 문맥 검토 대기",
   "channels": {
     "UCcV36lNLeotgr02P605R2yA": {
@@ -11153,7 +11153,7 @@
       "excludedOwnerPromotions": 47
     },
     "UCk1BctjD6nPVTIEA52FACcw": {
-      "total": 1044,
+      "total": 1045,
       "videos": 55,
       "completeVideos": 55,
       "partialVideos": 0,
@@ -11161,11 +11161,20 @@
       "counts": {
         "positive": 39,
         "suggestion": 0,
-        "other": 544,
+        "other": 545,
         "review": 40,
         "owner": 421
       },
       "entries": [
+        {
+          "id": "Ugxtf5pgbWfSCOV-5V54AaABAg",
+          "category": "other",
+          "topic": "중립·기타",
+          "summary": "긍정·개선 방향을 단정할 수 없는 질문 또는 기타 의견입니다.",
+          "videoId": "Ogbvr006gyc",
+          "kind": "video",
+          "url": "https://www.youtube.com/watch?v=Ogbvr006gyc&lc=Ugxtf5pgbWfSCOV-5V54AaABAg"
+        },
         {
           "id": "Ugzm0XN7_0A-J-06OHJ4AaABAg",
           "category": "other",
@@ -20565,6 +20574,12 @@
       ],
       "coverage": [
         {
+          "id": "Ogbvr006gyc",
+          "kind": "video",
+          "status": "complete",
+          "reported": null
+        },
+        {
           "id": "wB0FPN66rKo",
           "kind": "video",
           "status": "complete",
@@ -20733,12 +20748,6 @@
           "reported": null
         },
         {
-          "id": "Ogbvr006gyc",
-          "kind": "video",
-          "status": "complete",
-          "reported": null
-        },
-        {
           "id": "HCxY5OS4iHk",
           "kind": "video",
           "status": "complete",
@@ -20899,7 +20908,7 @@
       "excludedOwnerPromotions": 21
     },
     "UC0QgBtIY01DBw2UC4v_I2eA": {
-      "total": 127,
+      "total": 128,
       "videos": 20,
       "completeVideos": 20,
       "partialVideos": 0,
@@ -20907,11 +20916,20 @@
       "counts": {
         "positive": 11,
         "suggestion": 0,
-        "other": 62,
+        "other": 63,
         "review": 4,
         "owner": 50
       },
       "entries": [
+        {
+          "id": "UgyrJpTJSm2NN-0K0gZ4AaABAg",
+          "category": "other",
+          "topic": "중립·기타",
+          "summary": "긍정·개선 방향을 단정할 수 없는 질문 또는 기타 의견입니다.",
+          "videoId": "3CtMYRYqRVo",
+          "kind": "video",
+          "url": "https://www.youtube.com/watch?v=3CtMYRYqRVo&lc=UgyrJpTJSm2NN-0K0gZ4AaABAg"
+        },
         {
           "id": "Ugza_T6lfxvNdI4Y3Gt4AaABAg",
           "category": "other",
@@ -22182,19 +22200,28 @@
       "excludedOwnerPromotions": 12
     },
     "UCUGnMnHdpXTdEI_j8-Vk7Eg": {
-      "total": 969,
+      "total": 971,
       "videos": 106,
       "completeVideos": 106,
       "partialVideos": 0,
       "unavailableVideos": 0,
       "counts": {
-        "positive": 107,
+        "positive": 108,
         "suggestion": 0,
-        "other": 564,
+        "other": 565,
         "review": 37,
         "owner": 261
       },
       "entries": [
+        {
+          "id": "UgznQsMGjkOZwkHD-TR4AaABAg",
+          "category": "positive",
+          "topic": "설명·정보 전달",
+          "summary": "관련 긍정 표현을 자동 탐지했습니다. 직원 능력 판정은 아닙니다.",
+          "videoId": "Xse1ChNfah0",
+          "kind": "video",
+          "url": "https://www.youtube.com/watch?v=Xse1ChNfah0&lc=UgznQsMGjkOZwkHD-TR4AaABAg"
+        },
         {
           "id": "UgyNEZMbd-dg9WeHtMF4AaABAg",
           "category": "review",
@@ -22212,6 +22239,15 @@
           "videoId": "Sn91H_mN5OA",
           "kind": "video",
           "url": "https://www.youtube.com/watch?v=Sn91H_mN5OA&lc=UgyNEZMbd-dg9WeHtMF4AaABAg.AeQi02whUNfAeQl4ho-K7R"
+        },
+        {
+          "id": "UgyNEZMbd-dg9WeHtMF4AaABAg.AeQi02whUNfAeR25WW9OGf",
+          "category": "other",
+          "topic": "중립·기타",
+          "summary": "긍정·개선 방향을 단정할 수 없는 질문 또는 기타 의견입니다.",
+          "videoId": "Sn91H_mN5OA",
+          "kind": "video",
+          "url": "https://www.youtube.com/watch?v=Sn91H_mN5OA&lc=UgyNEZMbd-dg9WeHtMF4AaABAg.AeQi02whUNfAeR25WW9OGf"
         },
         {
           "id": "Ugy6PpCh_mbZwMMDt-l4AaABAg",
@@ -30919,6 +30955,12 @@
       ],
       "coverage": [
         {
+          "id": "Xse1ChNfah0",
+          "kind": "video",
+          "status": "complete",
+          "reported": null
+        },
+        {
           "id": "Sn91H_mN5OA",
           "kind": "video",
           "status": "complete",
@@ -30938,12 +30980,6 @@
         },
         {
           "id": "N_GhqEhjaYI",
-          "kind": "video",
-          "status": "complete",
-          "reported": null
-        },
-        {
-          "id": "Xse1ChNfah0",
           "kind": "video",
           "status": "complete",
           "reported": null
