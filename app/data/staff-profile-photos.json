@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-15T06:39:04+09:00",
+  "updatedAt": "2026-12-15T11:05:39+09:00",
   "sourcePolicy": "7개 공식 딜러사 세일즈 컨설턴트 페이지의 전시장·이름 정확 일치",
   "showroomCount": 39,
-  "consultantCount": 355,
+  "consultantCount": 353,
   "showrooms": {
     "6KR342": {
       "dealer": "에이치모터스",
@@ -697,9 +697,6 @@
         "김현수": {
           "image": "/staff-profiles/kolon/cheonan/consultant-6d8ba88ae5b1.webp"
         },
-        "송찬우": {
-          "image": "/staff-profiles/kolon/cheonan/consultant-e29466fd475c.webp"
-        },
         "안영민": {
           "image": "/staff-profiles/kolon/cheonan/consultant-aa711d5371f7.webp"
         },
@@ -916,9 +913,6 @@
         },
         "박진영": {
           "image": "/staff-profiles/cheonha/uijeongbu/consultant-c1c45cd15b9d.webp"
-        },
-        "방영민": {
-          "image": "/staff-profiles/cheonha/uijeongbu/consultant-7b173a807785.webp"
         },
         "오영재": {
           "image": "/staff-profiles/cheonha/uijeongbu/consultant-5cb1dac1ef51.webp"
