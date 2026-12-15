@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-15T15:08:55+09:00",
+  "updatedAt": "2026-12-16T08:08:27+09:00",
   "sourcePolicy": "7개 공식 딜러사 세일즈 컨설턴트 페이지의 전시장·이름 정확 일치",
   "showroomCount": 39,
-  "consultantCount": 353,
+  "consultantCount": 354,
   "showrooms": {
     "6KR342": {
       "dealer": "에이치모터스",
@@ -308,6 +308,9 @@
         },
         "김성경": {
           "image": "/staff-profiles/h-motors/gangnam-daechi/kim-sung-kyung.webp"
+        },
+        "김용현": {
+          "image": "/staff-profiles/h-motors/gangnam-daechi/consultant-0b5340dc15ac.webp"
         },
         "문정환": {
           "image": "/staff-profiles/h-motors/gangnam-daechi/moon-jung-hwan.webp"
