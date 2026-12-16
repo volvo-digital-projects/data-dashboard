@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-16T15:16:05+09:00",
+  "updatedAt": "2026-12-16T18:22:05+09:00",
   "sourcePolicy": "7개 공식 딜러사 세일즈 컨설턴트 페이지의 전시장·이름 정확 일치",
   "showroomCount": 39,
-  "consultantCount": 354,
+  "consultantCount": 357,
   "showrooms": {
     "6KR342": {
       "dealer": "에이치모터스",
@@ -315,6 +315,9 @@
         "문정환": {
           "image": "/staff-profiles/h-motors/gangnam-daechi/moon-jung-hwan.webp"
         },
+        "박기현": {
+          "image": "/staff-profiles/h-motors/gangnam-daechi/consultant-de093508707e.webp"
+        },
         "박영환": {
           "image": "/staff-profiles/h-motors/gangnam-daechi/park-young-hwan.webp"
         },
@@ -323,6 +326,9 @@
         },
         "변수민": {
           "image": "/staff-profiles/h-motors/gangnam-daechi/byun-su-min.webp"
+        },
+        "서상규": {
+          "image": "/staff-profiles/h-motors/gangnam-daechi/consultant-879484d5df1b.webp"
         },
         "이민하": {
           "image": "/staff-profiles/h-motors/gangnam-daechi/lee-min-ha.webp"
@@ -1239,6 +1245,9 @@
         },
         "이정훈": {
           "image": "/staff-profiles/kolon/seosuwon/consultant-60ac22d9b10c.webp"
+        },
+        "함윤교": {
+          "image": "/staff-profiles/kolon/seosuwon/consultant-aaf5e731ac85.webp"
         },
         "황준원": {
           "image": "/staff-profiles/kolon/seosuwon/consultant-7e1d9d248eeb.webp"
