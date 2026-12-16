@@ -1,9 +1,9 @@
 {
-  "checkedAt": "2026-12-15T23:20:02.355822+00:00",
+  "checkedAt": "2026-12-16T02:15:55.631686+00:00",
   "method": "YouTube Data API v3 · 채널 전체 공개 댓글·답글 순회 · 운영자 전화번호 홍보 제외 · 부정 표현은 문맥 검토 대기",
   "channels": {
     "UCcV36lNLeotgr02P605R2yA": {
-      "total": 439,
+      "total": 440,
       "videos": 52,
       "completeVideos": 52,
       "partialVideos": 0,
@@ -11,11 +11,20 @@
       "counts": {
         "positive": 27,
         "suggestion": 0,
-        "other": 192,
+        "other": 193,
         "review": 10,
         "owner": 210
       },
       "entries": [
+        {
+          "id": "UgyCOOEhvPApaofyILd4AaABAg",
+          "category": "other",
+          "topic": "중립·기타",
+          "summary": "긍정·개선 방향을 단정할 수 없는 질문 또는 기타 의견입니다.",
+          "videoId": "MVh6GRmtJqg",
+          "kind": "video",
+          "url": "https://www.youtube.com/watch?v=MVh6GRmtJqg&lc=UgyCOOEhvPApaofyILd4AaABAg"
+        },
         {
           "id": "Ugx3bgTfLdWp1Vs4ToZ4AaABAg",
           "category": "other",
@@ -22200,19 +22209,28 @@
       "excludedOwnerPromotions": 12
     },
     "UCUGnMnHdpXTdEI_j8-Vk7Eg": {
-      "total": 971,
+      "total": 972,
       "videos": 106,
       "completeVideos": 106,
       "partialVideos": 0,
       "unavailableVideos": 0,
       "counts": {
-        "positive": 108,
+        "positive": 109,
         "suggestion": 0,
         "other": 565,
         "review": 37,
         "owner": 261
       },
       "entries": [
+        {
+          "id": "Ugyf0W0AddNr0ucfAgF4AaABAg",
+          "category": "positive",
+          "topic": "설명·정보 전달",
+          "summary": "관련 긍정 표현을 자동 탐지했습니다. 직원 능력 판정은 아닙니다.",
+          "videoId": "N_GhqEhjaYI",
+          "kind": "video",
+          "url": "https://www.youtube.com/watch?v=N_GhqEhjaYI&lc=Ugyf0W0AddNr0ucfAgF4AaABAg"
+        },
         {
           "id": "UgznQsMGjkOZwkHD-TR4AaABAg",
           "category": "positive",
@@ -30955,6 +30973,12 @@
       ],
       "coverage": [
         {
+          "id": "N_GhqEhjaYI",
+          "kind": "video",
+          "status": "complete",
+          "reported": null
+        },
+        {
           "id": "Xse1ChNfah0",
           "kind": "video",
           "status": "complete",
@@ -30974,12 +30998,6 @@
         },
         {
           "id": "KNBRPPPEMTs",
-          "kind": "video",
-          "status": "complete",
-          "reported": null
-        },
-        {
-          "id": "N_GhqEhjaYI",
           "kind": "video",
           "status": "complete",
           "reported": null
