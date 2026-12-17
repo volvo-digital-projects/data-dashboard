@@ -1,9 +1,9 @@
 {
-  "checkedAt": "2026-12-17T01:46:07.864182+00:00",
+  "checkedAt": "2026-12-17T06:04:30.809652+00:00",
   "method": "YouTube Data API v3 · 채널 전체 공개 댓글·답글 순회 · 운영자 전화번호 홍보 제외 · 부정 표현은 문맥 검토 대기",
   "channels": {
     "UCcV36lNLeotgr02P605R2yA": {
-      "total": 442,
+      "total": 443,
       "videos": 52,
       "completeVideos": 52,
       "partialVideos": 0,
@@ -13,7 +13,7 @@
         "suggestion": 0,
         "other": 194,
         "review": 10,
-        "owner": 211
+        "owner": 212
       },
       "entries": [
         {
@@ -24,6 +24,15 @@
           "videoId": "47fElHLwGF0",
           "kind": "video",
           "url": "https://www.youtube.com/watch?v=47fElHLwGF0&lc=Ugyrz1hCw58OFHnwI5x4AaABAg"
+        },
+        {
+          "id": "Ugyrz1hCw58OFHnwI5x4AaABAg.AeVKSr6-TzMAeVbcqwP9Kf",
+          "category": "owner",
+          "topic": "운영자 답글",
+          "summary": "채널 운영자 답글로 의견 분석에서 분리했습니다.",
+          "videoId": "47fElHLwGF0",
+          "kind": "video",
+          "url": "https://www.youtube.com/watch?v=47fElHLwGF0&lc=Ugyrz1hCw58OFHnwI5x4AaABAg.AeVKSr6-TzMAeVbcqwP9Kf"
         },
         {
           "id": "UgyCOOEhvPApaofyILd4AaABAg",
