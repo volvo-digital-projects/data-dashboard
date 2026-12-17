@@ -1,26 +1,26 @@
 {
   "dailyClose": {
-    "date": "2026-12-17",
-    "subscribers": 6500,
-    "videos": 799,
-    "checkedAt": "2026-12-16T09:24:45.950648+00:00",
+    "date": "2026-12-18",
+    "subscribers": 6516,
+    "videos": 800,
+    "checkedAt": "2026-12-17T09:20:12.781074+00:00",
     "channelSubscribers": {
-      "UCcV36lNLeotgr02P605R2yA": 999,
+      "UCcV36lNLeotgr02P605R2yA": 1000,
       "UCq4Nmcrr-dEmZqT-NhbSdpQ": 282,
-      "UC7ab9iDdrs3cLnW_zACCcIg": 259,
-      "UCLLQ98a0tBqu2SoTI_IqmwQ": 389,
+      "UC7ab9iDdrs3cLnW_zACCcIg": 258,
+      "UCLLQ98a0tBqu2SoTI_IqmwQ": 392,
       "UCk1BctjD6nPVTIEA52FACcw": 611,
       "UC0QgBtIY01DBw2UC4v_I2eA": 113,
-      "UCUGnMnHdpXTdEI_j8-Vk7Eg": 1600,
-      "UCBB6SFAvxC756EpH93qWSSg": 474,
+      "UCUGnMnHdpXTdEI_j8-Vk7Eg": 1610,
+      "UCBB6SFAvxC756EpH93qWSSg": 475,
       "UCurMOPSGnB1qrFabcfzu7Ig": 193,
-      "UC6LM-e4xY2PkXzE1-f3qSrg": 111,
-      "UCatA_IUpH_m1ihLDjU8u38g": 434,
+      "UC6LM-e4xY2PkXzE1-f3qSrg": 112,
+      "UCatA_IUpH_m1ihLDjU8u38g": 433,
       "UC9-es-82mhByLp4nafGK1CA": 386,
-      "UC33UQnHJTzabySfSKvo5ECA": 389,
+      "UC33UQnHJTzabySfSKvo5ECA": 390,
       "UCDwl98BzOnfYsrL9DXRRm6w": 138,
       "UCTET6Q4mF4cSL1SGXmyQU0Q": 5,
-      "UCxIbUlFEU03p12qJqLIHyIA": 117
+      "UCxIbUlFEU03p12qJqLIHyIA": 118
     }
   },
   "rosterDate": "2026-11-14",
@@ -167,7 +167,7 @@
     {
       "id": "UCcV36lNLeotgr02P605R2yA",
       "previousSubscribers": 1000,
-      "previousCheckedAt": "2026-12-17T01:42:40.888062+00:00",
+      "previousCheckedAt": "2026-12-17T06:01:25.433193+00:00",
       "url": "https://www.youtube.com/@%EB%B3%BC%EB%B3%B4%EC%99%95%EC%9E%90%EC%9D%B4%EC%A0%95%ED%9B%88",
       "title": "볼보왕자 이훈둥 - 이정훈 팀장",
       "videoBrandFilter": "volvo",
@@ -178,12 +178,12 @@
         "pHKhKTP-YVg",
         "9AxoPYIEpyw"
       ],
-      "checkedAt": "2026-12-17T06:01:25.433193+00:00",
+      "checkedAt": "2026-12-17T09:20:12.781074+00:00",
       "joined": "2026. 5. 15.",
       "subscribers": 1000,
-      "totalViews": 423497,
+      "totalViews": 423597,
       "videoCount": 65,
-      "averageViews": 6515,
+      "averageViews": 6517,
       "viewsSample": 65,
       "long": {
         "count": 12,
@@ -193,7 +193,7 @@
       "short": {
         "count": 53,
         "viewsSample": 53,
-        "averageViews": 3928
+        "averageViews": 3930
       },
       "sampledVideos": 6,
       "commentSamples": 31,
@@ -268,8 +268,8 @@
       ],
       "previousMetrics": {
         "subscribers": 1000,
-        "totalViews": 423397,
-        "averageViews": 6514,
+        "totalViews": 423497,
+        "averageViews": 6515,
         "videoCount": 65,
         "long": {
           "count": 12,
@@ -279,7 +279,7 @@
         "short": {
           "count": 53,
           "viewsSample": 53,
-          "averageViews": 3926
+          "averageViews": 3928
         },
         "sharedVideos": []
       }
@@ -287,27 +287,27 @@
     {
       "id": "UCq4Nmcrr-dEmZqT-NhbSdpQ",
       "previousSubscribers": 282,
-      "previousCheckedAt": "2026-12-17T01:42:40.888062+00:00",
+      "previousCheckedAt": "2026-12-17T06:01:25.433193+00:00",
       "url": "https://www.youtube.com/@volvo_nasubari",
       "title": "볼보나수바리",
       "videoBrandFilter": "volvo",
       "videoContentFilter": "automotive",
-      "checkedAt": "2026-12-17T06:01:25.433193+00:00",
+      "checkedAt": "2026-12-17T09:20:12.781074+00:00",
       "joined": "2026. 5. 27.",
       "subscribers": 282,
-      "totalViews": 215882,
+      "totalViews": 216058,
       "videoCount": 58,
-      "averageViews": 3722,
+      "averageViews": 3725,
       "viewsSample": 58,
       "long": {
         "count": 14,
         "viewsSample": 14,
-        "averageViews": 4263
+        "averageViews": 4264
       },
       "short": {
         "count": 44,
         "viewsSample": 44,
-        "averageViews": 3550
+        "averageViews": 3554
       },
       "sampledVideos": 6,
       "commentSamples": 7,
@@ -328,7 +328,7 @@
         "-sPOzn-iyco",
         "AUBRs9QAxB8",
         "W8RUO96bTp4",
-        "s1VPzR5xQ2A",
+        "pOkdyv60Y3I",
         "5GsiB99iYQM",
         "dixSkYHYwq4",
         "CzfsGIRhHgo",
@@ -375,18 +375,18 @@
       ],
       "previousMetrics": {
         "subscribers": 282,
-        "totalViews": 215863,
-        "averageViews": 3787,
-        "videoCount": 57,
+        "totalViews": 215882,
+        "averageViews": 3722,
+        "videoCount": 58,
         "long": {
           "count": 14,
           "viewsSample": 14,
-          "averageViews": 4262
+          "averageViews": 4263
         },
         "short": {
-          "count": 43,
-          "viewsSample": 43,
-          "averageViews": 3632
+          "count": 44,
+          "viewsSample": 44,
+          "averageViews": 3550
         },
         "sharedVideos": []
       }
@@ -394,7 +394,7 @@
     {
       "id": "UC7ab9iDdrs3cLnW_zACCcIg",
       "previousSubscribers": 258,
-      "previousCheckedAt": "2026-12-17T01:42:40.888062+00:00",
+      "previousCheckedAt": "2026-12-17T06:01:25.433193+00:00",
       "url": "https://www.youtube.com/@%EB%B3%BC%EB%B3%B4%EB%9F%AC%EA%B0%80%EC%9E%90-g8p",
       "title": "VOLVO l 볼보러가자",
       "videoBrandFilter": "volvo",
@@ -410,7 +410,7 @@
       "videoScopeExcludeIds": [
         "6u1rmo0xfCQ"
       ],
-      "checkedAt": "2026-12-17T06:01:25.433193+00:00",
+      "checkedAt": "2026-12-17T09:20:12.781074+00:00",
       "joined": "2021. 5. 24.",
       "subscribers": 258,
       "totalViews": 108593,
@@ -813,7 +813,7 @@
     {
       "id": "UCLLQ98a0tBqu2SoTI_IqmwQ",
       "previousSubscribers": 392,
-      "previousCheckedAt": "2026-12-17T01:42:40.888062+00:00",
+      "previousCheckedAt": "2026-12-17T06:01:25.433193+00:00",
       "url": "https://www.youtube.com/@%EC%9D%B4%EA%B7%9C%ED%99%98-volkyou",
       "title": "볼보이규환",
       "videoBrandFilter": "volvo",
@@ -832,22 +832,22 @@
         "q7i6_6-sY2k",
         "a9hU5Utr6LI"
       ],
-      "checkedAt": "2026-12-17T06:01:25.433193+00:00",
+      "checkedAt": "2026-12-17T09:20:12.781074+00:00",
       "joined": "2026. 3. 24.",
       "subscribers": 392,
-      "totalViews": 360276,
+      "totalViews": 360576,
       "videoCount": 118,
-      "averageViews": 3053,
+      "averageViews": 3056,
       "viewsSample": 118,
       "long": {
         "count": 41,
         "viewsSample": 41,
-        "averageViews": 4011
+        "averageViews": 4013
       },
       "short": {
         "count": 77,
         "viewsSample": 77,
-        "averageViews": 2543
+        "averageViews": 2546
       },
       "sampledVideos": 6,
       "commentSamples": 19,
@@ -975,8 +975,8 @@
       ],
       "previousMetrics": {
         "subscribers": 392,
-        "totalViews": 359975,
-        "averageViews": 3051,
+        "totalViews": 360276,
+        "averageViews": 3053,
         "videoCount": 118,
         "long": {
           "count": 41,
@@ -986,7 +986,7 @@
         "short": {
           "count": 77,
           "viewsSample": 77,
-          "averageViews": 2539
+          "averageViews": 2543
         },
         "sharedVideos": []
       }
@@ -994,22 +994,22 @@
     {
       "id": "UCk1BctjD6nPVTIEA52FACcw",
       "previousSubscribers": 611,
-      "previousCheckedAt": "2026-12-17T01:42:40.888062+00:00",
+      "previousCheckedAt": "2026-12-17T06:01:25.433193+00:00",
       "url": "https://www.youtube.com/@%EB%B3%BC%EB%B3%B4%EA%B9%80%EB%8C%80%EB%A6%AC",
       "title": "Hi, VOLVO | 볼보 김정호 대리",
       "videoBrandFilter": "volvo",
       "videoContentFilter": "automotive",
-      "checkedAt": "2026-12-17T06:01:25.433193+00:00",
+      "checkedAt": "2026-12-17T09:20:12.781074+00:00",
       "joined": "2011. 5. 4.",
       "subscribers": 611,
-      "totalViews": 614800,
+      "totalViews": 614900,
       "videoCount": 63,
-      "averageViews": 9759,
+      "averageViews": 9760,
       "viewsSample": 63,
       "long": {
         "count": 35,
         "viewsSample": 35,
-        "averageViews": 10886
+        "averageViews": 10889
       },
       "short": {
         "count": 28,
@@ -1106,12 +1106,12 @@
     {
       "id": "UC0QgBtIY01DBw2UC4v_I2eA",
       "previousSubscribers": 113,
-      "previousCheckedAt": "2026-12-17T01:42:40.888062+00:00",
+      "previousCheckedAt": "2026-12-17T06:01:25.433193+00:00",
       "url": "https://www.youtube.com/@%EB%B3%BC%EB%B3%B4%EB%B9%85%EB%A7%A8",
       "title": "볼보빅맨",
       "videoBrandFilter": "volvo",
       "videoContentFilter": "automotive",
-      "checkedAt": "2026-12-17T06:01:25.433193+00:00",
+      "checkedAt": "2026-12-17T09:20:12.781074+00:00",
       "joined": "2026. 7. 5.",
       "subscribers": 113,
       "totalViews": 74056,
@@ -1187,8 +1187,8 @@
     },
     {
       "id": "UCUGnMnHdpXTdEI_j8-Vk7Eg",
-      "previousSubscribers": 1600,
-      "previousCheckedAt": "2026-12-17T01:42:40.888062+00:00",
+      "previousSubscribers": 1610,
+      "previousCheckedAt": "2026-12-17T06:01:25.433193+00:00",
       "url": "https://www.youtube.com/@%EB%B3%BC%EB%B3%B4%EA%B3%B5%EC%A3%BC-%EC%8B%A0%EC%88%98%EA%B2%BD%ED%8C%80%EC%9E%A5",
       "title": "볼보 공주 - 신수경 팀장",
       "videoBrandFilter": "volvo",
@@ -1203,22 +1203,22 @@
         "pbk46tWaaqo",
         "0AsrtpokrvY"
       ],
-      "checkedAt": "2026-12-17T06:01:25.433193+00:00",
+      "checkedAt": "2026-12-17T09:20:12.781074+00:00",
       "joined": "2026. 2. 25.",
       "subscribers": 1610,
-      "totalViews": 938329,
+      "totalViews": 939429,
       "videoCount": 113,
-      "averageViews": 8304,
+      "averageViews": 8314,
       "viewsSample": 113,
       "long": {
         "count": 22,
         "viewsSample": 22,
-        "averageViews": 21741
+        "averageViews": 21786
       },
       "short": {
         "count": 91,
         "viewsSample": 91,
-        "averageViews": 5055
+        "averageViews": 5056
       },
       "sampledVideos": 6,
       "commentSamples": 53,
@@ -1340,9 +1340,9 @@
         "KqGziExUhLs"
       ],
       "previousMetrics": {
-        "subscribers": 1600,
-        "totalViews": 937228,
-        "averageViews": 8294,
+        "subscribers": 1610,
+        "totalViews": 938329,
+        "averageViews": 8304,
         "videoCount": 113,
         "long": {
           "count": 22,
@@ -1352,7 +1352,7 @@
         "short": {
           "count": 91,
           "viewsSample": 91,
-          "averageViews": 5043
+          "averageViews": 5055
         },
         "sharedVideos": []
       }
@@ -1360,7 +1360,7 @@
     {
       "id": "UCBB6SFAvxC756EpH93qWSSg",
       "previousSubscribers": 475,
-      "previousCheckedAt": "2026-12-17T01:42:40.888062+00:00",
+      "previousCheckedAt": "2026-12-17T06:01:25.433193+00:00",
       "url": "https://www.youtube.com/@%EB%B3%BC%EB%B3%B4%EC%86%A1%EB%AF%BC%EA%B2%BD",
       "title": "볼보 송민경팀장",
       "videoBrandFilter": "volvo",
@@ -1389,17 +1389,17 @@
         "VuwUB1aEVQU",
         "SHufxJlJOUE"
       ],
-      "checkedAt": "2026-12-17T06:01:25.433193+00:00",
+      "checkedAt": "2026-12-17T09:20:12.781074+00:00",
       "joined": "2026. 5. 22.",
       "subscribers": 475,
-      "totalViews": 394534,
+      "totalViews": 394634,
       "videoCount": 83,
-      "averageViews": 4753,
+      "averageViews": 4755,
       "viewsSample": 83,
       "long": {
         "count": 10,
         "viewsSample": 10,
-        "averageViews": 25050
+        "averageViews": 25060
       },
       "short": {
         "count": 73,
@@ -1497,8 +1497,8 @@
       ],
       "previousMetrics": {
         "subscribers": 475,
-        "totalViews": 394431,
-        "averageViews": 4752,
+        "totalViews": 394534,
+        "averageViews": 4753,
         "videoCount": 83,
         "long": {
           "count": 10,
@@ -1508,7 +1508,7 @@
         "short": {
           "count": 73,
           "viewsSample": 73,
-          "averageViews": 1972
+          "averageViews": 1973
         },
         "sharedVideos": []
       }
@@ -1516,12 +1516,12 @@
     {
       "id": "UCurMOPSGnB1qrFabcfzu7Ig",
       "previousSubscribers": 193,
-      "previousCheckedAt": "2026-12-17T01:42:40.888062+00:00",
+      "previousCheckedAt": "2026-12-17T06:01:25.433193+00:00",
       "url": "https://www.youtube.com/@volvogodseunghee",
       "title": "볼보의신승희",
       "videoBrandFilter": "volvo",
       "videoContentFilter": "automotive",
-      "checkedAt": "2026-12-17T06:01:25.433193+00:00",
+      "checkedAt": "2026-12-17T09:20:12.781074+00:00",
       "joined": "2012. 6. 29.",
       "subscribers": 193,
       "totalViews": 0,
@@ -1564,27 +1564,27 @@
     {
       "id": "UC6LM-e4xY2PkXzE1-f3qSrg",
       "previousSubscribers": 112,
-      "previousCheckedAt": "2026-12-17T01:42:40.888062+00:00",
+      "previousCheckedAt": "2026-12-17T06:01:25.433193+00:00",
       "url": "https://www.youtube.com/@%EB%B3%BC%EB%B3%B4PARK",
       "title": "볼보 PARK",
       "videoBrandFilter": "volvo",
       "videoContentFilter": "automotive",
-      "checkedAt": "2026-12-17T06:01:25.433193+00:00",
+      "checkedAt": "2026-12-17T09:20:12.781074+00:00",
       "joined": "2026. 5. 23.",
       "subscribers": 112,
-      "totalViews": 103872,
+      "totalViews": 103979,
       "videoCount": 37,
-      "averageViews": 2807,
+      "averageViews": 2810,
       "viewsSample": 37,
       "long": {
         "count": 11,
         "viewsSample": 11,
-        "averageViews": 7164
+        "averageViews": 7173
       },
       "short": {
         "count": 26,
         "viewsSample": 26,
-        "averageViews": 964
+        "averageViews": 965
       },
       "sampledVideos": 6,
       "commentSamples": 9,
@@ -1631,13 +1631,13 @@
       ],
       "previousMetrics": {
         "subscribers": 112,
-        "totalViews": 103765,
-        "averageViews": 2804,
+        "totalViews": 103872,
+        "averageViews": 2807,
         "videoCount": 37,
         "long": {
           "count": 11,
           "viewsSample": 11,
-          "averageViews": 7155
+          "averageViews": 7164
         },
         "short": {
           "count": 26,
@@ -1650,7 +1650,7 @@
     {
       "id": "UCatA_IUpH_m1ihLDjU8u38g",
       "previousSubscribers": 433,
-      "previousCheckedAt": "2026-12-17T01:42:40.888062+00:00",
+      "previousCheckedAt": "2026-12-17T06:01:25.433193+00:00",
       "url": "https://www.youtube.com/@volvodesk",
       "title": "볼보데스크 VolvoDesk",
       "videoBrandFilter": "volvo",
@@ -1660,7 +1660,7 @@
         "5V-QQld6b3M",
         "7P6YbYyPFeQ"
       ],
-      "checkedAt": "2026-12-17T06:01:25.433193+00:00",
+      "checkedAt": "2026-12-17T09:20:12.781074+00:00",
       "joined": "2026. 4. 9.",
       "subscribers": 433,
       "totalViews": 627847,
@@ -1785,10 +1785,10 @@
     {
       "id": "UC9-es-82mhByLp4nafGK1CA",
       "previousSubscribers": 386,
-      "previousCheckedAt": "2026-12-17T01:42:40.888062+00:00",
+      "previousCheckedAt": "2026-12-17T06:01:25.433193+00:00",
       "url": "https://www.youtube.com/@jjy1220",
       "title": "볼보 정꼼꼼tv",
-      "checkedAt": "2026-12-17T06:01:25.433193+00:00",
+      "checkedAt": "2026-12-17T09:20:12.781074+00:00",
       "joined": "2023. 2. 26.",
       "subscribers": 386,
       "totalViews": 24509,
@@ -1857,25 +1857,25 @@
     },
     {
       "id": "UC33UQnHJTzabySfSKvo5ECA",
-      "previousSubscribers": 389,
-      "previousCheckedAt": "2026-12-17T01:42:40.888062+00:00",
+      "previousSubscribers": 390,
+      "previousCheckedAt": "2026-12-17T06:01:25.433193+00:00",
       "url": "https://www.youtube.com/@volvo_kmj",
       "title": "볼보 용산 전시장 김명준",
       "videoBrandFilter": "volvo",
       "videoContentFilter": "automotive",
       "videoScopeIncludeIds": [],
       "videoScopeExcludeIds": [],
-      "checkedAt": "2026-12-17T06:01:25.433193+00:00",
+      "checkedAt": "2026-12-17T09:20:12.781074+00:00",
       "joined": "2016. 8. 8.",
       "subscribers": 390,
-      "totalViews": 72591,
+      "totalViews": 72605,
       "videoCount": 37,
       "averageViews": 1962,
       "viewsSample": 37,
       "long": {
         "count": 18,
         "viewsSample": 18,
-        "averageViews": 2937
+        "averageViews": 2938
       },
       "short": {
         "count": 19,
@@ -1926,9 +1926,9 @@
         "Q2cl_Z_sjFc"
       ],
       "previousMetrics": {
-        "subscribers": 389,
-        "totalViews": 72541,
-        "averageViews": 1961,
+        "subscribers": 390,
+        "totalViews": 72591,
+        "averageViews": 1962,
         "videoCount": 37,
         "long": {
           "count": 18,
@@ -1938,7 +1938,7 @@
         "short": {
           "count": 19,
           "viewsSample": 19,
-          "averageViews": 1036
+          "averageViews": 1038
         },
         "sharedVideos": []
       }
@@ -1946,10 +1946,10 @@
     {
       "id": "UCDwl98BzOnfYsrL9DXRRm6w",
       "previousSubscribers": 138,
-      "previousCheckedAt": "2026-12-17T01:42:40.888062+00:00",
+      "previousCheckedAt": "2026-12-17T06:01:25.433193+00:00",
       "url": "https://www.youtube.com/@volvo_91ys",
       "title": "볼보유",
-      "checkedAt": "2026-12-17T06:01:25.433193+00:00",
+      "checkedAt": "2026-12-17T09:20:12.781074+00:00",
       "joined": "2016. 10. 23.",
       "subscribers": 138,
       "totalViews": 78595,
@@ -2031,15 +2031,15 @@
     {
       "id": "UCTET6Q4mF4cSL1SGXmyQU0Q",
       "previousSubscribers": 5,
-      "previousCheckedAt": "2026-12-17T01:42:40.888062+00:00",
+      "previousCheckedAt": "2026-12-17T06:01:25.433193+00:00",
       "url": "https://www.youtube.com/@baetzby",
       "title": "배츠비",
-      "checkedAt": "2026-12-17T06:01:25.433193+00:00",
+      "checkedAt": "2026-12-17T09:20:12.781074+00:00",
       "joined": "2015. 9. 8.",
       "subscribers": 5,
-      "totalViews": 20549,
+      "totalViews": 20553,
       "videoCount": 16,
-      "averageViews": 1284,
+      "averageViews": 1285,
       "viewsSample": 16,
       "long": {
         "count": 0,
@@ -2049,7 +2049,7 @@
       "short": {
         "count": 16,
         "viewsSample": 16,
-        "averageViews": 1284
+        "averageViews": 1285
       },
       "sampledVideos": 0,
       "commentSamples": 0,
@@ -2089,8 +2089,8 @@
       ],
       "previousMetrics": {
         "subscribers": 5,
-        "totalViews": 20445,
-        "averageViews": 1278,
+        "totalViews": 20549,
+        "averageViews": 1284,
         "videoCount": 16,
         "long": {
           "count": 0,
@@ -2100,7 +2100,7 @@
         "short": {
           "count": 16,
           "viewsSample": 16,
-          "averageViews": 1278
+          "averageViews": 1284
         },
         "sharedVideos": []
       }
@@ -2109,17 +2109,17 @@
       "id": "UCxIbUlFEU03p12qJqLIHyIA",
       "url": "https://www.youtube.com/@%EB%B3%BC%EB%B3%B4%EA%B9%80%EB%AF%BC%EC%84%9D",
       "title": "볼보천하 김민석",
-      "checkedAt": "2026-12-17T06:01:25.433193+00:00",
+      "checkedAt": "2026-12-17T09:20:12.781074+00:00",
       "joined": "2022. 5. 16.",
       "subscribers": 118,
-      "totalViews": 123950,
+      "totalViews": 124350,
       "videoCount": 19,
-      "averageViews": 6524,
+      "averageViews": 6545,
       "viewsSample": 19,
       "long": {
         "count": 7,
         "viewsSample": 7,
-        "averageViews": 16014
+        "averageViews": 16071
       },
       "short": {
         "count": 12,
@@ -2155,23 +2155,23 @@
       ],
       "previousMetrics": {
         "subscribers": 118,
-        "totalViews": 123340,
-        "averageViews": 6492,
+        "totalViews": 123950,
+        "averageViews": 6524,
         "videoCount": 19,
         "long": {
           "count": 7,
           "viewsSample": 7,
-          "averageViews": 15943
+          "averageViews": 16014
         },
         "short": {
           "count": 12,
           "viewsSample": 12,
-          "averageViews": 978
+          "averageViews": 988
         },
         "sharedVideos": []
       },
       "previousSubscribers": 118,
-      "previousCheckedAt": "2026-12-17T01:42:40.888062+00:00"
+      "previousCheckedAt": "2026-12-17T06:01:25.433193+00:00"
     }
   ],
   "evidence": [
@@ -2266,29 +2266,29 @@
       "url": "https://www.youtube.com/watch?v=1sp_WtjTOfs&lc=UgwR_WpwwRbpo22wDwF4AaABAg"
     }
   ],
-  "lastSuccessfulRefreshAt": "2026-12-17T06:01:25.433193+00:00",
+  "lastSuccessfulRefreshAt": "2026-12-17T09:20:12.781074+00:00",
   "previousDailyClose": {
-    "date": "2026-12-14",
-    "subscribers": 6453,
-    "videos": 788,
-    "checkedAt": "2026-12-13T10:34:04.525063+00:00",
+    "date": "2026-12-17",
+    "subscribers": 6500,
+    "videos": 799,
+    "checkedAt": "2026-12-16T09:24:45.950648+00:00",
     "channelSubscribers": {
-      "UCcV36lNLeotgr02P605R2yA": 984,
-      "UCq4Nmcrr-dEmZqT-NhbSdpQ": 279,
-      "UC7ab9iDdrs3cLnW_zACCcIg": 257,
-      "UCLLQ98a0tBqu2SoTI_IqmwQ": 387,
-      "UCk1BctjD6nPVTIEA52FACcw": 608,
+      "UCcV36lNLeotgr02P605R2yA": 999,
+      "UCq4Nmcrr-dEmZqT-NhbSdpQ": 282,
+      "UC7ab9iDdrs3cLnW_zACCcIg": 259,
+      "UCLLQ98a0tBqu2SoTI_IqmwQ": 389,
+      "UCk1BctjD6nPVTIEA52FACcw": 611,
       "UC0QgBtIY01DBw2UC4v_I2eA": 113,
-      "UCUGnMnHdpXTdEI_j8-Vk7Eg": 1590,
-      "UCBB6SFAvxC756EpH93qWSSg": 466,
-      "UCurMOPSGnB1qrFabcfzu7Ig": 194,
+      "UCUGnMnHdpXTdEI_j8-Vk7Eg": 1600,
+      "UCBB6SFAvxC756EpH93qWSSg": 474,
+      "UCurMOPSGnB1qrFabcfzu7Ig": 193,
       "UC6LM-e4xY2PkXzE1-f3qSrg": 111,
-      "UCatA_IUpH_m1ihLDjU8u38g": 431,
+      "UCatA_IUpH_m1ihLDjU8u38g": 434,
       "UC9-es-82mhByLp4nafGK1CA": 386,
-      "UC33UQnHJTzabySfSKvo5ECA": 388,
+      "UC33UQnHJTzabySfSKvo5ECA": 389,
       "UCDwl98BzOnfYsrL9DXRRm6w": 138,
       "UCTET6Q4mF4cSL1SGXmyQU0Q": 5,
-      "UCxIbUlFEU03p12qJqLIHyIA": 116
+      "UCxIbUlFEU03p12qJqLIHyIA": 117
     }
   }
 }

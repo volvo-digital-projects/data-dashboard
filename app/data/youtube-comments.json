@@ -1,9 +1,9 @@
 {
-  "checkedAt": "2026-12-17T06:04:30.809652+00:00",
+  "checkedAt": "2026-12-17T09:23:15.897122+00:00",
   "method": "YouTube Data API v3 · 채널 전체 공개 댓글·답글 순회 · 운영자 전화번호 홍보 제외 · 부정 표현은 문맥 검토 대기",
   "channels": {
     "UCcV36lNLeotgr02P605R2yA": {
-      "total": 443,
+      "total": 445,
       "videos": 52,
       "completeVideos": 52,
       "partialVideos": 0,
@@ -11,11 +11,29 @@
       "counts": {
         "positive": 27,
         "suggestion": 0,
-        "other": 194,
+        "other": 195,
         "review": 10,
-        "owner": 212
+        "owner": 213
       },
       "entries": [
+        {
+          "id": "UgxLigud83M9rZRorOl4AaABAg",
+          "category": "other",
+          "topic": "중립·기타",
+          "summary": "긍정·개선 방향을 단정할 수 없는 질문 또는 기타 의견입니다.",
+          "videoId": "8kCB1J9L5gg",
+          "kind": "video",
+          "url": "https://www.youtube.com/watch?v=8kCB1J9L5gg&lc=UgxLigud83M9rZRorOl4AaABAg"
+        },
+        {
+          "id": "UgxLigud83M9rZRorOl4AaABAg.AeW0cT0vTDgAeWB6B6ecai",
+          "category": "owner",
+          "topic": "운영자 답글",
+          "summary": "채널 운영자 답글로 의견 분석에서 분리했습니다.",
+          "videoId": "8kCB1J9L5gg",
+          "kind": "video",
+          "url": "https://www.youtube.com/watch?v=8kCB1J9L5gg&lc=UgxLigud83M9rZRorOl4AaABAg.AeW0cT0vTDgAeWB6B6ecai"
+        },
         {
           "id": "Ugyrz1hCw58OFHnwI5x4AaABAg",
           "category": "other",
@@ -4006,6 +4024,12 @@
       ],
       "coverage": [
         {
+          "id": "8kCB1J9L5gg",
+          "kind": "video",
+          "status": "complete",
+          "reported": null
+        },
+        {
           "id": "47fElHLwGF0",
           "kind": "video",
           "status": "complete",
@@ -4025,12 +4049,6 @@
         },
         {
           "id": "ZVsboP1XEnM",
-          "kind": "video",
-          "status": "complete",
-          "reported": null
-        },
-        {
-          "id": "8kCB1J9L5gg",
           "kind": "video",
           "status": "complete",
           "reported": null
@@ -43037,7 +43055,7 @@
       "excludedOwnerPromotions": 0
     },
     "UCxIbUlFEU03p12qJqLIHyIA": {
-      "total": 41,
+      "total": 42,
       "videos": 15,
       "completeVideos": 15,
       "partialVideos": 0,
@@ -43047,7 +43065,7 @@
         "suggestion": 0,
         "other": 24,
         "review": 1,
-        "owner": 13
+        "owner": 14
       },
       "entries": [
         {
@@ -43067,6 +43085,15 @@
           "videoId": "Gew0136CayE",
           "kind": "video",
           "url": "https://www.youtube.com/watch?v=Gew0136CayE&lc=UgzsH9wNUND8sXaiyzt4AaABAg"
+        },
+        {
+          "id": "UgzsH9wNUND8sXaiyzt4AaABAg.AeEoLYPOv-9AeWK7mSe2jK",
+          "category": "owner",
+          "topic": "운영자 답글",
+          "summary": "채널 운영자 답글로 의견 분석에서 분리했습니다.",
+          "videoId": "Gew0136CayE",
+          "kind": "video",
+          "url": "https://www.youtube.com/watch?v=Gew0136CayE&lc=UgzsH9wNUND8sXaiyzt4AaABAg.AeEoLYPOv-9AeWK7mSe2jK"
         },
         {
           "id": "Ugyw8r-0BVu4hWQlgO14AaABAg",
