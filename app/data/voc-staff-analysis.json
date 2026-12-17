@@ -53,20 +53,20 @@
     {
       "id": "under-3m",
       "label": "3개월 이내",
-      "employeeCount": 13,
-      "respondingEmployees": 8,
-      "responses": 108,
-      "scoreSum": 1022.0,
-      "average": 9.46
+      "employeeCount": 12,
+      "respondingEmployees": 7,
+      "responses": 104,
+      "scoreSum": 982.0,
+      "average": 9.44
     },
     {
       "id": "under-1y",
       "label": "1년 이내",
-      "employeeCount": 46,
-      "respondingEmployees": 45,
-      "responses": 469,
-      "scoreSum": 4392.0,
-      "average": 9.36
+      "employeeCount": 47,
+      "respondingEmployees": 46,
+      "responses": 473,
+      "scoreSum": 4432.0,
+      "average": 9.37
     },
     {
       "id": "1-3y",
