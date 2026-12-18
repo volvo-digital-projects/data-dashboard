@@ -1,9 +1,9 @@
 {
-  "checkedAt": "2026-12-17T23:28:18.799105+00:00",
+  "checkedAt": "2026-12-18T02:19:06.019391+00:00",
   "method": "YouTube Data API v3 · 채널 전체 공개 댓글·답글 순회 · 운영자 전화번호 홍보 제외 · 부정 표현은 문맥 검토 대기",
   "channels": {
     "UCcV36lNLeotgr02P605R2yA": {
-      "total": 445,
+      "total": 443,
       "videos": 52,
       "completeVideos": 52,
       "partialVideos": 0,
@@ -11,9 +11,9 @@
       "counts": {
         "positive": 27,
         "suggestion": 0,
-        "other": 195,
+        "other": 194,
         "review": 10,
-        "owner": 213
+        "owner": 212
       },
       "entries": [
         {
@@ -3201,24 +3201,6 @@
           "videoId": "8kCB1J9L5gg",
           "kind": "video",
           "url": "https://www.youtube.com/watch?v=8kCB1J9L5gg&lc=Ugz366gP08PoCbMlBmx4AaABAg.AZqiBPXE-SOAZsA0bOXuYc"
-        },
-        {
-          "id": "UgyR4g4vmzSBz9tuHOd4AaABAg",
-          "category": "other",
-          "topic": "중립·기타",
-          "summary": "긍정·개선 방향을 단정할 수 없는 질문 또는 기타 의견입니다.",
-          "videoId": "8kCB1J9L5gg",
-          "kind": "video",
-          "url": "https://www.youtube.com/watch?v=8kCB1J9L5gg&lc=UgyR4g4vmzSBz9tuHOd4AaABAg"
-        },
-        {
-          "id": "UgyR4g4vmzSBz9tuHOd4AaABAg.AZqd_75T_bZAZsA6BELE30",
-          "category": "owner",
-          "topic": "운영자 답글",
-          "summary": "채널 운영자 답글로 의견 분석에서 분리했습니다.",
-          "videoId": "8kCB1J9L5gg",
-          "kind": "video",
-          "url": "https://www.youtube.com/watch?v=8kCB1J9L5gg&lc=UgyR4g4vmzSBz9tuHOd4AaABAg.AZqd_75T_bZAZsA6BELE30"
         },
         {
           "id": "UgzQwlIARGMUDk2xynB4AaABAg",
@@ -43064,7 +43046,7 @@
       "excludedOwnerPromotions": 0
     },
     "UCxIbUlFEU03p12qJqLIHyIA": {
-      "total": 43,
+      "total": 44,
       "videos": 15,
       "completeVideos": 15,
       "partialVideos": 0,
@@ -43074,7 +43056,7 @@
         "suggestion": 0,
         "other": 25,
         "review": 1,
-        "owner": 14
+        "owner": 15
       },
       "entries": [
         {
@@ -43085,6 +43067,15 @@
           "videoId": "tC48BP7QPCI",
           "kind": "video",
           "url": "https://www.youtube.com/watch?v=tC48BP7QPCI&lc=Ugzez6wOg4HQV65l0X54AaABAg"
+        },
+        {
+          "id": "Ugzez6wOg4HQV65l0X54AaABAg.AeWvEBLDeqqAeY4ZYU-nT7",
+          "category": "owner",
+          "topic": "운영자 답글",
+          "summary": "채널 운영자 답글로 의견 분석에서 분리했습니다.",
+          "videoId": "tC48BP7QPCI",
+          "kind": "video",
+          "url": "https://www.youtube.com/watch?v=tC48BP7QPCI&lc=Ugzez6wOg4HQV65l0X54AaABAg.AeWvEBLDeqqAeY4ZYU-nT7"
         },
         {
           "id": "UgxM3DynnWYSwUEvN-p4AaABAg",
