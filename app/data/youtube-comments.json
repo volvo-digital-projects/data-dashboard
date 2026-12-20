@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-19T23:52:10.065465+00:00",
+  "checkedAt": "2026-12-20T23:40:18.176908+00:00",
   "method": "YouTube Data API v3 · 채널 전체 공개 댓글·답글 순회 · 운영자 전화번호 홍보 제외 · 부정 표현은 문맥 검토 대기",
   "channels": {
     "UCcV36lNLeotgr02P605R2yA": {
@@ -11225,7 +11225,7 @@
       "excludedOwnerPromotions": 47
     },
     "UCk1BctjD6nPVTIEA52FACcw": {
-      "total": 1047,
+      "total": 1046,
       "videos": 56,
       "completeVideos": 56,
       "partialVideos": 0,
@@ -11233,7 +11233,7 @@
       "counts": {
         "positive": 40,
         "suggestion": 0,
-        "other": 545,
+        "other": 544,
         "review": 40,
         "owner": 422
       },
@@ -13604,15 +13604,6 @@
           "videoId": "xcM1ZxUtcsE",
           "kind": "video",
           "url": "https://www.youtube.com/watch?v=xcM1ZxUtcsE&lc=UgxENd0N46oSOEo54UJ4AaABAg.A_PmzpelpYiA_U5IiGyQ9J"
-        },
-        {
-          "id": "UgxENd0N46oSOEo54UJ4AaABAg.A_PmzpelpYiA_dE1CuD0qg",
-          "category": "other",
-          "topic": "중립·기타",
-          "summary": "긍정·개선 방향을 단정할 수 없는 질문 또는 기타 의견입니다.",
-          "videoId": "xcM1ZxUtcsE",
-          "kind": "video",
-          "url": "https://www.youtube.com/watch?v=xcM1ZxUtcsE&lc=UgxENd0N46oSOEo54UJ4AaABAg.A_PmzpelpYiA_dE1CuD0qg"
         },
         {
           "id": "UgxENd0N46oSOEo54UJ4AaABAg.A_PmzpelpYiA_dFajfQP7t",
@@ -22296,19 +22287,37 @@
       "excludedOwnerPromotions": 12
     },
     "UCUGnMnHdpXTdEI_j8-Vk7Eg": {
-      "total": 1002,
+      "total": 1006,
       "videos": 108,
       "completeVideos": 108,
       "partialVideos": 0,
       "unavailableVideos": 0,
       "counts": {
-        "positive": 112,
+        "positive": 114,
         "suggestion": 0,
-        "other": 582,
+        "other": 584,
         "review": 38,
         "owner": 270
       },
       "entries": [
+        {
+          "id": "UgyRzYzikQAYxE69Get4AaABAg",
+          "category": "positive",
+          "topic": "영상·콘텐츠 반응",
+          "summary": "관련 긍정 표현을 자동 탐지했습니다. 직원 능력 판정은 아닙니다.",
+          "videoId": "fQfDIOeT2aI",
+          "kind": "video",
+          "url": "https://www.youtube.com/watch?v=fQfDIOeT2aI&lc=UgyRzYzikQAYxE69Get4AaABAg"
+        },
+        {
+          "id": "UgwUtjpLQeKQwBuPBzF4AaABAg",
+          "category": "positive",
+          "topic": "영상·콘텐츠 반응",
+          "summary": "관련 긍정 표현을 자동 탐지했습니다. 직원 능력 판정은 아닙니다.",
+          "videoId": "fQfDIOeT2aI",
+          "kind": "video",
+          "url": "https://www.youtube.com/watch?v=fQfDIOeT2aI&lc=UgwUtjpLQeKQwBuPBzF4AaABAg"
+        },
         {
           "id": "Ugxum3Id3Bt9QWHsZC94AaABAg",
           "category": "other",
@@ -22407,6 +22416,15 @@
           "videoId": "fQfDIOeT2aI",
           "kind": "video",
           "url": "https://www.youtube.com/watch?v=fQfDIOeT2aI&lc=UgyVUw1GiF5FqrUTf4l4AaABAg.Ae_QqYzWasgAe_VAu6B5kz"
+        },
+        {
+          "id": "UgyVUw1GiF5FqrUTf4l4AaABAg.Ae_QqYzWasgAedOWBoj0oc",
+          "category": "other",
+          "topic": "중립·기타",
+          "summary": "긍정·개선 방향을 단정할 수 없는 질문 또는 기타 의견입니다.",
+          "videoId": "fQfDIOeT2aI",
+          "kind": "video",
+          "url": "https://www.youtube.com/watch?v=fQfDIOeT2aI&lc=UgyVUw1GiF5FqrUTf4l4AaABAg.Ae_QqYzWasgAedOWBoj0oc"
         },
         {
           "id": "UgzT5RXA0sjmDPknOXF4AaABAg",
@@ -22758,6 +22776,15 @@
           "videoId": "P24hOkq2BwQ",
           "kind": "video",
           "url": "https://www.youtube.com/watch?v=P24hOkq2BwQ&lc=UgxpIN2haqLdzTMVQo14AaABAg.Ae2u6mCxsHWAebIx0bdNWW"
+        },
+        {
+          "id": "UgxpIN2haqLdzTMVQo14AaABAg.Ae2u6mCxsHWAecDfG0c8nu",
+          "category": "other",
+          "topic": "중립·기타",
+          "summary": "긍정·개선 방향을 단정할 수 없는 질문 또는 기타 의견입니다.",
+          "videoId": "P24hOkq2BwQ",
+          "kind": "video",
+          "url": "https://www.youtube.com/watch?v=P24hOkq2BwQ&lc=UgxpIN2haqLdzTMVQo14AaABAg.Ae2u6mCxsHWAecDfG0c8nu"
         },
         {
           "id": "Ugz0LRjcs6lHGi-o_dx4AaABAg",
