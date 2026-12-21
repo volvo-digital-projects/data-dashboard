@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-21T06:08:01.929969+00:00",
+  "checkedAt": "2026-12-21T23:05:15.314871+00:00",
   "method": "YouTube Data API v3 · 채널 전체 공개 댓글·답글 순회 · 운영자 전화번호 홍보 제외 · 부정 표현은 문맥 검토 대기",
   "channels": {
     "UCcV36lNLeotgr02P605R2yA": {
@@ -4358,7 +4358,7 @@
       "excludedOwnerPromotions": 44
     },
     "UCq4Nmcrr-dEmZqT-NhbSdpQ": {
-      "total": 183,
+      "total": 184,
       "videos": 36,
       "completeVideos": 36,
       "partialVideos": 0,
@@ -4366,11 +4366,20 @@
       "counts": {
         "positive": 12,
         "suggestion": 0,
-        "other": 111,
+        "other": 112,
         "review": 3,
         "owner": 57
       },
       "entries": [
+        {
+          "id": "Ugx03fFgbdLzc6XN9894AaABAg",
+          "category": "other",
+          "topic": "중립·기타",
+          "summary": "긍정·개선 방향을 단정할 수 없는 질문 또는 기타 의견입니다.",
+          "videoId": "jBL-xFIvDO4",
+          "kind": "video",
+          "url": "https://www.youtube.com/watch?v=jBL-xFIvDO4&lc=Ugx03fFgbdLzc6XN9894AaABAg"
+        },
         {
           "id": "Ugydc_LOUBDSIjQfVJB4AaABAg",
           "category": "other",
@@ -6021,6 +6030,12 @@
       ],
       "coverage": [
         {
+          "id": "jBL-xFIvDO4",
+          "kind": "video",
+          "status": "complete",
+          "reported": null
+        },
+        {
           "id": "FX710HYuBVM",
           "kind": "video",
           "status": "complete",
@@ -6082,12 +6097,6 @@
         },
         {
           "id": "JRlewE5oJPc",
-          "kind": "video",
-          "status": "complete",
-          "reported": null
-        },
-        {
-          "id": "jBL-xFIvDO4",
           "kind": "video",
           "status": "complete",
           "reported": null
@@ -20995,7 +21004,7 @@
       "excludedOwnerPromotions": 22
     },
     "UC0QgBtIY01DBw2UC4v_I2eA": {
-      "total": 128,
+      "total": 131,
       "videos": 20,
       "completeVideos": 20,
       "partialVideos": 0,
@@ -21003,11 +21012,29 @@
       "counts": {
         "positive": 11,
         "suggestion": 0,
-        "other": 63,
+        "other": 65,
         "review": 4,
-        "owner": 50
+        "owner": 51
       },
       "entries": [
+        {
+          "id": "UgzwobFZbUu-x5PEBkl4AaABAg",
+          "category": "other",
+          "topic": "중립·기타",
+          "summary": "긍정·개선 방향을 단정할 수 없는 질문 또는 기타 의견입니다.",
+          "videoId": "CyR5MRLvags",
+          "kind": "video",
+          "url": "https://www.youtube.com/watch?v=CyR5MRLvags&lc=UgzwobFZbUu-x5PEBkl4AaABAg"
+        },
+        {
+          "id": "UgwiUUWV_P_X3DtGDkV4AaABAg",
+          "category": "other",
+          "topic": "중립·기타",
+          "summary": "긍정·개선 방향을 단정할 수 없는 질문 또는 기타 의견입니다.",
+          "videoId": "3CtMYRYqRVo",
+          "kind": "video",
+          "url": "https://www.youtube.com/watch?v=3CtMYRYqRVo&lc=UgwiUUWV_P_X3DtGDkV4AaABAg"
+        },
         {
           "id": "UgyrJpTJSm2NN-0K0gZ4AaABAg",
           "category": "other",
@@ -21016,6 +21043,15 @@
           "videoId": "3CtMYRYqRVo",
           "kind": "video",
           "url": "https://www.youtube.com/watch?v=3CtMYRYqRVo&lc=UgyrJpTJSm2NN-0K0gZ4AaABAg"
+        },
+        {
+          "id": "UgyrJpTJSm2NN-0K0gZ4AaABAg.AeS7Xnq63AQAefggqt1HQA",
+          "category": "owner",
+          "topic": "운영자 답글",
+          "summary": "채널 운영자 답글로 의견 분석에서 분리했습니다.",
+          "videoId": "3CtMYRYqRVo",
+          "kind": "video",
+          "url": "https://www.youtube.com/watch?v=3CtMYRYqRVo&lc=UgyrJpTJSm2NN-0K0gZ4AaABAg.AeS7Xnq63AQAefggqt1HQA"
         },
         {
           "id": "Ugza_T6lfxvNdI4Y3Gt4AaABAg",
@@ -22163,6 +22199,12 @@
       ],
       "coverage": [
         {
+          "id": "CyR5MRLvags",
+          "kind": "video",
+          "status": "complete",
+          "reported": null
+        },
+        {
           "id": "3CtMYRYqRVo",
           "kind": "video",
           "status": "complete",
@@ -22182,12 +22224,6 @@
         },
         {
           "id": "Xewyz_pN5wM",
-          "kind": "video",
-          "status": "complete",
-          "reported": null
-        },
-        {
-          "id": "CyR5MRLvags",
           "kind": "video",
           "status": "complete",
           "reported": null
@@ -22287,7 +22323,7 @@
       "excludedOwnerPromotions": 12
     },
     "UCUGnMnHdpXTdEI_j8-Vk7Eg": {
-      "total": 1013,
+      "total": 1014,
       "videos": 108,
       "completeVideos": 108,
       "partialVideos": 0,
@@ -22295,11 +22331,20 @@
       "counts": {
         "positive": 114,
         "suggestion": 0,
-        "other": 587,
+        "other": 588,
         "review": 38,
         "owner": 274
       },
       "entries": [
+        {
+          "id": "UgyYdSyb3NqIbHjlD9Z4AaABAg",
+          "category": "other",
+          "topic": "중립·기타",
+          "summary": "긍정·개선 방향을 단정할 수 없는 질문 또는 기타 의견입니다.",
+          "videoId": "fQfDIOeT2aI",
+          "kind": "video",
+          "url": "https://www.youtube.com/watch?v=fQfDIOeT2aI&lc=UgyYdSyb3NqIbHjlD9Z4AaABAg"
+        },
         {
           "id": "Ugxz41b6msuzIKMarbt4AaABAg",
           "category": "other",
@@ -35310,7 +35355,7 @@
       "excludedOwnerPromotions": 6
     },
     "UCatA_IUpH_m1ihLDjU8u38g": {
-      "total": 673,
+      "total": 674,
       "videos": 80,
       "completeVideos": 80,
       "partialVideos": 0,
@@ -35320,7 +35365,7 @@
         "suggestion": 0,
         "other": 315,
         "review": 27,
-        "owner": 298
+        "owner": 299
       },
       "entries": [
         {
@@ -35331,6 +35376,15 @@
           "videoId": "Y5ZDAID_5SI",
           "kind": "video",
           "url": "https://www.youtube.com/watch?v=Y5ZDAID_5SI&lc=UgycwnjN-hc7Tp38yuV4AaABAg"
+        },
+        {
+          "id": "UgycwnjN-hc7Tp38yuV4AaABAg.AefEoRcJC2lAefNx9qs2HV",
+          "category": "owner",
+          "topic": "운영자 답글",
+          "summary": "채널 운영자 답글로 의견 분석에서 분리했습니다.",
+          "videoId": "Y5ZDAID_5SI",
+          "kind": "video",
+          "url": "https://www.youtube.com/watch?v=Y5ZDAID_5SI&lc=UgycwnjN-hc7Tp38yuV4AaABAg.AefEoRcJC2lAefNx9qs2HV"
         },
         {
           "id": "Ugwbv2BDPWLJYAMgKu54AaABAg",
