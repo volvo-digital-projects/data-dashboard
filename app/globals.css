@@ -19777,6 +19777,7 @@ main.dealer-analysis-page {
 
 /* Overview: two evaluation cards using existing colors. */
 .dashboard .dsc-score-group .metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.dashboard .mobile-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 /* The overview gives equal space to its two remaining evaluations. */
 .dashboard .hero-grid { grid-template-columns: minmax(0, 1fr); }
 .dashboard .dsc-score-group { grid-column: 1 / -1; }
