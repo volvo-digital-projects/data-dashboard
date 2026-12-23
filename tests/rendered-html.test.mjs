@@ -2362,7 +2362,8 @@ test("server-renders the selected CDSID dashboard", async () => {
   assert.equal((html.match(/class="metric-resource-button/g) ?? []).length, 8);
   assert.equal((html.match(/class="metric-resource-pdf"/g) ?? []).length, 4);
   assert.equal((html.match(/class="metric-resource-photo"/g) ?? []).length, 4);
-  const closedMetricQuarters = weekly.meta.v3sClosedQuarter +
+  assert.match(html, /Q4 잠정/);
+  const closedMetricQuarters = 4 +
     weekly.meta.vocClosedQuarter;
   assert.equal(
     (html.match(/상세 영역으로 이동/g) ?? []).length,
@@ -2606,7 +2607,7 @@ test("server-renders the selected CDSID dashboard", async () => {
   assert.equal((v3sHtml.match(/class="v3s-quarter-column /g) ?? []).length, 5);
   assert.match(v3sHtml, /Q4[\s\S]*?누적/);
   assert.match(html, /aria-label="VOC 누적 분기 평균"/);
-  assert.match(v3sHtml, />Q3<[\s\S]*?>Q4</);
+  assert.match(v3sHtml, />Q3<[\s\S]*?>Q4 잠정</);
   assert.doesNotMatch(v3sHtml, /Q3 평가진행/);
   assert.doesNotMatch(html, /show-values-toggle/);
   assert.doesNotMatch(visibleHtml, /모든 값 표시/);
@@ -4735,11 +4736,11 @@ test("aligns every quarter boundary to the same 52-week grid", async () => {
   );
   assert.match(
     dashboardSource,
-    /label: "Q4"[\s\S]{0,180}?statusText: "평가\\u00a0중"/,
+    /label: "Q4"[\s\S]{0,180}?value: quarterValueOf\(showroom, "v3s", "q4"\)/,
   );
   assert.match(
     dashboardSource,
-    /label: "Q4"[\s\S]{0,220}?state: "upcoming"/,
+    /label: "Q4"[\s\S]{0,260}?state: highlightQuarter === "q4"/,
   );
   assert.match(
     dashboardSource,

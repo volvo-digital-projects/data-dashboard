@@ -19858,3 +19858,60 @@ main.dealer-analysis-page {
 .voc-cumulative { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; font-size:12px; text-align:center; }
 .voc-cumulative b { font: 700 clamp(20px,2vw,30px)/1.15 var(--font-latin); }
 .voc-cumulative small { font-size:10px; }
+
+.growth-navigation-pinned-heading { padding-left: 7px; }
+.dashboard #score-voc .voc-score-heading { min-height: 36px; align-items: center; gap: 8px; }
+.dashboard #score-voc .score-tier-heading-title { flex: none; width: auto; }
+.dashboard #score-voc .score-views { margin: 0; align-items: center; }
+.dashboard #score-voc .score-views > * { height: 29px; box-sizing: border-box; margin: 0; white-space: nowrap; font-size: 11px; }
+.dashboard #score-voc .metric-detail-link span { font-size: inherit; }
+.dashboard #score-voc .trend-wrap.compact .data-coverage {
+  position: static;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin: 8px 0 0;
+  padding: 5px 0 0;
+  border-top: 1px solid #e3ebef;
+}
+.dashboard .metric-rank-note strong { min-width: 2.4em; text-align: left; }
+.dashboard .metric-rank-note > span { margin-right: 2px; font-size: 11px; }
+
+/* Share plot, cumulative column and legend tracks across both overview charts. */
+.dashboard .score-stack-panel[data-view="status"] {
+  --plot-height: 202px;
+  --score-columns: repeat(5, minmax(0, 1fr));
+}
+.dashboard .score-stack-panel[data-view="status"] .score-tier-heading {
+  min-height: 36px;
+  align-items: center;
+}
+.dashboard .score-stack-panel[data-view="status"] :is(.v3s-quarter-panel,#score-voc .weekly-score-layout) {
+  display: grid;
+  grid-template-rows: var(--plot-height) 28px;
+  padding: 9px 12px;
+  gap: 10px;
+  border: 1px solid #e3ebef;
+  border-radius: 5px;
+  background: #fafcfd;
+}
+.dashboard .score-stack-panel[data-view="status"] #score-voc .weekly-score-layout {
+  margin-top: 5px;
+  grid-template-columns: var(--score-columns);
+}
+.dashboard .score-stack-panel[data-view="status"] .v3s-quarter-bars {
+  grid-template-columns: var(--score-columns);
+  height: 100%;
+  padding: 0;
+  align-items: stretch;
+}
+.dashboard .score-stack-panel[data-view="status"] .v3s-bar-stage { height: calc(var(--plot-height) - 23px); }
+.dashboard .score-stack-panel[data-view="status"] #score-voc .trend-wrap.compact { display: contents; }
+.dashboard .score-stack-panel[data-view="status"] #score-voc .trend-scroll { grid-area: 1 / 1 / 2 / 5; margin: 0; min-width: 0; }
+.dashboard .score-stack-panel[data-view="status"] .voc-cumulative { grid-area: 1 / 5 / 2 / 6; }
+.dashboard .score-stack-panel[data-view="status"] :is(#score-voc .data-coverage,.v3s-quarter-legend) {
+  grid-area: 2 / 1 / 3 / -1;
+  margin: 0;
+  padding: 5px 0 0;
+  border-top: 1px solid #e3ebef;
+}

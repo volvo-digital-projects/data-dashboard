@@ -15,6 +15,7 @@ import cxQ2DscJson from "./data/cx-q2-dsc.json";
 import v3sHistoryJson from "./data/v3s-history.json";
 import vocConsultationJson from "./data/voc-consultation.json";
 import vocSentJson from "./data/voc-sent.json";
+import provisionalQ4 from "./data/v3s-2026-q4-provisional.json";
 import weeklyJson from "./data/weekly.json";
 import v3sQuarterSummaryStyles from "./V3SQuarterSummary.module.css";
 import DashboardHeaderLead from "./DashboardHeaderLead";
@@ -218,7 +219,12 @@ const v3sHistoryByCdsid = v3sHistoryJson as Record<
   string,
   HistoricalV3sPoint[]
 >;
+// Keep the preliminary release separate from scheduled weekly imports.
 const weeklyDashboard = weeklyJson as WeeklyData;
+const useProvisionalQ4 = weeklyDashboard.meta.v3sClosedQuarter < 4;
+const availableV3sQuarters = useProvisionalQ4 ? 4 : weeklyDashboard.meta.v3sClosedQuarter;
+const q4Scores: Record<string, number> = provisionalQ4;
+const q4Average = Object.values(q4Scores).reduce((sum, score) => sum + score, 0) / Object.keys(q4Scores).length;
 const vocConsultation = vocConsultationJson as unknown as VocConsultationData;
 const vocSent = vocSentJson as VocSentData;
 const nationalV3sQuarterAverages = [
@@ -433,8 +439,9 @@ const quarterValueOf = (
   const quarterIndex = ["q1", "q2", "q3", "q4"].indexOf(quarter);
 
   if (metric === "v3s") {
+    if (quarterIndex === 3 && useProvisionalQ4) return q4Scores[item.cdsid] ?? null;
     const value = weeklyDashboard.v3s.quarters.byCdsid[item.cdsid]?.[quarterIndex];
-    return quarterIndex < weeklyDashboard.meta.v3sClosedQuarter &&
+    return quarterIndex < availableV3sQuarters &&
       typeof value === "number"
       ? value
       : null;
@@ -465,9 +472,10 @@ const quarterAverageOf = (metric: MetricKey, quarter: QuarterKey) => {
   const quarterIndex = ["q1", "q2", "q3", "q4"].indexOf(quarter);
 
   if (metric === "v3s") {
+    if (quarterIndex === 3 && useProvisionalQ4) return q4Average;
     const value = weeklyDashboard.v3s.quarters.average[quarterIndex];
     if (
-      quarterIndex < weeklyDashboard.meta.v3sClosedQuarter &&
+      quarterIndex < availableV3sQuarters &&
       typeof value === "number"
     ) {
       return value;
@@ -740,7 +748,7 @@ function MetricCard({
   const quarterLabel = quarter.toUpperCase();
   const closedQuarter =
     metric === "v3s"
-      ? weeklyDashboard.meta.v3sClosedQuarter
+      ? availableV3sQuarters
       : metric === "voc"
         ? weeklyDashboard.meta.vocClosedQuarter
         : weeklyDashboard.meta.cxClosedQuarter;
@@ -753,7 +761,7 @@ function MetricCard({
         state: !available ? "planned" : quarter === quarterKey ? "current" : "complete",
         available,
         // 2026 Q4 VOC scores are provisional even when available for review.
-        status: metric === "voc" && quarterKey === "q4"
+        status: metric === "v3s" && quarterKey === "q4" && useProvisionalQ4 ? "잠정" : metric === "voc" && quarterKey === "q4"
           ? "평가중"
           : available ? "평가완료" : "평가 전",
       };
@@ -783,7 +791,7 @@ function MetricCard({
             className="metric-rank-note"
             aria-label={`전체 ${dashboard.meta.showroomCount}개 전시장 중 ${rank}위`}
           >
-            전체 <strong>{rank}위</strong>
+            <span aria-hidden="true">/</span> 전체 <strong>{rank}위</strong>
             <small> 중 {dashboard.meta.showroomCount}개소</small>
           </span>
         </div>
@@ -854,7 +862,7 @@ function MetricCard({
               }
             }}
           >
-            <small>{quarterItem.label}</small>
+            <small>{quarterItem.status === "잠정" ? "Q4 잠정" : quarterItem.label}</small>
             {metric !== "v3s" && <strong>{quarterItem.status}</strong>}
           </button>
         ))}
@@ -960,7 +968,7 @@ function ScoreInsights({ showroom }: { showroom: Showroom }) {
   const history = v3sHistoryByCdsid[showroom.cdsid] ?? [];
   const past = history.map(p => p.value).filter((v): v is number => typeof v === "number");
   const current = (weeklyDashboard.v3s.quarters.byCdsid[showroom.cdsid] ?? [])
-    .slice(0, weeklyDashboard.meta.v3sClosedQuarter)
+    .slice(0, availableV3sQuarters)
     .filter((v): v is number => typeof v === "number");
   const mean = (values: number[]) => values.reduce((s, v) => s + v, 0) / values.length;
   const difference = (delta: number) => (delta > 0 ? "+" : "") + delta.toFixed(2) + "점";
@@ -972,7 +980,7 @@ function ScoreInsights({ showroom }: { showroom: Showroom }) {
     <div><strong>V3S · 과거 연간 평균 대비</strong>
       {current.length && past.length ? <>
         <b>{difference(mean(current) - mean(past))}</b>
-        <span>2026년 마감 {current.length}개 분기 평균 {mean(current).toFixed(2)}점 · 2021~2025년 중 {past.length}개년 평균 {mean(past).toFixed(2)}점</span>
+        <span>2026년 {useProvisionalQ4 ? "Q4 잠정 포함" : "마감"} {current.length}개 분기 평균 {mean(current).toFixed(2)}점 · 2021~2025년 중 {past.length}개년 평균 {mean(past).toFixed(2)}점</span>
       </> : <span>비교 자료 부족</span>}
     </div>
     <div><strong>VOC 상담 만족도 · 전국 대비</strong>
@@ -1047,11 +1055,11 @@ function V3SPerformance({
     },
     {
       label: "Q4",
-      value: null,
-      average: null,
-      benchmarks: peerBenchmarks(null),
-      statusText: "평가\u00a0중",
-      state: "upcoming",
+      value: quarterValueOf(showroom, "v3s", "q4"),
+      average: quarterAverageOf("v3s", "q4"),
+      benchmarks: peerBenchmarks("q4"),
+      statusText: null,
+      state: highlightQuarter === "q4" ? "current" : "complete",
     },
   ];
   const scored = quarterScores.filter(q => q.value != null);
@@ -1228,7 +1236,7 @@ function V3SPerformance({
                 </span>
               </div>
               <div className="v3s-quarter-label">
-                <strong>{quarter.label}</strong>
+                <strong>{quarter.label === "Q4" && useProvisionalQ4 ? "Q4 잠정" : quarter.label}</strong>
                 {quarter.state === "cumulative" && <small> {scored.length}개 분기 평균</small>}
               </div>
             </div>
@@ -1660,7 +1668,7 @@ function WeeklyTrend({
         : 26;
   const closedQuarter =
     metric === "v3s"
-      ? weeklyDashboard.meta.v3sClosedQuarter
+      ? availableV3sQuarters
       : metric === "voc"
         ? weeklyDashboard.meta.vocClosedQuarter
         : weeklyDashboard.meta.cxClosedQuarter;
@@ -3167,7 +3175,7 @@ export default function Dashboard({
             const available =
               index <
               Math.min(
-                weeklyDashboard.meta.v3sClosedQuarter,
+                availableV3sQuarters,
                 weeklyDashboard.meta.vocClosedQuarter,
               );
             return (
@@ -3296,10 +3304,6 @@ export default function Dashboard({
             <div>
               <h2>{displayShowroomName(selected.showroom)} 스코어</h2>
             </div>
-            <nav className="score-views" aria-label="스코어 보기">
-              <button type="button" aria-pressed={!insights} onClick={() => setInsights(false)}>현황</button>
-              <button type="button" aria-pressed={insights} onClick={() => setInsights(true)}>분석</button>
-            </nav>
           </div>
           {insights && <ScoreInsights showroom={selected} />}
           <div className="score-stack" aria-label="V3S, VOC 스코어">
@@ -3333,16 +3337,20 @@ export default function Dashboard({
                 <div className="score-tier-heading-title">
                   <strong className="english-title">VOC</strong>
                 </div>
-                <Link
-                  className="metric-detail-link"
-                  href={`/dashboard/${selected.cdsid}/details/voc`}
-                  aria-label="VOC 세부지표 W01부터 W52까지 보기"
-                >
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M4 19V9m5 10V5m5 14v-7m5 7V3" />
-                  </svg>
-                  <span>세부지표</span>
-                </Link>
+                <nav className="score-views" aria-label="스코어 보기">
+                  <button type="button" aria-pressed={!insights} onClick={() => setInsights(false)}>현황</button>
+                  <button type="button" aria-pressed={insights} onClick={() => setInsights(true)}>분석</button>
+                  <Link
+                    className="metric-detail-link"
+                    href={`/dashboard/${selected.cdsid}/details/voc`}
+                    aria-label="VOC 세부지표 W01부터 W52까지 보기"
+                  >
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M4 19V9m5 10V5m5 14v-7m5 7V3" />
+                    </svg>
+                    <span>세부지표</span>
+                  </Link>
+                </nav>
                 <h3 className="score-tier-side-title">
                   <span className="english-title">4</span>개년 추이
                 </h3>
