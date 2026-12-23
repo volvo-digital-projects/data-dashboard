@@ -19915,3 +19915,13 @@ main.dealer-analysis-page {
   padding: 5px 0 0;
   border-top: 1px solid #e3ebef;
 }
+.dashboard .score-stack-panel :is(#score-v3s,#score-voc) {
+  height: auto;
+  max-height: none;
+}
+.dashboard .score-stack-panel[data-view="status"] #score-v3s .v3s-quarter-bars {
+  height: var(--plot-height) !important;
+}
+.dashboard .score-stack-panel[data-view="status"] #score-v3s .v3s-bar-stage {
+  height: calc(var(--plot-height) - 23px) !important;
+}
