@@ -1,0 +1,258 @@
+{
+  "year": 2027,
+  "basis": "2026년 연간 판매대수 및 사용자 제공 2027 전시장 코드 분류표",
+  "thresholds": {
+    "C": {
+      "min": 0,
+      "max": 199
+    },
+    "MS": {
+      "min": 200,
+      "max": 319
+    },
+    "ML": {
+      "min": 320,
+      "max": 549
+    },
+    "U": {
+      "min": 550,
+      "max": null
+    }
+  },
+  "showrooms": [
+    {
+      "cdsid": "6KR6834",
+      "code": "HMGD",
+      "showroom": "볼보 강남대치",
+      "size": "U"
+    },
+    {
+      "cdsid": "6KR342",
+      "code": "HMGS",
+      "showroom": "볼보 강남 신사",
+      "size": "U"
+    },
+    {
+      "cdsid": "6KR6868",
+      "code": "KAGN",
+      "showroom": "볼보 강릉",
+      "size": "C"
+    },
+    {
+      "cdsid": "6KR6867",
+      "code": "AJGY",
+      "showroom": "볼보 고양",
+      "size": "MS"
+    },
+    {
+      "cdsid": "6KR6850",
+      "code": "IRGA",
+      "showroom": "볼보 광안",
+      "size": "MS"
+    },
+    {
+      "cdsid": "6KR6828",
+      "code": "IVGJ",
+      "showroom": "볼보 광주",
+      "size": "ML"
+    },
+    {
+      "cdsid": "6KR6864",
+      "code": "CHGR",
+      "showroom": "볼보 구리",
+      "size": "ML"
+    },
+    {
+      "cdsid": "6KR6873",
+      "code": "IVGS",
+      "showroom": "볼보 군산",
+      "size": "C"
+    },
+    {
+      "cdsid": "6KR6863",
+      "code": "IRGH",
+      "showroom": "볼보 김해",
+      "size": "MS"
+    },
+    {
+      "cdsid": "6KR6829",
+      "code": "TYDG",
+      "showroom": "볼보 대구",
+      "size": "ML"
+    },
+    {
+      "cdsid": "6KR6833",
+      "code": "HMDJ",
+      "showroom": "볼보 대전",
+      "size": "U"
+    },
+    {
+      "cdsid": "6KR6841",
+      "code": "CHDM",
+      "showroom": "볼보 동대문",
+      "size": "ML"
+    },
+    {
+      "cdsid": "6KR6846",
+      "code": "AJMD",
+      "showroom": "볼보 목동",
+      "size": "ML"
+    },
+    {
+      "cdsid": "6KR6862",
+      "code": "AJBC",
+      "showroom": "볼보 부천",
+      "size": "ML"
+    },
+    {
+      "cdsid": "6KR6830",
+      "code": "HMBS",
+      "showroom": "볼보 분당",
+      "size": "ML"
+    },
+    {
+      "cdsid": "6KR6858",
+      "code": "KABP",
+      "showroom": "볼보 분당 판교",
+      "size": "U"
+    },
+    {
+      "cdsid": "6KR6865",
+      "code": "TYSD",
+      "showroom": "볼보 서대구",
+      "size": "ML"
+    },
+    {
+      "cdsid": "6KR6869",
+      "code": "KASS",
+      "showroom": "볼보 서산",
+      "size": "C"
+    },
+    {
+      "cdsid": "6KR6870",
+      "code": "KASW",
+      "showroom": "볼보 서수원",
+      "size": "MS"
+    },
+    {
+      "cdsid": "6KR6852",
+      "code": "KASC",
+      "showroom": "볼보 서초",
+      "size": "U"
+    },
+    {
+      "cdsid": "6KR6847",
+      "code": "KASP",
+      "showroom": "볼보 송파",
+      "size": "U"
+    },
+    {
+      "cdsid": "6KR6802",
+      "code": "HMSW",
+      "showroom": "볼보 수원",
+      "size": "U"
+    },
+    {
+      "cdsid": "6KR6856",
+      "code": "IVSC",
+      "showroom": "볼보 순천",
+      "size": "MS"
+    },
+    {
+      "cdsid": "6KR6849",
+      "code": "AJAY",
+      "showroom": "볼보 안양",
+      "size": "ML"
+    },
+    {
+      "cdsid": "6KR6839",
+      "code": "CHYS",
+      "showroom": "볼보 용산",
+      "size": "ML"
+    },
+    {
+      "cdsid": "6KR6874",
+      "code": "IRUS",
+      "showroom": "볼보 울산",
+      "size": "MS"
+    },
+    {
+      "cdsid": "6KR6851",
+      "code": "KAWJ",
+      "showroom": "볼보 원주",
+      "size": "MS"
+    },
+    {
+      "cdsid": "6KR6857",
+      "code": "CHUB",
+      "showroom": "볼보 의정부",
+      "size": "ML"
+    },
+    {
+      "cdsid": "6KR6836",
+      "code": "HMIC",
+      "showroom": "볼보 인천",
+      "size": "ML"
+    },
+    {
+      "cdsid": "6KR6845",
+      "code": "AJIS",
+      "showroom": "볼보 일산",
+      "size": "U"
+    },
+    {
+      "cdsid": "6KR6840",
+      "code": "IVJJ",
+      "showroom": "볼보 전주",
+      "size": "ML"
+    },
+    {
+      "cdsid": "6KR6859",
+      "code": "IVJI",
+      "showroom": "볼보 제주",
+      "size": "MS"
+    },
+    {
+      "cdsid": "6KR6871",
+      "code": "IRJJ",
+      "showroom": "볼보 진주",
+      "size": "C"
+    },
+    {
+      "cdsid": "6KR6838",
+      "code": "IRCW",
+      "showroom": "볼보 창원",
+      "size": "ML"
+    },
+    {
+      "cdsid": "6KR6848",
+      "code": "KACA",
+      "showroom": "볼보 천안",
+      "size": "U"
+    },
+    {
+      "cdsid": "6KR6872",
+      "code": "HMCJ",
+      "showroom": "볼보 청주",
+      "size": "MS"
+    },
+    {
+      "cdsid": "6KR6854",
+      "code": "TYPH",
+      "showroom": "볼보 포항",
+      "size": "MS"
+    },
+    {
+      "cdsid": "6KR6861",
+      "code": "KAHN",
+      "showroom": "볼보 하남",
+      "size": "MS"
+    },
+    {
+      "cdsid": "6KR6842",
+      "code": "IRHD",
+      "showroom": "볼보 해운대",
+      "size": "ML"
+    }
+  ]
+}

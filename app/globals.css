@@ -1037,10 +1037,10 @@ html.dsc-guide-open .dashboard-identity-header > .analysis-context {
   align-items: center;
   padding: 6px 11px;
   background: #f8fbfc;
-  font-family: var(--font-volvo);
+  font-family: var(--font-korean), sans-serif;
   font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.04em;
+  letter-spacing: normal;
   color: #25495a;
 }
 
@@ -19762,5 +19762,41 @@ main.dealer-analysis-page {
   .growth-profile-person-certification::before {
     /* The existing roster switches to 260px at this breakpoint. */
     left: calc(385px - clamp(370px, 35vw, 430px));
+  }
+}
+
+/* Keep the staff role and cumulative certification on one aligned line. */
+.growth-profile-person { grid-template-columns: auto minmax(0, 1fr); }
+.growth-profile-role, .growth-profile-inline-certification, .growth-profile-inline-certification b { font-family: var(--font-korean), sans-serif; font-size: 10px; font-weight: 500; line-height: 15px; }
+.growth-profile-role { align-items: baseline; flex-wrap: wrap; column-gap: 8px; row-gap: 2px; }
+.growth-profile-inline-certification { display: inline-flex; align-items: baseline; gap: 8px; white-space: nowrap; }
+.growth-profile-inline-certification b:nth-child(1) { color: #247d9b; }
+.growth-profile-inline-certification b:nth-child(2) { color: #438f88; }
+.growth-profile-inline-certification b:nth-child(3) { color: #b76742; }
+.growth-navigation-pinned-heading > span { font: inherit; letter-spacing: inherit; }
+
+/* Overview: two evaluation cards using existing colors. */
+.dashboard .dsc-score-group .metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* The overview gives equal space to its two remaining evaluations. */
+.dashboard .hero-grid { grid-template-columns: minmax(0, 1fr); }
+.dashboard .dsc-score-group { grid-column: 1 / -1; }
+.metric-detail-tabs { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 599px) { .dashboard .dsc-score-group .metric-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (min-width: 761px) and (max-width: 1100px) {
+  .dashboard .dashboard-identity-header.identity-strip {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 228px;
+    align-items: center;
+    gap: 20px;
+  }
+  .dashboard .dashboard-identity-header.identity-strip > .identity-title:not(.analysis-title) {
+    width: auto;
+    min-width: 0;
+    align-items: flex-start;
+    text-align: left;
+  }
+  .dashboard .dashboard-identity-header.identity-strip > .identity-detail-rail {
+    width: 228px;
+    margin: 0;
   }
 }

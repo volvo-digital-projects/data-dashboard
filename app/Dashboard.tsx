@@ -9,7 +9,7 @@ import {
   type CSSProperties,
   type FormEvent,
 } from "react";
-import dashboardJson from "./data/showrooms.json";
+import dashboardJson from "./dashboard-data";
 import { showroomManagerName } from "./showroom-manager";
 import cxQ2DscJson from "./data/cx-q2-dsc.json";
 import v3sHistoryJson from "./data/v3s-history.json";
@@ -517,19 +517,19 @@ const quarterAverageOf = (metric: MetricKey, quarter: QuarterKey) => {
 };
 
 const integratedScoreMax =
-  metricMeta.v3s.max + metricMeta.voc.max + metricMeta.cx.max;
+  metricMeta.v3s.max + metricMeta.voc.max;
 const fixedDscScores: Record<TrendMetricKey, number> = {
   v3s: 100,
   voc: 100,
   cx: 130,
 };
 const integratedDscScoreMax =
-  fixedDscScores.v3s + fixedDscScores.voc + fixedDscScores.cx;
+  fixedDscScores.v3s + fixedDscScores.voc;
 const integratedQuarterScoreOf = (
   item: Showroom,
   quarter: QuarterKey,
 ): number | null => {
-  const values = (["v3s", "voc", "cx"] as const).map((metric) =>
+  const values = (["v3s", "voc"] as const).map((metric) =>
     quarterValueOf(item, metric, quarter),
   );
 
@@ -539,7 +539,7 @@ const integratedQuarterScoreOf = (
 };
 
 const quarterIntegratedAverageOf = (quarter: QuarterKey) =>
-  (["v3s", "voc", "cx"] as const).reduce(
+  (["v3s", "voc"] as const).reduce(
     (sum, metric) => sum + quarterAverageOf(metric, quarter),
     0,
   );
@@ -2587,20 +2587,10 @@ export default function Dashboard({
   const scoreHeadingRef = useRef<HTMLDivElement>(null);
   const scoreHeadingInsetRef = useRef<number | null>(null);
   const profileMenuRef = useRef<HTMLDivElement>(null);
-  const oneVoiceRef = useRef<HTMLElement>(null);
   const quarterScrollFrameRef = useRef<number | null>(null);
   const linkedMetricTimerRef = useRef<number | null>(null);
-  const [oneVoiceInView, setOneVoiceInView] = useState(false);
-  const [oneVoiceScores, setOneVoiceScores] = useState<OneVoiceScores>({
-    carHandoverScore: 93.2,
-    testDriveScore: 87.1,
-    capturedAt: "2026-11-09T00:00:00+09:00",
-  });
   const [accessDate, setAccessDate] = useState(() =>
     formatSeoulDate(new Date()),
-  );
-  const oneVoiceReferenceDate = formatOneVoiceReferenceDate(
-    oneVoiceScores.capturedAt,
   );
   const [, setLatestUpdate] = useState<LatestUpdate>({
     title: "Q1~Q3 마감, Q4 평가 전",
@@ -2721,88 +2711,6 @@ export default function Dashboard({
       mounted = false;
     };
   }, []);
-
-  useEffect(() => {
-    let mounted = true;
-    const syncOneVoice = async () => {
-      try {
-        const response = await fetch("/api/one-voice", { cache: "no-store" });
-        const payload = (await response.json()) as {
-          snapshot?: {
-            carHandoverScore?: number;
-            testDriveScore?: number;
-            capturedAt?: string;
-          } | null;
-        };
-        const snapshot = payload.snapshot;
-        if (
-          mounted &&
-          snapshot &&
-          typeof snapshot.carHandoverScore === "number" &&
-          typeof snapshot.testDriveScore === "number"
-        ) {
-          setOneVoiceScores((current) => {
-            const currentCapturedAt = current.capturedAt
-              ? Date.parse(current.capturedAt)
-              : Number.NEGATIVE_INFINITY;
-            const snapshotCapturedAt = snapshot.capturedAt
-              ? Date.parse(snapshot.capturedAt)
-              : Number.NEGATIVE_INFINITY;
-            if (snapshotCapturedAt <= currentCapturedAt) return current;
-            return {
-              carHandoverScore: snapshot.carHandoverScore,
-              testDriveScore: snapshot.testDriveScore,
-              capturedAt: snapshot.capturedAt ?? null,
-            };
-          });
-        }
-      } catch {
-        // Keep the last verified values when the collection API is unavailable.
-      }
-    };
-
-    void syncOneVoice();
-    const timer = window.setInterval(syncOneVoice, 60_000);
-    return () => {
-      mounted = false;
-      window.clearInterval(timer);
-    };
-  }, []);
-
-  useEffect(() => {
-    const panel = oneVoiceRef.current;
-    if (!panel) return;
-
-    const desktop = window.matchMedia("(min-width: 761px)");
-    if (!desktop.matches || typeof IntersectionObserver === "undefined") {
-      const visibleFrame = window.requestAnimationFrame(() =>
-        setOneVoiceInView(true),
-      );
-      return () => window.cancelAnimationFrame(visibleFrame);
-    }
-
-    const resetFrame = window.requestAnimationFrame(() =>
-      setOneVoiceInView(false),
-    );
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        window.requestAnimationFrame(() => setOneVoiceInView(true));
-        observer.disconnect();
-      },
-      {
-        threshold: 0.45,
-        rootMargin: "0px 0px -8% 0px",
-      },
-    );
-
-    observer.observe(panel);
-    return () => {
-      window.cancelAnimationFrame(resetFrame);
-      observer.disconnect();
-    };
-  }, [selectedCode]);
 
   useLayoutEffect(() => {
     const dashboardRoot = dashboardRootRef.current;
@@ -3067,17 +2975,6 @@ export default function Dashboard({
       appeal: "partial" as const,
       appealLabel: "VOC해피콜만 사후보정 가능",
     },
-    {
-      key: "cx" as const,
-      quarter: metricQuarters.cx,
-      value: quarterValueOf(selected, "cx", metricQuarters.cx) ?? 0,
-      average: quarterAverageOf("cx", metricQuarters.cx),
-      dscScore: metricDscScoreOf(selected, "cx", metricQuarters.cx),
-      rtcRate: metricRtcIncentiveRateOf(selected, "cx", metricQuarters.cx),
-      rank: metricRankOf("cx", metricQuarters.cx),
-      appeal: "partial" as const,
-      appealLabel: "신차해피콜만 사후보정 가능",
-    },
   ];
   const selectedIntegratedScore = Number(
     kpis.reduce((sum, item) => sum + item.value, 0).toFixed(1),
@@ -3086,7 +2983,7 @@ export default function Dashboard({
     kpis.reduce((sum, item) => sum + item.average, 0).toFixed(1),
   );
   const selectedIntegratedScoreOf = (item: Showroom) => {
-    const values = (["v3s", "voc", "cx"] as const).map((metric) =>
+    const values = (["v3s", "voc"] as const).map((metric) =>
       quarterValueOf(item, metric, metricQuarters[metric]),
     );
 
@@ -3225,24 +3122,6 @@ export default function Dashboard({
         </section>
 
         <section className={`mobile-command ${warningCount ? "has-warning" : ""}`}>
-        <div className="mobile-power">
-          <div>
-            <span>통합 경쟁력 지수</span>
-            <strong>{displayNumber(selectedIntegratedScore)}</strong>
-            <small>/ {integratedScoreMax}</small>
-          </div>
-          <div>
-            <strong>
-              전체 {selectedIntegratedRank}위
-              <small> / {dashboard.meta.showroomCount}개점</small>
-            </strong>
-            <span className={integratedDelta >= 0 ? "positive" : "negative"}>
-              {selectedQuarterLabel} 볼보 평균 대비{" "}
-              {integratedDelta >= 0 ? "+" : ""}
-              {integratedDelta.toFixed(1)}
-            </span>
-          </div>
-        </div>
         <div className="mobile-quarter-selector" aria-label="평가 분기 선택">
           {(["q1", "q2", "q3", "q4"] as const).map((quarter, index) => {
             const available =
@@ -3250,7 +3129,6 @@ export default function Dashboard({
               Math.min(
                 weeklyDashboard.meta.v3sClosedQuarter,
                 weeklyDashboard.meta.vocClosedQuarter,
-                weeklyDashboard.meta.cxClosedQuarter,
               );
             return (
               <button
@@ -3360,128 +3238,7 @@ export default function Dashboard({
           </div>
         </div>
 
-        <article className="combat-card combat-scoreboard">
-          <div className="metric-card-topline scoreboard-heading">
-            <div className="metric-titleline">
-              <span className="metric-code">통합 경쟁력 지수</span>
-              <small className="metric-max-note">
-                ({integratedScoreMax}점 만점)
-              </small>
-            </div>
-          </div>
 
-          <div className="metric-value-row">
-            <div className="metric-score-lockup">
-              <AnimatedScore
-                value={selectedIntegratedScore}
-                sequence={3}
-                className="scoreboard-main-value"
-              />
-              <span
-                className="metric-rank-note"
-                aria-label={`전체 ${dashboard.meta.showroomCount}개 전시장 중 ${selectedIntegratedRank}위`}
-              >
-                / 전체 <strong>{selectedIntegratedRank}위</strong>
-                <small>/ {dashboard.meta.showroomCount}</small>
-              </span>
-            </div>
-            <div
-              className="metric-stat-chips scoreboard-stat-chips"
-              aria-label="DSC 스코어 및 RTC 인센티브율"
-            >
-              <span>
-                DSC 스코어 <strong>{displayNumber(selectedMetricDscScore, 0)}점</strong>
-              </span>
-              <span>
-                RTC 인센티브 <strong>{displayNumber(selectedMetricRtcRate)}%</strong>
-              </span>
-            </div>
-          </div>
-          <div className="metric-benchmark scoreboard-benchmark">
-            <span>
-              {selectedQuarterLabel} 볼보 평균{" "}
-              <span className="metric-benchmark-average">
-                {displayNumber(selectedIntegratedAverage)}점
-              </span>{" "}
-              대비
-            </span>
-            <strong className={integratedDelta >= 0 ? "positive" : "negative"}>
-              {integratedDelta >= 0 ? "▲" : "▼"} {Math.abs(integratedDelta).toFixed(1)}점
-            </strong>
-          </div>
-          <div
-            className="metric-quarter-strip scoreboard-quarter-strip"
-            role="group"
-            aria-label={`분기별 통합 경쟁력 지수 ${integratedScoreMax}점 기준`}
-          >
-            {[
-              {
-                key: "q1" as const,
-                label: "Q1",
-                integratedScore: q1IntegratedScore,
-                rank: q1IntegratedRank,
-                status: "마감",
-              },
-              {
-                key: "q2" as const,
-                label: "Q2",
-                integratedScore: q2IntegratedScore,
-                rank: q2IntegratedRank,
-                status: "마감",
-              },
-              {
-                key: "q3" as const,
-                label: "Q3",
-                integratedScore: q3IntegratedScore,
-                rank: q3IntegratedRank,
-                status: "마감",
-              },
-              {
-                key: null,
-                label: "Q4",
-                integratedScore: null,
-                rank: null,
-                status: "평가 전",
-              },
-            ].map((quarter) => (
-              <button
-                type="button"
-                disabled={quarter.key === null}
-                aria-pressed={
-                  quarter.key === null
-                    ? undefined
-                    : selectedQuarter === quarter.key
-                }
-                aria-label={
-                  quarter.key === null
-                    ? `${quarter.label} ${quarter.status}`
-                    : `${quarter.label} 통합 경쟁력 지수 전체 ${dashboard.meta.showroomCount}개 중 ${quarter.rank}위 지표 보기`
-                }
-                onClick={() => {
-                  if (quarter.key) {
-                    setSelectedQuarter(quarter.key);
-                    setMetricQuarters({
-                      v3s: quarter.key as QuarterKey,
-                      voc: quarter.key as QuarterKey,
-                      cx: quarter.key as QuarterKey,
-                    });
-                  }
-                }}
-                className={`${
-                  quarter.key === selectedQuarter ? "current" : ""
-                } ${quarter.integratedScore === null ? "planned" : ""}`}
-                key={quarter.label}
-              >
-                <small>{quarter.label}</small>
-                <strong>
-                  {quarter.integratedScore === null
-                    ? quarter.status
-                    : `${quarter.rank}위`}
-                </strong>
-              </button>
-            ))}
-          </div>
-        </article>
         </section>
       </div>
       </div>
@@ -3500,7 +3257,7 @@ export default function Dashboard({
               <h2>{displayShowroomName(selected.showroom)} 스코어</h2>
             </div>
           </div>
-          <div className="score-stack" aria-label="V3S, VOC, CX Index 스코어">
+          <div className="score-stack" aria-label="V3S, VOC 스코어">
             <section
               id="score-v3s"
               className={`score-tier score-tier-v3s ${
@@ -3558,128 +3315,7 @@ export default function Dashboard({
                 <ConsultationSatisfactionHistory showroom={selected} />
               </div>
             </section>
-            <section
-              id="score-cx"
-              className={`score-tier score-tier-weekly ${
-                trendMetric === "cx" ? "active" : ""
-              } ${linkedMetric === "cx" ? "linked-feedback" : ""}`}
-            >
-              <header className="score-tier-heading cx-score-heading">
-                <div className="score-tier-heading-title">
-                  <strong className="english-title">CX Index</strong>
-                </div>
-                <Link
-                  className="metric-detail-link"
-                  href={`/dashboard/${selected.cdsid}/details/cx`}
-                  aria-label="CX Index 세부지표 W01부터 W52까지 보기"
-                >
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M4 19V9m5 10V5m5 14v-7m5 7V3" />
-                  </svg>
-                  <span>세부지표</span>
-                </Link>
-                <h3 className="score-tier-side-title english-title">
-                  ONE Voice
-                </h3>
-              </header>
-              <div className="weekly-score-layout">
-                <WeeklyTrend
-                  key={`${selected.cdsid}-cx`}
-                  showroom={selected}
-                  metric="cx"
-                  compact
-                  synchronizedAnimationInView={oneVoiceInView}
-                  highlightQuarter={
-                    metricQuarters.cx
-                  }
-                />
-                <aside
-                  ref={oneVoiceRef}
-                  className={`one-voice-contribution ${oneVoiceInView ? "is-visible" : ""}`}
-                  aria-label="ONE Voice 만족도"
-                >
-                  <header className="one-voice-contribution-heading">
-                    <div className="one-voice-context-row">
-                      <span>Volvo Korea 전체</span>
-                      {oneVoiceReferenceDate && (
-                        <time
-                          className="one-voice-reference-date"
-                          dateTime={oneVoiceScores.capturedAt ?? undefined}
-                        >
-                          {oneVoiceReferenceDate} 기준
-                        </time>
-                      )}
-                    </div>
-                    <small>지난 6개월부터 오늘까지</small>
-                  </header>
-                  <div className="one-voice-gauge-grid">
-                    <article className="one-voice-metric">
-                      <div
-                        className="one-voice-gauge one-voice-gauge-handover"
-                        role="img"
-                        aria-label={`신차출고 만족도 ${oneVoiceScores.carHandoverScore.toFixed(1)}점`}
-                        title={
-                          oneVoiceScores.capturedAt
-                            ? `최근 수집 ${oneVoiceScores.capturedAt}`
-                            : undefined
-                        }
-                        style={
-                          {
-                            "--one-voice-target":
-                              oneVoiceScores.carHandoverScore,
-                          } as CSSProperties
-                        }
-                      >
-                        <span
-                          className="one-voice-gauge-endpoint"
-                          aria-hidden="true"
-                        />
-                        <span className="one-voice-gauge-value">
-                          <strong>
-                            {oneVoiceScores.carHandoverScore.toFixed(1)}
-                          </strong>
-                          <small>점</small>
-                        </span>
-                      </div>
-                      <div className="one-voice-metric-label">
-                        <strong>신차출고 만족도</strong>
-                        <span>Car Handover · OSAT</span>
-                      </div>
-                    </article>
-                    <article className="one-voice-metric">
-                      <div
-                        className="one-voice-gauge one-voice-gauge-test-drive"
-                        role="img"
-                        aria-label={`시승종합 만족도 ${oneVoiceScores.testDriveScore.toFixed(1)}점`}
-                        title={
-                          oneVoiceScores.capturedAt
-                            ? `최근 수집 ${oneVoiceScores.capturedAt}`
-                            : undefined
-                        }
-                        style={
-                          {
-                            "--one-voice-target": oneVoiceScores.testDriveScore,
-                          } as CSSProperties
-                        }
-                      >
-                        <span
-                          className="one-voice-gauge-endpoint"
-                          aria-hidden="true"
-                        />
-                        <span className="one-voice-gauge-value">
-                          <strong>{oneVoiceScores.testDriveScore.toFixed(1)}</strong>
-                          <small>점</small>
-                        </span>
-                      </div>
-                      <div className="one-voice-metric-label">
-                        <strong>시승종합 만족도</strong>
-                        <span>Test Drive · OSAT</span>
-                      </div>
-                    </article>
-                  </div>
-                </aside>
-              </div>
-            </section>
+
           </div>
         </article>
       </section>

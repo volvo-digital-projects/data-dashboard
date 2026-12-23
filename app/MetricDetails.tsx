@@ -395,11 +395,11 @@ function MetricDetailChart({
 
 export default function MetricDetails({
   cdsid,
-  metric,
 }: {
   cdsid: string;
   metric: DetailMetric;
 }) {
+  const metric = "voc" as const;
   const showroom = dashboardJson.showrooms.find((item) => item.cdsid === cdsid);
   const showroomName = showroom?.showroom.replace(/^볼보\s*/, "") ?? cdsid;
   const group = detailData[metric];
@@ -467,9 +467,6 @@ export default function MetricDetails({
       <nav className="metric-detail-tabs" aria-label="세부지표 종류">
         <Link className={metric === "voc" ? "active" : ""} href={`/dashboard/${cdsid}/details/voc`}>
           VOC <small>4개 메인지표 / 총점 100점(DSC 100점) + 1개 참고지표</small>
-        </Link>
-        <Link className={metric === "cx" ? "active" : ""} href={`/dashboard/${cdsid}/details/cx`}>
-          CX Index <small>5개 메인지표 / 총점 320점(DSC 130점)</small>
         </Link>
       </nav>
       </div>

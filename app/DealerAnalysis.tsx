@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type RefObject } from "react";
 import DashboardHeaderLead from "./DashboardHeaderLead";
 import YouTubePerformance from "./YouTubePerformance";
-import dashboardJson from "./data/showrooms.json";
+import dashboardJson from "./dashboard-data";
 import salesActivityAnalysisJson from "./data/sales-activity-analysis.json";
 import vocStaffAnalysisJson from "./data/voc-staff-analysis.json";
 import staffCertificationsJson from "./data/staff-certifications.json";

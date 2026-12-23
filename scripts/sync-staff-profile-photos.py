@@ -236,6 +236,8 @@ def remove_uniform_light_background(
     subject while still retaining soft anti-aliased hair and shoulder edges.
     """
 
+    if "A" in image.getbands() and image.getchannel("A").getextrema()[0] < 255:
+        return image.convert("RGBA"), True
     source = np.asarray(image.convert("RGB"))
     lab = cv2.cvtColor(source, cv2.COLOR_RGB2LAB).astype(np.float32)
     border = np.concatenate(
@@ -336,6 +338,11 @@ def normalized_portrait(image: Image.Image) -> Image.Image | None:
     width_scale = (target_width - PORTRAIT_SIDE_MARGIN * 2) / subject.width
     height_scale = (target_height - PORTRAIT_TOP_MARGIN) / subject.height
     scale = min(face_scale, width_scale, height_scale)
+    # A full-body source must not leave a tiny head at the bottom of the avatar.
+    # Keep the authentic head and shoulders; crop only the lower torso if needed.
+    face_focused = face_width * scale / target_width < 0.28
+    if face_focused:
+        scale = min(face_scale, width_scale)
     resized_size = (
         max(1, round(subject.width * scale)),
         max(1, round(subject.height * scale)),
@@ -352,7 +359,8 @@ def normalized_portrait(image: Image.Image) -> Image.Image | None:
     # Centering the full protected box also gives every portrait the same body
     # axis without sacrificing either shoulder.
     left = round((target_width - resized.width) / 2)
-    top = target_height - resized.height
+    top = (max(PORTRAIT_TOP_MARGIN, round(target_height * 0.118 - (face_y - subject_top) * scale))
+           if face_focused else target_height - resized.height)
     canvas = Image.new("RGBA", PORTRAIT_SIZE, (0, 0, 0, 0))
     canvas.alpha_composite(resized, (left, top))
     return canvas
@@ -361,7 +369,7 @@ def normalized_portrait(image: Image.Image) -> Image.Image | None:
 def save_portrait(content: bytes, destination: Path) -> bool:
     destination.parent.mkdir(parents=True, exist_ok=True)
     with Image.open(io.BytesIO(content)) as source:
-        image = ImageOps.exif_transpose(source).convert("RGB")
+        image = ImageOps.exif_transpose(source).convert("RGBA")
         normalized = normalized_portrait(image)
         if normalized is None:
             return False
@@ -436,9 +444,11 @@ def refresh_clean_silhouettes() -> int:
 
 def normalize_portrait_file(portrait: Path) -> bool:
     with Image.open(portrait) as source:
-        image = ImageOps.exif_transpose(source).convert("RGB")
+        image = ImageOps.exif_transpose(source).convert("RGBA")
     if image.size == PORTRAIT_SIZE:
-        return True
+        faces = FACE_CLASSIFIER.detectMultiScale(cv2.cvtColor(np.asarray(image.convert("RGB")), cv2.COLOR_RGB2GRAY), scaleFactor=1.08, minNeighbors=5, minSize=(30, 30))
+        if len(faces) and max(int(face[2]) for face in faces) / image.width >= 0.28:
+            return True
     normalized = normalized_portrait(image)
     if normalized is None:
         return False

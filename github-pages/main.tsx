@@ -221,8 +221,7 @@ function PagesApp() {
   if (segments[2] === "criteria") return <CriteriaGuide cdsid={cdsid} />;
 
   if (segments[2] === "details") {
-    const metric = segments[3] === "cx" ? "cx" : "voc";
-    return <MetricDetails cdsid={cdsid} metric={metric} />;
+    return <MetricDetails cdsid={cdsid} metric="voc" />;
   }
 
   return (

@@ -31,5 +31,7 @@ export default async function MetricDetailsPage({
     redirect(`/dashboard/${access.dashboardCdsid}`);
   }
 
+  if (metric === "cx") redirect(`/dashboard/${cdsid}/details/voc`);
+
   return <MetricDetails cdsid={cdsid} metric={metric as "voc" | "cx"} />;
 }

@@ -13,7 +13,7 @@ import {
   type PointerEvent as ReactPointerEvent,
   type WheelEvent as ReactWheelEvent,
 } from "react";
-import dashboardJson from "./data/showrooms.json";
+import dashboardJson from "./dashboard-data";
 import { showroomManagerName } from "./showroom-manager";
 import weeklyJson from "./data/weekly.json";
 import vocStaffAnalysisJson from "./data/voc-staff-analysis.json";
@@ -3622,6 +3622,11 @@ export default function CompetitiveAnalysis({
                 <span className="growth-profile-person-identity">
                   <small className="growth-profile-role">
                     <span>영업직원</span>
+                    <span className="growth-profile-inline-certification" aria-label={`누적 인증 기록 Grand ${selectedStaffCertificationCounts.Grand}회, Advanced ${selectedStaffCertificationCounts.Advanced}회, Certified ${selectedStaffCertificationCounts.Certified}회`}>
+                      <b>G-{selectedStaffCertificationCounts.Grand}</b>
+                      <b>A-{selectedStaffCertificationCounts.Advanced}</b>
+                      <b>C-{selectedStaffCertificationCounts.Certified}</b>
+                    </span>
                     {selectedStaffHasYoutubeBadge ? (
                       <>
                         <i className="growth-profile-youtube-badge" aria-label="유튜브 활동" title="유튜브 활동" />
@@ -3640,16 +3645,7 @@ export default function CompetitiveAnalysis({
                     </i>
                   </strong>
                 </span>
-                <div className="growth-profile-person-certification">
-                  <small>보유 인증레벨</small>
-                  <strong
-                    aria-label={`누적 인증 기록 Grand ${selectedStaffCertificationCounts.Grand}회, Advanced ${selectedStaffCertificationCounts.Advanced}회, Certified ${selectedStaffCertificationCounts.Certified}회`}
-                  >
-                    <b>G<i aria-hidden="true">-</i>{selectedStaffCertificationCounts.Grand}</b>
-                    <b>A<i aria-hidden="true">-</i>{selectedStaffCertificationCounts.Advanced}</b>
-                    <b>C<i aria-hidden="true">-</i>{selectedStaffCertificationCounts.Certified}</b>
-                  </strong>
-                </div>
+
               </div>
               <div
                 className="growth-profile-metric growth-profile-stability"

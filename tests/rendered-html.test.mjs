@@ -647,7 +647,7 @@ test("renders an evidence-first growth navigation without recency scoring", asyn
   assert.match(navigation, /누적 판매대수/);
   assert.match(source, /sales\?\.deliveredSales \?\? null/);
   assert.match(navigation, /2026년 누적 판매 \$\{deliveredSales \?\? 0\}대/);
-  assert.match(profile, /className="growth-profile-person-certification"[\s\S]*?<small>보유 인증레벨<\/small>[\s\S]*?<b>G<i aria-hidden="true">-<\/i>\{selectedStaffCertificationCounts\.Grand\}<\/b>[\s\S]*?<b>A<i aria-hidden="true">-<\/i>\{selectedStaffCertificationCounts\.Advanced\}<\/b>[\s\S]*?<b>C<i aria-hidden="true">-<\/i>\{selectedStaffCertificationCounts\.Certified\}<\/b>/);
+  assert.match(profile, /className="growth-profile-inline-certification"[\s\S]*?<b>G-\{selectedStaffCertificationCounts\.Grand\}<\/b>[\s\S]*?<b>A-\{selectedStaffCertificationCounts\.Advanced\}<\/b>[\s\S]*?<b>C-\{selectedStaffCertificationCounts\.Certified\}<\/b>/);
   assert.match(css, /\.growth-profile-person-certification strong\s*\{[^}]*height:\s*23\.5px;[^}]*display:\s*grid;[^}]*grid-template-columns:\s*repeat\(3, minmax\(0, 1fr\)\);[^}]*align-items:\s*end;[^}]*font-size:\s*14px;[^}]*line-height:\s*20px;/);
   assert.match(css, /\.growth-profile-person-certification\s*\{[^}]*align-self:\s*stretch;[^}]*justify-content:\s*flex-end;/);
   assert.match(css, /\.growth-profile-person-certification strong b i\s*\{[^}]*font-size:\s*0\.72em;[^}]*font-weight:\s*300;/);
@@ -1966,8 +1966,8 @@ test("scopes dashboard routes to master, dealer-head, and manager access", async
   ]);
   const cxMaximum =
     /CX Index[\s\S]*?<small class="metric-max-note">\/\s*(?:<!-- -->)?320(?:<!-- -->)?점 만점<\/small>/;
-  assert.match(hanamManagerHtml, cxMaximum);
-  assert.match(hanamMasterHtml, cxMaximum);
+  assert.doesNotMatch(hanamManagerHtml, cxMaximum);
+  assert.doesNotMatch(hanamMasterHtml, cxMaximum);
   assert.doesNotMatch(
     hanamManagerHtml,
     /CX Index[\s\S]*?\/\s*(?:<!-- -->)?120(?:<!-- -->)?점 만점/,
@@ -1978,35 +1978,18 @@ test("scopes dashboard routes to master, dealer-head, and manager access", async
   );
 });
 
-test("keeps the CX Index maximum at 320 for every authorized login", async () => {
-  const [loginAccess, showroomData] = await Promise.all([
-    readFile(new URL("../app/data/login-access.json", import.meta.url), "utf8").then(JSON.parse),
-    readFile(new URL("../app/data/showrooms.json", import.meta.url), "utf8").then(JSON.parse),
-  ]);
-  const cxMaximum =
-    /CX Index[\s\S]*?<small class="metric-max-note">\/\s*(?:<!-- -->)?320(?:<!-- -->)?점 만점<\/small>/;
-
-  assert.equal(showroomData.showrooms.length, 39);
-  for (const showroom of showroomData.showrooms) {
-    const response = await render(`/dashboard/${showroom.cdsid}`, {
-      cookie: cookieFor("VCK-ES90"),
-    });
-    assert.equal(response.status, 200, `${showroom.cdsid} 관리자 접근`);
-    assert.match(await response.text(), cxMaximum, `${showroom.cdsid} CX Index 320점 만점`);
-  }
-
-  for (const account of loginAccess.accounts) {
-    const response = await render(`/dashboard/${account.dashboardCdsid}`, {
-      cookie: cookieFor(account.cdsid),
-    });
-    assert.equal(response.status, 200, `${account.cdsid} 대시보드 접근`);
-    const html = await response.text();
-    assert.match(html, cxMaximum, `${account.cdsid} CX Index 320점 만점`);
-    assert.doesNotMatch(
-      html,
-      /CX Index[\s\S]*?\/\s*(?:<!-- -->)?120(?:<!-- -->)?점 만점/,
-      `${account.cdsid} CX Index 120점 오표기 방지`,
-    );
+test("overview keeps only V3S and VOC for every showroom and authorized login", async () => {
+  const access=JSON.parse(await readFile(new URL("../app/data/login-access.json",import.meta.url),"utf8"));
+  const data=JSON.parse(await readFile(new URL("../app/data/showrooms.json",import.meta.url),"utf8"));
+  const cases=[...data.showrooms.map(s=>[s.cdsid,"VCK-ES90"]),...access.accounts.map(a=>[a.dashboardCdsid,a.cdsid])];
+  for(const [cdsid,login] of cases){
+    const response=await render(`/dashboard/${cdsid}`,{cookie:cookieFor(login)});
+    assert.equal(response.status,200);
+    const html=(await response.text()).replaceAll("<!-- -->","");
+    assert.equal((html.match(/class="metric-card(?: |")/g)??[]).length,2);
+    assert.match(html,/id="score-v3s"/);assert.match(html,/id="score-voc"/);
+    assert.doesNotMatch(html,/id="score-cx"|class="one-voice-contribution/);
+    assert.doesNotMatch(html,/통합 경쟁력 지수|combat-scoreboard|ONE Voice|CX Index/);
   }
 });
 
@@ -2034,16 +2017,12 @@ test("keeps fixed DSC benchmarks across all 39 showrooms and authorized logins",
       /VOC[\s\S]*?aria-label="DSC 스코어 및 RTC 인센티브율"[\s\S]*?DSC 스코어\s*<strong>100점<\/strong>/,
       `${dashboardCdsid} VOC DSC 100점`,
     );
-    assert.match(
+    assert.doesNotMatch(
       html,
       /CX Index[\s\S]*?aria-label="DSC 스코어 및 RTC 인센티브율"[\s\S]*?DSC 스코어\s*<strong>130점<\/strong>/,
       `${dashboardCdsid} CX DSC 130점`,
     );
-    assert.match(
-      html,
-      /통합 경쟁력 지수[\s\S]*?class="metric-stat-chips scoreboard-stat-chips"[\s\S]*?DSC 스코어\s*<strong>330점<\/strong>/,
-      `${dashboardCdsid} 통합 DSC 330점`,
-    );
+    assert.doesNotMatch(html, /combat-scoreboard|통합 경쟁력 지수/);
   };
 
   for (const showroom of showroomData.showrooms) {
@@ -2227,10 +2206,7 @@ test("server-renders the selected CDSID dashboard", async () => {
     html,
     /class="(?:national|actual)-point-value"[^>]*>100<\/text>/,
   );
-  assert.match(
-    html,
-    /class="(?:national|actual)-point-value"[^>]*>320<\/text>/,
-  );
+
   assert.match(
     html,
     /class="(?:national|actual)-point-value"[^>]*>64<\/text>/,
@@ -2347,15 +2323,15 @@ test("server-renders the selected CDSID dashboard", async () => {
     visibleHtml,
     /href="\/dashboard\/6KR6834\/details\/voc" class="metric-detail-link"/,
   );
-  assert.match(
+  assert.doesNotMatch(
     visibleHtml,
     /href="\/dashboard\/6KR6834\/details\/cx" class="metric-detail-link"/,
   );
-  assert.equal((visibleHtml.match(/class="metric-detail-link"/g) ?? []).length, 2);
+  assert.equal((visibleHtml.match(/class="metric-detail-link"/g) ?? []).length, 1);
   assert.doesNotMatch(visibleHtml, /class="voc-component-chip"/);
   assert.doesNotMatch(visibleHtml, /class="signal-icon/);
   assert.doesNotMatch(visibleHtml, /class="signal-pill/);
-  assert.match(html, /CX Index/);
+  assert.doesNotMatch(html, /CX Index/);
   assert.doesNotMatch(visibleHtml, /VOC해피콜<\/span>만 사후보정 가능/);
   assert.doesNotMatch(visibleHtml, /신차해피콜<\/span>만 사후보정 가능/);
   assert.doesNotMatch(visibleHtml, /VOC해피콜<\/span>만 교차검증 후/);
@@ -2363,10 +2339,10 @@ test("server-renders the selected CDSID dashboard", async () => {
   assert.doesNotMatch(visibleHtml, /교차검증 후, 사후보정 가능/);
   assert.equal(
     (visibleHtml.match(/<strong>평가완료<\/strong>/g) ?? []).length,
-    weekly.meta.vocClosedQuarter + weekly.meta.cxClosedQuarter,
+    weekly.meta.vocClosedQuarter,
   );
   assert.doesNotMatch(visibleHtml, /검증완료/);
-  assert.equal((html.match(/metric-quarter-strip--status/g) ?? []).length, 2);
+  assert.equal((html.match(/metric-quarter-strip--status/g) ?? []).length, 1);
   assert.doesNotMatch(visibleHtml, /사후 보정 가능/);
   assert.doesNotMatch(visibleHtml, /일부 평가 불가/);
   assert.equal(
@@ -2375,32 +2351,32 @@ test("server-renders the selected CDSID dashboard", async () => {
   );
   assert.equal(
     (visibleHtml.match(/<small class="metric-max-note">\/ 320점 만점<\/small>/g) ?? []).length,
-    1,
+    0,
   );
   assert.match(
     dashboardCss,
     /\.combat-scoreboard \.scoreboard-heading \.metric-max-note\s*\{[^}]*color: #ffffff;/,
   );
-  assert.equal((html.match(/class="metric-quarter-strip(?: |")/g) ?? []).length, 4);
+  assert.equal((html.match(/class="metric-quarter-strip(?: |")/g) ?? []).length, 2);
   assert.equal((html.match(/class="metric-resource-button/g) ?? []).length, 8);
   assert.equal((html.match(/class="metric-resource-pdf"/g) ?? []).length, 4);
   assert.equal((html.match(/class="metric-resource-photo"/g) ?? []).length, 4);
   const closedMetricQuarters = weekly.meta.v3sClosedQuarter +
-    weekly.meta.vocClosedQuarter + weekly.meta.cxClosedQuarter;
+    weekly.meta.vocClosedQuarter;
   assert.equal(
     (html.match(/상세 영역으로 이동/g) ?? []).length,
     closedMetricQuarters,
   );
-  assert.equal((html.match(/평가 미완료/g) ?? []).length, 12 - closedMetricQuarters);
+  assert.equal((html.match(/평가 미완료/g) ?? []).length, 8 - closedMetricQuarters);
   assert.equal(
     (visibleHtml.match(/class="metric-benchmark-quarter">Q[23]<\/span>/g) ?? [])
       .length,
-    3,
+    2,
   );
   assert.equal(
     (visibleHtml.match(/class="metric-benchmark-average">[\d.]+점<\/span>/g) ?? [])
       .length,
-    4,
+    2,
   );
   assert.match(
     dashboardCss,
@@ -2428,8 +2404,8 @@ test("server-renders the selected CDSID dashboard", async () => {
       /class="metric-quarter-strip metric-quarter-strip--status"[^>]*>([\s\S]*?)<\/div>/g,
     ),
   ];
-  assert.equal(statusQuarterStrips.length, 2);
-  const closedQuarters = [weekly.meta.vocClosedQuarter, weekly.meta.cxClosedQuarter];
+  assert.equal(statusQuarterStrips.length, 1);
+  const closedQuarters = [weekly.meta.vocClosedQuarter];
   statusQuarterStrips.forEach(([, strip], index) => {
     assert.match(strip, /<strong/);
     assert.match(strip, /<button[^>]*class="complete"[^>]*><small>Q3<\/small><strong>평가완료<\/strong><\/button>/);
@@ -2474,48 +2450,35 @@ test("server-renders the selected CDSID dashboard", async () => {
     html,
     /aria-label="VOC 분기 평가점수"/,
   );
-  assert.match(
+  assert.doesNotMatch(
     html,
     /aria-label="CX Index 분기 평가점수"/,
   );
   assert.match(html, /aria-pressed="true" aria-label="V3S Q3 상세 영역으로 이동"/);
   assert.match(html, /aria-pressed="true" aria-label="VOC Q3 상세 영역으로 이동"/);
-  assert.match(html, /aria-pressed="true" aria-label="CX Index Q3 상세 영역으로 이동"/);
-  assert.equal(
-    (html.match(/aria-label="Q[123] 통합 경쟁력 지수 전체 39개 중 \d+위 지표 보기"/g) ?? [])
-      .length,
-    3,
-  );
-  assert.match(
-    visibleHtml,
-    /aria-label="분기별 통합 경쟁력 지수 520점 기준"/,
-  );
-  assert.match(visibleHtml, /통합 경쟁력 지수/);
+  assert.doesNotMatch(html, /aria-pressed="true" aria-label="CX Index Q3 상세 영역으로 이동"/);
+
+
   assert.doesNotMatch(visibleHtml, /상반기 누적 평균/);
   assert.doesNotMatch(
     visibleHtml,
     /분기 점수를 선택하면 하단 지표가 함께 변경됩니다/,
   );
-  assert.match(visibleHtml, /Q1[\s\S]*\d+위/);
-  assert.match(visibleHtml, /Q2[\s\S]*\d+위/);
-  assert.match(visibleHtml, /Q3[\s\S]*\d+위[\s\S]*Q4[\s\S]*평가 전/);
   assert.doesNotMatch(visibleHtml, /Q2 종합 점수/);
-  assert.match(visibleHtml, /통합 경쟁력 지수[\s\S]*\(520점 만점\)[\s\S]*\d+\.\d/);
   assert.doesNotMatch(visibleHtml, /Q1·Q2 평가 기준/);
-  assert.equal((html.match(/aria-label="Q[123] 통합 경쟁력 지수 전체 39개 중 \d+위 지표 보기"/g) ?? []).length, 3);
   assert.equal(
     (html.match(/aria-label="DSC 스코어 및 RTC 인센티브율"/g) ?? []).length,
-    4,
+    2,
   );
-  assert.equal((html.match(/class="metric-rank-note" aria-label="전체 39개 전시장 중 \d+위"/g) ?? []).length, 4);
-  assert.match(
+  assert.equal((html.match(/class="metric-rank-note" aria-label="전체 39개 전시장 중 \d+위"/g) ?? []).length, 2);
+  assert.doesNotMatch(
     visibleHtml,
     /CX Index[\s\S]*?\d+\.\d[\s\S]*?\/ 전체[\s\S]*?\d+위[\s\S]*?\/ 39/,
   );
-  assert.equal((html.match(/class="metric-stat-chips(?: |")/g) ?? []).length, 4);
+  assert.equal((html.match(/class="metric-stat-chips(?: |")/g) ?? []).length, 2);
   assert.match(visibleHtml, /DSC 스코어[\s\S]*100점/);
-  assert.match(visibleHtml, /DSC 스코어[\s\S]*330점/);
-  assert.match(visibleHtml, /RTC 인센티브[\s\S]*0\.6%/);
+  assert.doesNotMatch(visibleHtml, /통합 경쟁력 지수/);
+
   assert.match(visibleHtml, /RTC 인센티브[\s\S]*0\.2%/);
   assert.match(
     dashboardSource,
@@ -2540,8 +2503,8 @@ test("server-renders the selected CDSID dashboard", async () => {
   assert.match(css, /@keyframes rtc-siren-beacon\s*\{/);
   assert.match(css, /@keyframes rtc-siren-dome-pulse\s*\{/);
   assert.equal((html.match(/aria-label="Q3 평가 중"/g) ?? []).length, 0);
-  assert.equal((html.match(/aria-label="Q4 평가 전"/g) ?? []).length, 1);
-  assert.match(
+  assert.equal((html.match(/aria-label="Q4 평가 전"/g) ?? []).length, 0);
+  assert.doesNotMatch(
     visibleHtml,
     /class="metric-benchmark scoreboard-benchmark">[\s\S]*?Q3 볼보 평균 <span class="metric-benchmark-average">\d+\.\d점<\/span> 대비[\s\S]*?[▲▼] \d+\.\d점/,
   );
@@ -2554,7 +2517,6 @@ test("server-renders the selected CDSID dashboard", async () => {
   assert.doesNotMatch(html, /class="combat-gauge"/);
   assert.doesNotMatch(visibleHtml, /WATCH|집중 관리 레벨|52-WEEK PULSE/);
   assert.doesNotMatch(visibleHtml, /카드를 선택하면 주간 흐름이 바뀝니다/);
-  assert.match(html, /39(?:<!-- -->)?개점/);
   assert.match(html, /6KR6834/);
   assert.equal((html.match(/class="identity-icon /g) ?? []).length, 3);
   assert.match(html, /identity-icon--dealer/);
@@ -2589,13 +2551,13 @@ test("server-renders the selected CDSID dashboard", async () => {
   assert.doesNotMatch(visibleHtml, /주간 성과 흐름/);
   assert.doesNotMatch(html, /class="trend-selector"/);
   assert.doesNotMatch(html, /class="trend-selector-icon"/);
-  assert.equal((html.match(/class="score-tier /g) ?? []).length, 3);
-  assert.equal((html.match(/class="metric-detail-link"/g) ?? []).length, 2);
+  assert.equal((html.match(/class="score-tier /g) ?? []).length, 2);
+  assert.equal((html.match(/class="metric-detail-link"/g) ?? []).length, 1);
   assert.match(
     css,
     /\.score-tier-heading \.metric-detail-link\s*\{[^}]*display: inline-flex;[^}]*border: 1px solid rgba\(80, 109, 128, 0\.24\);/,
   );
-  assert.match(
+  assert.doesNotMatch(
     visibleHtml,
     /aria-label="CX Index 세부지표 W01부터 W52까지 보기"/,
   );
@@ -2627,18 +2589,18 @@ test("server-renders the selected CDSID dashboard", async () => {
   assert.doesNotMatch(visibleHtml, /5개년 평균 94\.2/);
   assert.doesNotMatch(html, /class="v3s-history-summary"/);
   assert.match(visibleHtml, /Volvo Sales Skill Simulation 평가\(VCK\)/);
-  assert.match(
+  assert.doesNotMatch(
     visibleHtml,
     /Customer Experience Index · 고객경험 종합지수\(글로벌\)/,
   );
   assert.doesNotMatch(visibleHtml, /Volvo Sales Standard/);
   assert.match(
     html,
-    /id="score-v3s"[\s\S]*?id="score-voc"[\s\S]*?id="score-cx"/,
+    /id="score-v3s"[\s\S]*?id="score-voc"/,
   );
   assert.match(html, /class="v3s-performance compact"/);
-  assert.equal((html.match(/class="trend-wrap [^"]*compact"/g) ?? []).length, 2);
-  assert.equal((html.match(/class="weekly-score-layout"/g) ?? []).length, 2);
+  assert.equal((html.match(/class="trend-wrap [^"]*compact"/g) ?? []).length, 1);
+  assert.equal((html.match(/class="weekly-score-layout"/g) ?? []).length, 1);
   assert.match(
     html,
     /aria-label="볼보 강남대치 상담 만족도 4개년 비교"/,
@@ -2656,7 +2618,7 @@ test("server-renders the selected CDSID dashboard", async () => {
     /class="voc-response-rate-line-layer"[\s\S]*?<polyline points="[^"]+"[\s\S]*?class="voc-response-rate-point/,
   );
   assert.doesNotMatch(html, /class="voc-response-rate-panel"/);
-  assert.match(html, /aria-label="ONE Voice 만족도"/);
+  assert.doesNotMatch(html, /aria-label="ONE Voice 만족도"/);
   const v3sStart = html.indexOf('id="score-v3s"');
   const vocStart = html.indexOf('id="score-voc"');
   assert.ok(v3sStart >= 0 && vocStart > v3sStart);
@@ -2668,8 +2630,8 @@ test("server-renders the selected CDSID dashboard", async () => {
   assert.doesNotMatch(visibleHtml, /모든 값 표시/);
   assert.doesNotMatch(html, /class="segmented"/);
   const cxStart = html.indexOf('id="score-cx"');
-  assert.ok(vocStart >= 0 && cxStart > vocStart);
-  const vocHtml = html.slice(vocStart, cxStart);
+  assert.equal(cxStart, -1);
+  const vocHtml = html.slice(vocStart);
   assert.match(vocHtml, /W01–W13\(13주\)/);
   assert.match(vocHtml, /W14–W26\(13주\)/);
   assert.match(vocHtml, /W27–W39\(13주\)/);
@@ -2722,7 +2684,6 @@ test("server-renders the selected CDSID dashboard", async () => {
     visibleHtml,
     /Q3<\/span> 볼보 평균 <span class="metric-benchmark-average">\d+\.\d점<\/span> 대비[\s\S]*?[▲▼] \d+\.\d점/,
   );
-  assert.match(visibleHtml, /Q1/);
   assert.match(visibleHtml, /Q4/);
   assert.doesNotMatch(visibleHtml, /보정 검토 센터|ACTION CENTER|Outlook으로 보정 요청/);
   assert.doesNotMatch(visibleHtml, /전국 평균 미달 지표 [0-9]+개 감지|주간 흐름 확인/);
@@ -2731,7 +2692,7 @@ test("server-renders the selected CDSID dashboard", async () => {
   assert.doesNotMatch(html, /codex-preview|Your site is taking shape/);
 });
 
-test("renders the simplified VOC and CX weekly detail pages", async () => {
+test("renders VOC details and redirects retired CX details", async () => {
   const [detailCss, weekly, weeklyDetails] = await Promise.all([
     readFile(new URL("../app/globals.css", import.meta.url), "utf8"),
     readFile(new URL("../app/data/weekly.json", import.meta.url), "utf8").then(JSON.parse),
@@ -2770,7 +2731,7 @@ test("renders the simplified VOC and CX weekly detail pages", async () => {
   );
   assert.match(
     vocBody,
-    /CX Index <small>5개 메인지표 \/ 총점 320점\(DSC 130점\)<\/small>/,
+    /VOC <small>/,
   );
   assert.match(vocBody, /건 기준/);
   assert.doesNotMatch(vocBody, /DSC 44건/);
@@ -2831,68 +2792,9 @@ test("renders the simplified VOC and CX weekly detail pages", async () => {
   );
 
   const cxResponse = await render("/dashboard/6KR6834/details/cx");
-  assert.equal(cxResponse.status, 200);
-  const cxHtml = (await cxResponse.text()).replaceAll("<!-- -->", "");
-  const cxBody = cxHtml.match(/<body>([\s\S]*?)<script/)?.[1] ?? cxHtml;
-  assert.match(cxBody, /<h1>볼보 강남대치 세부지표<\/h1>/);
-  for (const label of [
-    "신차출고 만족도",
-    "시승 만족도",
-    "긴급경보 처리여부",
-    "조치 계획",
-  ]) {
-    assert.match(
-      cxBody,
-      new RegExp(`metric-detail-source-title">ONE Voice<\\/span> ${label}`),
-    );
-  }
-  assert.match(
-    cxBody,
-    /metric-detail-source-title">Sales-DMS<\/span> 헤이볼보 앱 가입율/,
-  );
-  assert.doesNotMatch(cxBody, /CX INDEX/);
-  assert.equal((cxBody.match(/class="metric-detail-max-inline"/g) ?? []).length, 5);
-  assert.equal((cxBody.match(/글로벌 평가/g) ?? []).length, 4);
-  assert.equal((cxBody.match(/VCK 평가/g) ?? []).length, 1);
-  assert.match(
-    cxBody,
-    /metric-detail-source-title">ONE Voice<\/span> 신차출고 만족도<\/span><i[^>]*>\/<\/i><small class="metric-detail-max-inline">100점 만점<\/small><i[^>]*>\/<\/i><small class="metric-detail-weight-inline">90점 이상 시, DSC 40점 반영<\/small><i[^>]*>\/<\/i><em class="global">/,
-  );
-  assert.match(
-    cxBody,
-    /metric-detail-source-title">Sales-DMS<\/span> 헤이볼보 앱 가입율<\/span><i[^>]*>\/<\/i><small class="metric-detail-max-inline">100점 만점<\/small><i[^>]*>\/<\/i><small class="metric-detail-weight-inline">가입율 90%\(점\) 이상 시, DSC 20점 반영<\/small><i[^>]*>\/<\/i><em class="vck">[\s\S]*?VCK 평가/,
-  );
-  for (const label of [
-    "90점 이상 시, DSC 50점 반영",
-    "미발생 혹은 2일 이내 조치 시, DSC 10점 반영",
-    "기한 내 제출 시, DSC 10점 반영",
-  ]) {
-    assert.match(cxBody, new RegExp(label));
-  }
-  assert.equal((cxBody.match(/class="metric-detail-week-label"/g) ?? []).length, 260);
-  assert.doesNotMatch(cxBody, /class="metric-detail-national-line"/);
-  assert.doesNotMatch(cxBody, /W01~W52 원본값 보기/);
-  assert.doesNotMatch(cxBody, /class="metric-detail-current"/);
-  assert.doesNotMatch(cxBody, /최신값/);
-  assert.doesNotMatch(cxBody, />WEEKLY<|>QUARTERLY</);
-  assert.equal((cxBody.match(/viewBox="0 0 1440 104"/g) ?? []).length, 5);
-  assert.equal((cxBody.match(/preserveAspectRatio="xMidYMid meet"/g) ?? []).length, 5);
-  assert.equal((cxBody.match(/class="metric-detail-quarter-label"/g) ?? []).length, 20);
-  assert.match(cxBody, /W27–W39 \(260628–260926\)/);
-  assert.equal((cxBody.match(/class="metric-detail-week-guide(?: major)?"/g) ?? []).length, 265);
-  assert.equal((cxBody.match(/class="metric-detail-quarter-boundary"/g) ?? []).length, 25);
-  assert.equal((cxBody.match(/class="metric-detail-quarter-boundary"[^>]*y2="103"/g) ?? []).length, 25);
-  assert.equal((cxBody.match(/class="metric-detail-series-reveal"/g) ?? []).length, 5);
-  assert.equal((cxBody.match(/class="metric-detail-data-series"/g) ?? []).length, 5);
-  assert.equal((cxBody.match(/class="metric-detail-update-guide-layer"/g) ?? []).length, 1);
-  assert.match(cxBody, new RegExp(`aria-label="현재 업데이트 기준 W${weeklyDetails.cx.components[0].latestWeek}"`));
-  assert.match(cxBody, /class="metric-detail-update-guide" style="left:\d+\.\d+%"/);
-  assert.match(
-    cxBody,
-    /조치 계획[\s\S]*?class="metric-detail-latest-point" cx="\d+(?:\.\d+)?"/,
-  );
-  assert.doesNotMatch(cxBody, /metric-detail-complete-(?:marker|check|arrow)/);
-  assert.match(cxBody, /class="metric-detail-list metric-detail-list--cx"/);
+  assert.equal(cxResponse.status, 307);
+  assert.match(cxResponse.headers.get("location"), /\/details\/voc$/);
+  assert.doesNotMatch(vocBody, /CX Index|ONE Voice|details\/cx/);
   assert.match(
     detailCss,
     /\.metric-detail-card\s*\{[^}]*grid-template-rows:\s*auto minmax\(0, 1fr\);[^}]*padding:\s*5px 8px 4px;[^}]*overflow:\s*hidden;/,
@@ -3134,7 +3036,7 @@ test("serves the dual-metric competitive analysis sample", async () => {
   );
   assert.match(visibleHtml, /전국 39개소/);
   assert.match(visibleHtml, /수도권 19개소/);
-  assert.match(visibleHtml, /U 7개소/);
+  assert.match(visibleHtml, /U 9개소/);
   assert.doesNotMatch(html, /class="analysis-back|class="analysis-back-icon"/);
   const kolonResponse = await render(
     "/dashboard/6KR6861/analysis?view=dealer",
@@ -3681,7 +3583,7 @@ test("serves the dual-metric competitive analysis sample", async () => {
   assert.doesNotMatch(staffPhotoData, /consultant-cb79d612fa5b\.jpg/);
   assert.match(staffPhotoSyncSource, /PORTRAIT_SIZE = \(420, 440\)/);
   assert.match(staffPhotoSyncSource, /remove_uniform_light_background/);
-  assert.match(staffPhotoSyncSource, /top = target_height - resized\.height/);
+  assert.match(staffPhotoSyncSource, /else target_height - resized\.height/);
   assert.match(staffPhotoSyncSource, /\.with_suffix\("\.webp"\)/);
   assert.match(staffPhotoSyncSource, /PORTRAIT_FACE_WIDTH_RATIO = 0\.38/);
   assert.match(staffPhotoSyncSource, /PORTRAIT_SIDE_MARGIN = 10/);
@@ -3882,7 +3784,7 @@ test("serves the dual-metric competitive analysis sample", async () => {
   );
   assert.match(
     gangnamSizeHtml.replaceAll("<!-- -->", ""),
-    /U 사이즈 내 \d+위 \/ 전체 7/,
+    /U 사이즈 내 \d+위 \/ 전체 9/,
   );
 
   const showroomResponse = await render(
@@ -4299,7 +4201,7 @@ test("matches all 39 finalized CX Index Q2 results and applies one CX rule to Q1
   );
   assert.match(
     dashboardSource,
-    /const fixedDscScores: Record<TrendMetricKey, number> = \{[\s\S]*?v3s: 100,[\s\S]*?voc: 100,[\s\S]*?cx: 130,[\s\S]*?const integratedDscScoreMax =[\s\S]*?fixedDscScores\.v3s \+ fixedDscScores\.voc \+ fixedDscScores\.cx/,
+    /const fixedDscScores: Record<TrendMetricKey, number> = \{[\s\S]*?v3s: 100,[\s\S]*?voc: 100,[\s\S]*?cx: 130,[\s\S]*?const integratedDscScoreMax =[\s\S]*?fixedDscScores\.v3s \+ fixedDscScores\.voc/,
   );
   assert.match(
     dashboardSource,
@@ -4928,7 +4830,7 @@ test("aligns every quarter boundary to the same 52-week grid", async () => {
   );
   assert.match(
     dashboardSource,
-    /id="score-v3s"[\s\S]*?id="score-voc"[\s\S]*?id="score-cx"/,
+    /id="score-v3s"[\s\S]*?id="score-voc"/,
   );
   assert.match(
     dashboardSource,
@@ -5018,14 +4920,7 @@ test("aligns every quarter boundary to the same 52-week grid", async () => {
   assert.ok(actualTrendPolyline);
   assert.doesNotMatch(actualTrendPolyline, /pathLength=/);
   assert.doesNotMatch(dashboardSource, /pointAnimationDelay|chartAnimationStart/);
-  assert.match(
-    dashboardSource,
-    /key=\{`\$\{selected\.cdsid\}-voc`\}[\s\S]*?metric="voc"[\s\S]*?compact/,
-  );
-  assert.match(
-    dashboardSource,
-    /key=\{`\$\{selected\.cdsid\}-cx`\}[\s\S]*?metric="cx"[\s\S]*?compact/,
-  );
+  assert.doesNotMatch(dashboardSource, /id="score-cx"/);
   assert.match(
     dashboardSource,
     /const markerSize = 6\.3;[\s\S]*?const markerRadius = markerSize \/ 2;/,
@@ -5049,141 +4944,12 @@ test("aligns every quarter boundary to the same 52-week grid", async () => {
   );
 });
 
-test("aligns the DSC score group with the integrated competitiveness rail", async () => {
-  const [dashboardSource, css] = await Promise.all([
-    readFile(new URL("../app/Dashboard.tsx", import.meta.url), "utf8"),
-    readFile(new URL("../app/globals.css", import.meta.url), "utf8"),
-  ]);
-
-  assert.match(
-    dashboardSource,
-    /className="kpi-column dsc-score-group"[\s\S]*?className="combat-card combat-scoreboard"/,
-  );
-  assert.match(
-    dashboardSource,
-    /className="metric-card-topline scoreboard-heading"[\s\S]*?통합 경쟁력 지수[\s\S]*?<AnimatedScore[\s\S]*?className="scoreboard-main-value"/,
-  );
-  assert.match(
-    dashboardSource,
-    /value=\{selectedIntegratedScore\}[\s\S]*?className="metric-rank-note"[\s\S]*?selectedIntegratedRank[\s\S]*?className="metric-stat-chips scoreboard-stat-chips"[\s\S]*?DSC 스코어[\s\S]*?selectedMetricDscScore[\s\S]*?RTC 인센티브[\s\S]*?selectedMetricRtcRate[\s\S]*?className="metric-benchmark scoreboard-benchmark"/,
-  );
-  assert.match(
-    dashboardSource,
-    /const selectedIntegratedScore = Number\([\s\S]*?kpis\.reduce\(\(sum, item\) => sum \+ item\.value, 0\)\.toFixed\(1\)/,
-  );
-  assert.match(
-    dashboardSource,
-    /const integratedScoreMax =[\s\S]*?metricMeta\.v3s\.max \+ metricMeta\.voc\.max \+ metricMeta\.cx\.max/,
-  );
-  assert.match(
-    dashboardSource,
-    /const v3sDscScoreOf =[\s\S]*?Math\.round\(value\)[\s\S]*?roundedScore >= 90 \? 100 : roundedScore >= 85 \? 90 : 80[\s\S]*?const cxDscScoreOf =[\s\S]*?Math\.ceil\(\(value \+ 2\) \/ 10\) \* 10[\s\S]*?const metricRtcIncentiveRateOf =[\s\S]*?dscScore === 100 \? 0\.2 : dscScore === 90 \? 0\.1 : 0[\s\S]*?metric === "voc"[\s\S]*?value >= 85 \? 0\.2 : 0\.1[\s\S]*?cxDscScoreOf\(value\) >= cxQ2Dsc\.rtcThreshold \? 0\.2 : 0\.1/,
-  );
-  assert.match(
-    dashboardSource,
-    /const metricDscScoreOf = \([\s\S]*?\): number => fixedDscScores\[metric\];/,
-  );
-  assert.match(
-    dashboardSource,
-    /const selectedMetricDscScore = integratedDscScoreMax;/,
-  );
-  assert.match(
-    dashboardSource,
-    /반올림한 V3S 평가 총점 기준[\s\S]*?미스터리 쇼퍼[\s\S]*?ONE Voice 시승 종합 만족도[\s\S]*?ONE Voice 신차[\s\S]*?출고 해피콜 이행률[\s\S]*?V3S 평가 총점 90점 이상[\s\S]*?DSC 100점[\s\S]*?RTC 0\.2%[\s\S]*?V3S 평가 총점 85점 이상[\s\S]*?DSC 90점[\s\S]*?RTC 0\.1%[\s\S]*?V3S 평가 총점 85점 미만[\s\S]*?DSC 80점[\s\S]*?RTC 0%/,
-  );
-  assert.match(
-    dashboardSource,
-    /분기별 VOC 최종점수 기준[\s\S]*?상·하반기 각 2회[\s\S]*?소수점 첫째 자리까지 반올림 없이 표시[\s\S]*?반올림 평가점수 85점 이상[\s\S]*?DSC 100점[\s\S]*?RTC 0\.2%[\s\S]*?반올림 평가점수 85점 미만[\s\S]*?DSC 90점[\s\S]*?RTC 0\.1%/,
-  );
-  assert.match(
-    css,
-    /\/\* DSC score group \+ integrated competitiveness rail \*\/[\s\S]*?grid-template-columns: minmax\(0, 3fr\) minmax\(236px, 1fr\)/,
-  );
-  assert.match(
-    css,
-    /\.metric-value-row \.metric-card-value,[\s\S]*?\.scoreboard-main-value\s*\{[^}]*font-size: clamp\(44px, 3\.05vw, 56px\)/,
-  );
-  assert.match(
-    dashboardSource,
-    /className="metric-score-lockup"[\s\S]*?className="metric-rank-note"[\s\S]*?\/ 전체[\s\S]*?dashboard\.meta\.showroomCount[\s\S]*?className="metric-stat-chips"[\s\S]*?DSC 스코어[\s\S]*?displayNumber\(dscScore, 0\)[\s\S]*?RTC 인센티브[\s\S]*?displayNumber\(rtcRate\)/,
-  );
-  assert.match(
-    dashboardSource,
-    /DSC 스코어 <strong>\{displayNumber\(selectedMetricDscScore, 0\)\}점<\/strong>/,
-  );
-  assert.match(
-    css,
-    /\.metric-stat-chips\s*\{[^}]*width: 92px;[^}]*min-width: 92px;/,
-  );
-  assert.match(
-    css,
-    /\.metric-rank-note\s*\{[^}]*font-size: 8px;[^}]*font-weight: 500;/,
-  );
-  assert.match(
-    css,
-    /\.metric-quarter-strip > button,[\s\S]*?\.scoreboard-quarter-strip > button\s*\{[^}]*min-height: 31px;[^}]*border-radius: 4px/,
-  );
-  assert.match(
-    css,
-    /\.metric-quarter-strip--status > button\s*\{[^}]*min-height: 50px;[^}]*height: 50px;[^}]*grid-template-rows: 20px 16px[\s\S]*?\.scoreboard-quarter-strip > button strong\s*\{[^}]*width: 46px;[^}]*min-width: 46px;[^}]*max-width: 46px;[^}]*height: 18px;[^}]*color: #315a6c;[^}]*border: 1px solid #bfd4dc;[^}]*border-radius: 999px;[^}]*background: #dbe9ee/,
-  );
-  assert.match(
-    css,
-    /\.metric-quarter-strip--status > button\.complete\s*\{[^}]*border-color: rgba\(112, 137, 148, 0\.2\);[^}]*box-shadow: none;[\s\S]*?button\.complete:not\(:disabled\):focus-visible\s*\{[^}]*border-color: rgba\(112, 137, 148, 0\.46\);[^}]*outline: none;[^}]*box-shadow: none;/,
-  );
-  assert.match(
-    css,
-    /\.metric-quarter-strip--status > button\.current\s*\{[^}]*border-color: rgba\(112, 137, 148, 0\.46\);[^}]*box-shadow: none;[\s\S]*?\.scoreboard-quarter-strip > button\.current\s*\{[^}]*border-color: rgba\(219, 235, 242, 0\.7\);[^}]*box-shadow: none;/,
-  );
-  assert.match(
-    css,
-    /\.scoreboard-quarter-strip > button\s*\{[^}]*grid-template-rows: 20px 16px;[^}]*min-height: 50px;[^}]*height: 50px;/,
-  );
-  assert.match(
-    css,
-    /\.metric-quarter-strip > button\.current,[\s\S]*?\.scoreboard-quarter-strip > button\.current\s*\{[^}]*border-color: #76a5b8;[^}]*background: #deedf3;[^}]*inset 0 2px 0 #4f89a1,/,
-  );
-  assert.match(dashboardSource, /metric-quarter-strip--resources/);
-  assert.match(
-    css,
-    /\.metric-quarter-strip--resources > button\s*\{[^}]*min-height: 22px;[^}]*height: 22px;[\s\S]*?\.metric-quarter-strip--resources \+ \.metric-resource-grid\s*\{[^}]*min-height: 18px;[^}]*height: 18px;[^}]*margin-top: 3px;[^}]*padding-top: 0;/,
-  );
-  assert.match(
-    css,
-    /\.metric-quarter-strip--resources \+ \.metric-resource-grid\s*\{[^}]*gap: 4px;[\s\S]*?\.metric-quarter-strip--resources \+ \.metric-resource-grid \.metric-resource-group\s*\{[^}]*width: 100%;[^}]*gap: 4px;[\s\S]*?\.metric-quarter-strip--resources \+ \.metric-resource-grid \.metric-resource-control\s*\{[^}]*min-width: 0;[^}]*flex: 1 1 0;[\s\S]*?\.metric-quarter-strip--resources \+ \.metric-resource-grid \.metric-resource-button\s*\{[^}]*width: 100%;[^}]*min-width: 0;[^}]*flex: 1 1 0;/,
-  );
-  assert.match(
-    css,
-    /\.metric-resource-new\s*\{[^}]*top: -7px;[^}]*height: 12px;[^}]*color: #d9572b;[^}]*border: 1px solid #f36b37;[^}]*background: #fff7f3;[^}]*font-size: 5px;[^}]*font-weight: 400;/,
-  );
-  assert.match(
-    css,
-    /\.combat-card\.combat-scoreboard\s*\{[^}]*color: #f7fbfd;[^}]*linear-gradient\(135deg, #2b5265 0%, #3a6679 56%, #527e8f 100%\)/,
-  );
-  assert.match(
-    css,
-    /\.combat-card\.combat-scoreboard::after\s*\{[^}]*opacity: 0\.58;[^}]*radial-gradient/,
-  );
-  assert.match(
-    css,
-    /\.combat-scoreboard \.scoreboard-main-value,[\s\S]*?\.combat-scoreboard \.scoreboard-stat-chips strong\s*\{[^}]*color: #ffffff;/,
-  );
-  assert.doesNotMatch(dashboardSource, /signal-pill|className="metric-track"|DSC 평가점수/);
-  assert.match(dashboardSource, /V3S_REPORT_SEEN_KEY/);
-  assert.match(dashboardSource, /V3S_EVIDENCE_SEEN_KEY[\s\S]*?metric-resource-new/);
-  assert.match(
-    dashboardSource,
-    /const isReportUnseen =\s*hasReport &&\s*\(resourceQuarter === "q3" \|\|\s*unseenReportQuarters\.includes\(resourceQuarter\)\);/,
-  );
-  assert.match(
-    dashboardSource,
-    /const isEvidenceUnseen =\s*hasEvidence &&\s*\(resourceQuarter === "q3" \|\|\s*unseenEvidenceQuarters\.includes\(resourceQuarter\)\);/,
-  );
-  assert.doesNotMatch(dashboardSource, /2026 SCORE BOARD|scoreboard-quarter-table|scoreboard-summary/);
-  assert.doesNotMatch(dashboardSource, /combatSummaryStyles/);
-  assert.doesNotMatch(dashboardSource, /Q1·Q2 평가 기준/);
-  assert.doesNotMatch(css, /\.dsc-score-group::after[\s\S]*?DSC 종합평가/);
-  assert.doesNotMatch(css, /\.quarter-score-row > i(?:\s|\{| b)/);
+test("gives V3S and VOC equal space without a combined score card", async () => {
+ const source=await readFile(new URL("../app/Dashboard.tsx",import.meta.url),"utf8");
+ const css=await readFile(new URL("../app/globals.css",import.meta.url),"utf8");
+ assert.doesNotMatch(source,/className="combat-card combat-scoreboard"|className="mobile-power"/);
+ assert.match(css,/.dashboard .hero-grid \{ grid-template-columns: minmax\(0, 1fr\); \}/);
+ assert.match(css,/.dashboard .dsc-score-group .metric-grid \{ grid-template-columns: repeat\(2, minmax\(0, 1fr\)\); \}/);
 });
 
 test("shows the showroom switcher only within the authenticated scope", async () => {
@@ -5383,90 +5149,23 @@ test("renders national score labels above the actual trend line", async () => {
   );
 });
 
-test("shows VOC immediately and reserves scroll-synced animation for CX", async () => {
-  const dashboardSource = await readFile(
-    new URL("../app/Dashboard.tsx", import.meta.url),
-    "utf8",
-  );
-  const css = await readFile(new URL("../app/globals.css", import.meta.url), "utf8");
-
-  assert.doesNotMatch(dashboardSource, /\[actualSeriesInView, setActualSeriesInView\]/);
-  assert.match(
-    dashboardSource,
-    /const actualSeriesVisible = synchronizedAnimationInView \?\? true;/,
-  );
-  assert.match(
-    dashboardSource,
-    /data-animation-trigger=\{[\s\S]*?\? "scroll"[\s\S]*?: "immediate"/,
-  );
-  assert.match(
-    dashboardSource,
-    /key=\{`\$\{selected\.cdsid\}-cx`\}[\s\S]*?metric="cx"[\s\S]*?synchronizedAnimationInView=\{oneVoiceInView\}/,
-  );
-  assert.match(
-    css,
-    /\.actual-series-wipe\.is-visible\s*\{[^}]*1550ms cubic-bezier\(0\.16, 0\.72, 0\.2, 1\) 80ms both/,
-  );
-  assert.match(
-    css,
-    /#score-cx\s*\{[^}]*--cx-one-voice-animation-duration: 1650ms[^}]*--cx-one-voice-animation-delay: 100ms/,
-  );
-  assert.match(
-    css,
-    /\.actual-series-wipe\.one-voice-sync\.is-visible\s*\{[^}]*cubic-bezier\(0\.16, 0\.72, 0\.2, 1\)/,
-  );
+test("overview renders VOC immediately without a removed CX scroll target", async () => {
+  const source=await readFile(new URL("../app/Dashboard.tsx",import.meta.url),"utf8");
+  assert.match(source,/const actualSeriesVisible = synchronizedAnimationInView \?\? true;/);
+  assert.match(source,/metric="voc"/);
+  assert.doesNotMatch(source,/id="score-cx"|oneVoiceRef/);
 });
 
-test("marks both ONE VOICE gauge endpoints with an animated O", async () => {
-  const dashboardSource = await readFile(
-    new URL("../app/Dashboard.tsx", import.meta.url),
-    "utf8",
-  );
-  const css = await readFile(new URL("../app/globals.css", import.meta.url), "utf8");
-
-  assert.equal(
-    (dashboardSource.match(/className="one-voice-gauge-endpoint"/g) ?? [])
-      .length,
-    2,
-  );
-  assert.match(
-    css,
-    /\.one-voice-gauge-endpoint\s*\{[^}]*inset: 4px[^}]*rotate\([\s\S]*?var\(--one-voice-target\) \* 3\.6deg/,
-  );
-  assert.doesNotMatch(css, /--one-voice-progress: inherit/);
-  assert.match(
-    css,
-    /\.one-voice-contribution\.is-visible \.one-voice-gauge-endpoint\s*\{[^}]*animation: one-voice-endpoint-sweep[\s\S]*?both/,
-  );
-  assert.match(
-    css,
-    /@keyframes one-voice-endpoint-sweep\s*\{[\s\S]*?from\s*\{[^}]*rotate\(-90deg\)[\s\S]*?to\s*\{[\s\S]*?var\(--one-voice-target\) \* 3\.6deg/,
-  );
-  assert.match(
-    css,
-    /\.one-voice-gauge-endpoint::after\s*\{[^}]*width: 8px[^}]*height: 8px[^}]*border: 2px solid #2fb867[^}]*border-radius: 50%[^}]*background: #ffffff/,
-  );
+test("overview omits ONE Voice gauges", async () => {
+  const html=await (await render("/dashboard/6KR6834")).text();
+  assert.doesNotMatch(html,/class="one-voice-gauge|class="one-voice-contribution/);
 });
 
-test("shows the ONE VOICE capture date beside the title", async () => {
-  const dashboardSource = await readFile(
-    new URL("../app/Dashboard.tsx", import.meta.url),
-    "utf8",
-  );
-  const css = await readFile(new URL("../app/globals.css", import.meta.url), "utf8");
-
-  assert.match(dashboardSource, /carHandoverScore: 93\.2/);
-  assert.match(dashboardSource, /testDriveScore: 87\.1/);
-  assert.match(dashboardSource, /capturedAt: "2026-11-09T00:00:00\+09:00"/);
-  assert.match(dashboardSource, /snapshotCapturedAt <= currentCapturedAt/);
-  assert.match(
-    dashboardSource,
-    /className="one-voice-reference-date"[\s\S]*?\{oneVoiceReferenceDate\} 기준/,
-  );
-  assert.match(
-    css,
-    /\.one-voice-title-row\s*\{[^}]*display: flex[^}]*align-items: baseline[^}]*gap: 6px/,
-  );
+test("removing the overview panel stops ONE Voice polling and preserves its backend", async () => {
+  const source=await readFile(new URL("../app/Dashboard.tsx",import.meta.url),"utf8");
+  assert.doesNotMatch(source,/fetch\("\/api\/one-voice"/);
+  await access(new URL("../app/api/one-voice/route.ts",import.meta.url));
+  assert.equal((await render("/dashboard/6KR6834/details/cx")).status,307);
 });
 
 test("renders the higher weekly score marker above the lower marker", async () => {
@@ -6471,7 +6170,7 @@ test("matches the requested dashboard headings to the ES90 performance-compariso
 
   assert.equal(
     (dashboardSource.match(/className="english-title"/g) ?? []).length,
-    5,
+    4,
   );
   assert.match(
     dashboardSource,
@@ -6500,7 +6199,7 @@ test("matches the requested dashboard headings to the ES90 performance-compariso
   );
 });
 
-test("drops the four headline scores in ES90-style sequential timing", async () => {
+test("drops the two headline scores in ES90-style sequential timing", async () => {
   const [dashboardSource, css] = await Promise.all([
     readFile(new URL("../app/Dashboard.tsx", import.meta.url), "utf8"),
     readFile(new URL("../app/globals.css", import.meta.url), "utf8"),
@@ -6513,7 +6212,7 @@ test("drops the four headline scores in ES90-style sequential timing", async () 
   );
   assert.doesNotMatch(dashboardSource, /animated-score-digit/);
   assert.match(dashboardSource, /animationSequence=\{index\}/);
-  assert.match(dashboardSource, /sequence=\{3\}/);
+  assert.doesNotMatch(dashboardSource, /sequence=\{3\}/);
   assert.match(
     css,
     /\.animated-score\s*\{[^}]*animation: metric-score-drop 1\.45s cubic-bezier\(0\.22, 1, 0\.36, 1\)/,
@@ -6977,4 +6676,17 @@ test("does not substitute the quarter average for missing weekly national CX dat
     dashboardSource,
     /averageSeries\?\.\[week - 1\] \?\? average/,
   );
+});
+
+test("uses the explicit 2027 size policy for all 39 showrooms", async () => {
+ const policy=JSON.parse(await readFile(new URL("../app/data/showroom-sizes-2027.json",import.meta.url),"utf8"));
+ const original=JSON.parse(await readFile(new URL("../app/data/showrooms.json",import.meta.url),"utf8"));
+ assert.equal(policy.year,2027);assert.equal(new Set(policy.showrooms.map(s=>s.cdsid)).size,39);
+ const counts=Object.fromEntries(["C","MS","ML","U"].map(size=>[size,policy.showrooms.filter(s=>s.size===size).length]));
+ assert.deepEqual(counts,{C:4,MS:11,ML:15,U:9});
+ for(const [code,size] of Object.entries({IRUS:"MS",IVJI:"MS",TYPH:"MS",AJIS:"U",KACA:"U"}))assert.equal(policy.showrooms.find(s=>s.code===code)?.size,size);
+ assert.equal(policy.showrooms.filter(s=>original.showrooms.find(o=>o.cdsid===s.cdsid)?.size!==s.size).length,5);
+ for(const file of ["Dashboard.tsx","CompetitiveAnalysis.tsx","DealerAnalysis.tsx"]){
+   const source=await readFile(new URL("../app/"+file,import.meta.url),"utf8");assert.match(source,/import dashboardJson from ".\/dashboard-data"/);
+ }
 });
