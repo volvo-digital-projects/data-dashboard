@@ -19821,7 +19821,7 @@ main.dealer-analysis-page {
 @media (min-width: 761px) and (max-width: 1100px) {
   .dashboard .dashboard-identity-header.identity-strip {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 318px;
+    grid-template-columns: minmax(0, 1fr) 228px;
     align-items: center;
     gap: 20px;
   }
@@ -19832,37 +19832,10 @@ main.dealer-analysis-page {
     text-align: left;
   }
   .dashboard .dashboard-identity-header.identity-strip > .identity-detail-rail {
+    width: 228px;
     margin: 0;
   }
 }
-
-/* Showroom overview: dealer, size and manager share one row. */
-.dashboard .dashboard-identity-header.identity-strip > .identity-detail-rail {
-  width: min(100%, 318px);
-  flex: 0 0 auto;
-  height: 48px;
-  min-height: 48px;
-  max-height: 48px;
-  grid-template-columns: 1.08fr .84fr 1.08fr;
-  grid-template-rows: 46px;
-  align-items: center;
-  gap: 0;
-}
-.dashboard .dashboard-identity-header > .identity-detail-rail::before,
-.dashboard .dashboard-identity-header > .identity-detail-rail::after { content: none; }
-.dashboard .identity-strip .identity-detail-rail :is(.identity-analysis-entry,.identity-profile,.identity-profile-menu) {
-  min-width: 0;
-  width: 100%;
-}
-.dashboard .identity-strip .identity-detail-rail :is(.identity-analysis-entry,.identity-profile) {
-  grid-template-columns: 22px minmax(0,1fr);
-  column-gap: 3px;
-  padding: 0 15px 0 6px;
-}
-.dashboard .identity-detail-rail :is(.identity-analysis-entry + .identity-analysis-entry,.identity-profile-menu) {
-  border-left: 1px solid rgba(195,222,234,.15);
-}
-.dashboard .identity-detail-rail :is(.identity-analysis-entry,.identity-profile)::after { right: 4px; }
 .dashboard .score-stack-panel[data-view="status"] .v3s-quarter-bars {
   grid-template-columns: repeat(5, minmax(0, 1fr));
   padding-inline: 0;
@@ -19885,29 +19858,3 @@ main.dealer-analysis-page {
 .voc-cumulative { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; font-size:12px; text-align:center; }
 .voc-cumulative b { font: 700 clamp(20px,2vw,30px)/1.15 var(--font-latin); }
 .voc-cumulative small { font-size:10px; }
-@media (min-width: 761px) {
-  .dashboard .dashboard-identity-header.identity-strip > .identity-detail-rail {
-    height: 92px;
-    min-height: 92px;
-    max-height: 92px;
-    grid-template-rows: 90px;
-    grid-template-columns: repeat(3,minmax(0,1fr));
-  }
-  .dashboard .identity-strip .identity-detail-rail :is(.identity-analysis-entry,.identity-profile,.identity-profile-menu) {
-    height: 90px;
-  }
-  .dashboard .identity-strip .identity-detail-rail :is(.identity-analysis-entry,.identity-profile) {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    padding: 0 5px;
-    gap: 4px;
-  }
-  .dashboard .identity-detail-rail :is(.identity-icon,.identity-profile-icon) {
-    transform: scale(1.15);
-    margin-bottom: 4px;
-  }
-  .dashboard .identity-detail-rail :is(dd,strong) { margin:0; text-align:center; }
-  .dashboard .identity-detail-rail :is(.identity-analysis-entry,.identity-profile)::after { right:7px; bottom:8px; }
-}

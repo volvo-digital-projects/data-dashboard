@@ -3073,6 +3073,20 @@ export default function Dashboard({
             <div className="identity-analysis-entry">
               <Link
                 className="identity-analysis-hit"
+                href={`/dashboard/${selected.cdsid}/analysis?view=region`}
+                scroll={false}
+                aria-label={`${selected.region} 권역별 경쟁력 분석`}
+              />
+              <span
+                className="identity-icon identity-icon--region"
+                aria-hidden="true"
+              />
+              <dt>권역별</dt>
+              <dd>{selected.region}</dd>
+            </div>
+            <div className="identity-analysis-entry">
+              <Link
+                className="identity-analysis-hit"
                 href={`/dashboard/${selected.cdsid}/analysis?view=size`}
                 scroll={false}
                 aria-label={`${selected.size} 사이즈별 경쟁력 분석`}

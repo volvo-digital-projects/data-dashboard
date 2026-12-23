@@ -2498,15 +2498,15 @@ test("server-renders the selected CDSID dashboard", async () => {
   assert.doesNotMatch(visibleHtml, /WATCH|집중 관리 레벨|52-WEEK PULSE/);
   assert.doesNotMatch(visibleHtml, /카드를 선택하면 주간 흐름이 바뀝니다/);
   assert.match(html, /6KR6834/);
-  assert.equal((html.match(/class="identity-icon /g) ?? []).length, 2);
+  assert.equal((html.match(/class="identity-icon /g) ?? []).length, 3);
   assert.match(html, /identity-icon--dealer/);
-  assert.doesNotMatch(identityHeaderHtml, /identity-icon--region/);
+  assert.match(html, /identity-icon--region/);
   assert.match(html, /identity-icon--size/);
   assert.match(
     html,
     /href="\/dashboard\/6KR6834\/analysis\?view=dealer"/,
   );
-  assert.doesNotMatch(
+  assert.match(
     html,
     /href="\/dashboard\/6KR6834\/analysis\?view=region"/,
   );
@@ -2516,7 +2516,7 @@ test("server-renders the selected CDSID dashboard", async () => {
   );
   assert.doesNotMatch(visibleHtml, /⌂|◎|↔/);
   assert.doesNotMatch(html, /class="comparison-panel|class="comparison-table/);
-  assert.doesNotMatch(identityHeaderHtml, /권역별/);
+  assert.match(visibleHtml, /권역별/);
   assert.match(visibleHtml, /<h1>볼보 강남대치 현황<\/h1>/);
   assert.match(visibleHtml, />강남대치<\/button>/);
   assert.match(visibleHtml, />전국 평균<\/button>/);
@@ -3854,7 +3854,7 @@ test("starts page 1 and page 2 at the top before the destination paints", async 
 
   assert.doesNotMatch(dashboardSource, /forcePageScrollToTop|resetPageScrollForHeaderNavigation/);
   assert.doesNotMatch(analysisSource, /forcePageScrollToTop|resetPageScrollForHeaderNavigation/);
-  assert.equal((dashboardSource.match(/scroll=\{false\}/g) ?? []).length, 2);
+  assert.equal((dashboardSource.match(/scroll=\{false\}/g) ?? []).length, 3);
   assert.equal((analysisSource.match(/scroll=\{false\}/g) ?? []).length, 5);
   assert.match(
     dashboardSource,
