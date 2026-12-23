@@ -19818,7 +19818,7 @@ main.dealer-analysis-page {
 @media (min-width: 761px) and (max-width: 1100px) {
   .dashboard .dashboard-identity-header.identity-strip {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 228px;
+    grid-template-columns: minmax(0, 1fr) 318px;
     align-items: center;
     gap: 20px;
   }
@@ -19829,7 +19829,34 @@ main.dealer-analysis-page {
     text-align: left;
   }
   .dashboard .dashboard-identity-header.identity-strip > .identity-detail-rail {
-    width: 228px;
     margin: 0;
   }
 }
+
+/* Showroom overview: dealer, size and manager share one row. */
+.dashboard .dashboard-identity-header.identity-strip > .identity-detail-rail {
+  width: min(100%, 318px);
+  flex: 0 0 auto;
+  height: 48px;
+  min-height: 48px;
+  max-height: 48px;
+  grid-template-columns: 1.08fr .84fr 1.08fr;
+  grid-template-rows: 46px;
+  align-items: center;
+  gap: 0;
+}
+.dashboard .dashboard-identity-header > .identity-detail-rail::before,
+.dashboard .dashboard-identity-header > .identity-detail-rail::after { content: none; }
+.dashboard .identity-strip .identity-detail-rail :is(.identity-analysis-entry,.identity-profile,.identity-profile-menu) {
+  min-width: 0;
+  width: 100%;
+}
+.dashboard .identity-strip .identity-detail-rail :is(.identity-analysis-entry,.identity-profile) {
+  grid-template-columns: 22px minmax(0,1fr);
+  column-gap: 3px;
+  padding: 0 15px 0 6px;
+}
+.dashboard .identity-detail-rail :is(.identity-analysis-entry + .identity-analysis-entry,.identity-profile-menu) {
+  border-left: 1px solid rgba(195,222,234,.15);
+}
+.dashboard .identity-detail-rail :is(.identity-analysis-entry,.identity-profile)::after { right: 4px; }
