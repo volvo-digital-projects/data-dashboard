@@ -750,13 +750,7 @@ function MetricCard({
       return {
         key: available ? quarterKey : null,
         label: quarterKey.toUpperCase(),
-        state: available
-          ? metric !== "v3s" && quarterKey === "q3"
-            ? "complete"
-            : quarter === quarterKey
-              ? "current"
-              : "complete"
-          : "planned",
+        state: !available ? "planned" : quarter === quarterKey ? "current" : "complete",
         available,
         // 2026 Q4 VOC scores are provisional even when available for review.
         status: metric === "voc" && quarterKey === "q4"

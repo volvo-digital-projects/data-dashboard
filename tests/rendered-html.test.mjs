@@ -2409,7 +2409,8 @@ test("server-renders the selected CDSID dashboard", async () => {
   const closedQuarters = [weekly.meta.vocClosedQuarter];
   statusQuarterStrips.forEach(([, strip], index) => {
     assert.match(strip, /<strong/);
-    assert.match(strip, /<button[^>]*class="complete"[^>]*><small>Q3<\/small><strong>평가완료<\/strong><\/button>/);
+    assert.equal((strip.match(/class="current"/g) ?? []).length, 1);
+    assert.match(strip, /<button[^>]*class="current"[^>]*aria-pressed="true"[^>]*><small>Q3<\/small><strong>평가완료<\/strong><\/button>/);
     if (closedQuarters[index] === 4) {
       assert.match(strip, /<button[^>]*class="(?:complete|current)"[^>]*><small>Q4<\/small><strong>평가중<\/strong><\/button>/);
     } else {
