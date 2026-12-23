@@ -2340,7 +2340,7 @@ test("server-renders the selected CDSID dashboard", async () => {
   assert.doesNotMatch(visibleHtml, /교차검증 후, 사후보정 가능/);
   assert.equal(
     (visibleHtml.match(/<strong>평가완료<\/strong>/g) ?? []).length,
-    weekly.meta.vocClosedQuarter,
+    Math.min(3, weekly.meta.vocClosedQuarter),
   );
   assert.doesNotMatch(visibleHtml, /검증완료/);
   assert.equal((html.match(/metric-quarter-strip--status/g) ?? []).length, 1);
@@ -2411,9 +2411,9 @@ test("server-renders the selected CDSID dashboard", async () => {
     assert.match(strip, /<strong/);
     assert.match(strip, /<button[^>]*class="complete"[^>]*><small>Q3<\/small><strong>평가완료<\/strong><\/button>/);
     if (closedQuarters[index] === 4) {
-      assert.match(strip, /<button[^>]*class="(?:complete|current)"[^>]*><small>Q4<\/small><strong>평가완료<\/strong><\/button>/);
+      assert.match(strip, /<button[^>]*class="(?:complete|current)"[^>]*><small>Q4<\/small><strong>평가중<\/strong><\/button>/);
     } else {
-      assert.match(strip, /<button[^>]*class="planned"[^>]*><small>Q4<\/small><strong>평가 중<\/strong><\/button>/);
+      assert.match(strip, /<button[^>]*class="planned"[^>]*><small>Q4<\/small><strong>평가중<\/strong><\/button>/);
     }
   });
   assert.match(

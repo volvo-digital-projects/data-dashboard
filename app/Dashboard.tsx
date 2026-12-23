@@ -745,7 +745,10 @@ function MetricCard({
               : "complete"
           : "planned",
         available,
-        status: available ? "평가완료" : quarterKey === "q4" ? "평가 중" : "평가 전",
+        // 2026 Q4 VOC scores are provisional even when available for review.
+        status: metric === "voc" && quarterKey === "q4"
+          ? "평가중"
+          : available ? "평가완료" : "평가 전",
       };
     },
   );
