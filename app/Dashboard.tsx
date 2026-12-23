@@ -578,27 +578,39 @@ const displayNumber = (value: number | null | undefined, digits = 1) =>
 function AnimatedScore({
   value,
   sequence,
+  spin,
   className = "",
 }: {
   value: number | null | undefined;
   sequence: number;
+  spin: number;
   className?: string;
 }) {
   const displayValue = displayNumber(value);
 
   return (
     <div
-      key={displayValue}
+      key={spin + ":" + displayValue}
       className={`metric-card-value animated-score ${className}`.trim()}
       aria-label={displayValue}
-      data-score-motion="update"
+      data-score-motion={spin ? "roll" : "update"}
       style={
         {
           "--score-value-delay": `${120 + sequence * 180}ms`,
         } as CSSProperties
       }
     >
-      {displayValue}
+      {spin ? <div aria-hidden="true" className="score-reels">
+        {Array.from(displayValue, (digit, position) => /\d/.test(digit) ? (
+          <div className="score-reel" key={position}>
+            <div style={{ animationDuration: `${760 + position * 100}ms` }}>
+              {Array.from({ length: 21 }, (_, step) => (
+                <div key={step}>{(Number(digit) + step) % 10}</div>
+              ))}
+            </div>
+          </div>
+        ) : digit)}
+      </div> : displayValue}
     </div>
   );
 }
@@ -723,6 +735,7 @@ function MetricCard({
   onEvidenceOpen?: (quarter: QuarterKey) => void;
   animationSequence: number;
 }) {
+  const [spin, setSpin] = useState(0);
   const signal = getSignal(value, average);
   const quarterLabel = quarter.toUpperCase();
   const closedQuarter =
@@ -771,7 +784,7 @@ function MetricCard({
       </div>
       <div className="metric-value-row">
         <div className="metric-score-lockup">
-          <AnimatedScore value={value} sequence={animationSequence} />
+          <AnimatedScore value={value} sequence={animationSequence} spin={spin} />
           <span
             className="metric-rank-note"
             aria-label={`전체 ${dashboard.meta.showroomCount}개 전시장 중 ${rank}위`}
@@ -841,7 +854,10 @@ function MetricCard({
             }`}
             onClick={(event) => {
               event.stopPropagation();
-              if (quarterItem.key) onQuarterSelect(quarterItem.key);
+              if (quarterItem.key) {
+                setSpin(previous => previous + 1);
+                onQuarterSelect(quarterItem.key);
+              }
             }}
           >
             <small>{quarterItem.label}</small>

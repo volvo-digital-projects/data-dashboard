@@ -19660,6 +19660,17 @@ main.dealer-analysis-page {
 
 /* Replace repeated long drops with one compact data-change swap. */
 .animated-score { animation: none; will-change: opacity, transform; }
+.score-reels { display: inline-flex; line-height: 1; font-variant-numeric: tabular-nums; }
+.score-reel { display: block; height: 1em; overflow: hidden; }
+.score-reel > div { display: block; animation: score-roll 1s cubic-bezier(.15,.55,.18,1) both; }
+.score-reel > div > div { display: block; height: 1em; line-height: 1; text-align: center; }
+@keyframes score-roll {
+  from { transform: translateY(0); }
+  to { transform: translateY(-20em); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .score-reel > div { animation: none; }
+}
 .animated-score[data-score-motion="entry"] { animation: metric-score-drop 1.05s var(--ease-emphasis) var(--score-value-delay, 0ms) both; }
 .animated-score[data-score-motion="update"] { animation: metric-score-update var(--motion-data) var(--ease-emphasis) both; }
 @keyframes metric-score-update {
