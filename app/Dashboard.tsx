@@ -783,8 +783,8 @@ function MetricCard({
             className="metric-rank-note"
             aria-label={`전체 ${dashboard.meta.showroomCount}개 전시장 중 ${rank}위`}
           >
-            / 전체 <strong>{rank}위</strong>
-            <small>/ {dashboard.meta.showroomCount}</small>
+            전체 <strong>{rank}위</strong>
+            <small> 중 {dashboard.meta.showroomCount}개소</small>
           </span>
         </div>
         <div

@@ -19643,12 +19643,10 @@ main.dealer-analysis-page {
   .dealer-certification-row:not(.dealer-certification-head):not(.dealer-certification-aggregate):hover { background: #f8fbfc; }
 }
 
-.metric-card:active,
 .analysis-tabs button:active,
 .dealer-sort-controls button:active,
 .analysis-ranking-list > div[role="button"]:active { transform: scale(0.992); }
 
-.metric-card:focus-within,
 .analysis-tabs button:focus-visible,
 .dealer-sort-controls button:focus-visible,
 .analysis-ranking-list > div:focus-visible,
@@ -19660,6 +19658,15 @@ main.dealer-analysis-page {
 
 /* Replace repeated long drops with one compact data-change swap. */
 .animated-score { animation: none; will-change: opacity, transform; }
+.dashboard .metric-score-lockup .metric-card-value {
+  height: 1em;
+  flex: 0 0 2.65em;
+  line-height: 1;
+}
+.dashboard .dsc-score-group .metric-card:is(.active,:hover,:focus-within) {
+  border-color: rgba(38, 76, 94, 0.1);
+  box-shadow: 0 4px 12px rgba(27, 53, 65, 0.045);
+}
 .score-reels { display: inline-flex; line-height: 1; font-variant-numeric: tabular-nums; }
 .score-reel { display: block; height: 1em; overflow: hidden; }
 .score-reel > div { display: block; animation: score-roll 1s cubic-bezier(.15,.55,.18,1) both; }
