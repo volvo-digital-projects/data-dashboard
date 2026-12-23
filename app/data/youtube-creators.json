@@ -161,6 +161,22 @@
       "gender": "남성",
       "cdsid": "6KR6857",
       "channelId": "UCxIbUlFEU03p12qJqLIHyIA"
+    },
+    {
+      "dealer": "아주",
+      "showroom": "목동",
+      "name": "김동호",
+      "gender": "미확인",
+      "cdsid": "6KR6846",
+      "channelId": "UCbjGKJHxhLgx6QJIn2KlLWg"
+    },
+    {
+      "dealer": "아주",
+      "showroom": "일산",
+      "name": "최찬",
+      "gender": "미확인",
+      "cdsid": "6KR6845",
+      "channelId": "UCmvwjVK4cy3iMuyYF6cu2qQ"
     }
   ],
   "channels": [
@@ -2184,6 +2200,104 @@
       },
       "previousSubscribers": 121,
       "previousCheckedAt": "2026-12-23T06:27:40.581882+00:00"
+    },
+    {
+      "id": "UCbjGKJHxhLgx6QJIn2KlLWg",
+      "url": "https://www.youtube.com/@%EB%B3%BC%EB%B3%B4%EB%8F%99%ED%98%B8%ED%9A%8C",
+      "title": "볼보동호회",
+      "videoBrandFilter": "volvo",
+      "videoContentFilter": "automotive",
+      "videoScopeIncludeIds": [],
+      "sharedVideos": [],
+      "previousMetrics": {
+        "sharedVideos": []
+      },
+      "previousSubscribers": null,
+      "previousCheckedAt": null,
+      "subscribers": 23,
+      "totalViews": 28584,
+      "videoCount": 16,
+      "viewsSample": 16,
+      "averageViews": 1786,
+      "long": {
+        "count": 5,
+        "viewsSample": 5,
+        "averageViews": 4021
+      },
+      "short": {
+        "count": 11,
+        "viewsSample": 11,
+        "averageViews": 771
+      },
+      "scopeVideoIds": [
+        "IruPNjof2VQ",
+        "RQlCG-nHg6o",
+        "-JtHTCwptpw",
+        "jYNYewmGhcs",
+        "kKgrz90ywUY",
+        "7uYVUnA3vEc",
+        "Si-EzT7dJKY",
+        "olDKThiLLq4",
+        "LNyRiZCI_d8",
+        "D256JY_fx-s",
+        "_6fkFEtj5rc",
+        "eVCH586v9LE",
+        "9ibdGie1DgM",
+        "zupOXob8gwM",
+        "l1YHyux1YhQ",
+        "kUCk-hfrxa0"
+      ],
+      "joined": "2024. 8. 22.",
+      "checkedAt": "2026-12-23T13:03:33.404040+00:00",
+      "sampledVideos": 7,
+      "availableCommentVideos": 7,
+      "commentSamples": 17
+    },
+    {
+      "id": "UCmvwjVK4cy3iMuyYF6cu2qQ",
+      "url": "https://www.youtube.com/@%EB%B3%BC%EB%B3%B4%ED%8C%90%EB%A7%A4%EC%B5%9C%EC%B0%AC",
+      "title": "볼매찬_VOLVO 공식딜러",
+      "videoBrandFilter": "volvo",
+      "videoContentFilter": "automotive",
+      "videoScopeIncludeIds": [],
+      "sharedVideos": [],
+      "previousMetrics": {
+        "sharedVideos": []
+      },
+      "previousSubscribers": null,
+      "previousCheckedAt": null,
+      "subscribers": 19,
+      "totalViews": 32978,
+      "videoCount": 10,
+      "viewsSample": 10,
+      "averageViews": 3298,
+      "long": {
+        "count": 0,
+        "viewsSample": 0,
+        "averageViews": null
+      },
+      "short": {
+        "count": 10,
+        "viewsSample": 10,
+        "averageViews": 3298
+      },
+      "scopeVideoIds": [
+        "vgJHM2jxvnw",
+        "6XESlf3cEe4",
+        "VhgUCRswhV4",
+        "gVMKkIf8v7s",
+        "jJ01by6ZaRY",
+        "oxu-as4mt7c",
+        "DqX8AMQJjSU",
+        "8NHjXKJTeUk",
+        "r5j-j7VMSgI",
+        "x7rvQ8Yvlnc"
+      ],
+      "joined": "2021. 1. 21.",
+      "checkedAt": "2026-12-23T13:05:41.532701+00:00",
+      "sampledVideos": 9,
+      "availableCommentVideos": 9,
+      "commentSamples": 31
     }
   ],
   "evidence": [
@@ -2302,5 +2416,14 @@
       "UCTET6Q4mF4cSL1SGXmyQU0Q": 5,
       "UCxIbUlFEU03p12qJqLIHyIA": 120
     }
+  },
+  "rosterDiscovery": {
+    "query": "볼보 영업직원",
+    "checkedAt": "2026-12-23T13:05:41.532701+00:00",
+    "rule": "채널 소개의 이름·전시장과 Sales-DMS 재직 명단 대조, Volvo 자동차 영상만 집계",
+    "addedNames": [
+      "김동호",
+      "최찬"
+    ]
   }
 }

@@ -139,8 +139,8 @@ test('YouTube roster joins official photos, DMS sales and VOC by showroom and na
  const photos=read('staff-profile-photos').showrooms;
  const sales=read('sales-activity-analysis').showrooms;
  const voc=read('voc-staff-analysis').showrooms;
- assert.equal(data.creators.length,17);
- assert.equal(new Set(data.creators.map(p=>`${p.cdsid}:${p.name}`)).size,17);
+ assert.equal(data.creators.length,19);
+ assert.equal(new Set(data.creators.map(p=>`${p.cdsid}:${p.name}`)).size,19);
  for(const p of data.creators){
   const image=photos[p.cdsid]?.employees[p.name]?.image ?? (p.gender==='여성'?'/staff-profiles/female-human-silhouette.png':'/staff-profiles/neutral-human-silhouette.png');
   assert.ok(image, p.name);
@@ -149,13 +149,13 @@ test('YouTube roster joins official photos, DMS sales and VOC by showroom and na
   // VOC contains only the current DMS roster; reviewed creators may no longer
   // have a matching entry. Missing history must not be joined across showrooms.
   assert.ok(voc[p.cdsid].employees.filter(s=>s.name===p.name).length<=1,'VOC showroom/name join must be unambiguous');
-  assert.ok(['남성','여성'].includes(p.gender));
+  assert.ok(['남성','여성','미확인'].includes(p.gender));
   assert.ok(data.channels.some(c=>c.id===p.channelId));
  }
 });
 test('YouTube roster and channel URLs include the supplied 2026-11-06 replacement',()=>{
  const actual=data.creators.map(p=>[p.dealer,p.showroom,p.name,p.gender,data.channels.find(c=>c.id===p.channelId)?.url]);
- assert.deepEqual(actual,[
+ assert.deepEqual(actual.slice(0,17),[
   ['코오롱','서수원','이정훈','남성','https://www.youtube.com/@%EB%B3%BC%EB%B3%B4%EC%99%95%EC%9E%90%EC%9D%B4%EC%A0%95%ED%9B%88'],
   ['코오롱','분당판교','나수연','여성','https://www.youtube.com/@volvo_nasubari'],
   ['코오롱','분당판교','조선별','여성','https://www.youtube.com/@%EB%B3%BC%EB%B3%B4%EB%9F%AC%EA%B0%80%EC%9E%90-g8p'],
@@ -176,8 +176,8 @@ test('YouTube roster and channel URLs include the supplied 2026-11-06 replacemen
  ]);
 });
 test('YouTube shared channel is counted once and every video is attributed from reviewed evidence',()=>{
- assert.equal(data.channels.length,16);
- assert.equal(new Set(data.channels.map(c=>c.id)).size,16);
+ assert.equal(data.channels.length,18);
+ assert.equal(new Set(data.channels.map(c=>c.id)).size,18);
  const pair=data.creators.filter(p=>['조선별','곽지명'].includes(p.name));
  assert.equal(pair[0].channelId,pair[1].channelId);
  const channel=data.channels.find(c=>c.id===pair[0].channelId);
@@ -205,9 +205,10 @@ test('YouTube shared channel is counted once and every video is attributed from 
 });
 test('Dealer and gender distribution reconcile to the supplied roster',()=>{
  const counts={};for(const p of data.creators)counts[p.dealer]=(counts[p.dealer]??0)+1;
- assert.deepEqual(counts,{'코오롱':6,'에이치':1,'아주':4,'천하':4,'아이언':1,'아이비':1});
+ assert.deepEqual(counts,{'코오롱':6,'에이치':1,'아주':6,'천하':4,'아이언':1,'아이비':1});
  assert.equal(data.creators.filter(p=>p.gender==='남성').length,11);
  assert.equal(data.creators.filter(p=>p.gender==='여성').length,6);
+ assert.equal(data.creators.filter(p=>p.gender==='미확인').length,2);
 });
 test('Every YouTube channel publishes only the reviewed Volvo automotive scope',()=>{
  for(const channel of data.channels){
@@ -266,13 +267,16 @@ test('Per-channel subscriber changes share the previous-day final close baseline
   assert.deepEqual(data.dailyClose.channelSubscribers,{});
   return;
  }
- assert.equal(Object.keys(data.dailyClose.channelSubscribers).length,data.channels.length);
- assert.equal(new Set(Object.keys(data.dailyClose.channelSubscribers)).size,data.channels.length);
+ const baselineIds=Object.keys(data.dailyClose.channelSubscribers);
+ assert.ok(baselineIds.length<=data.channels.length);
+ assert.equal(new Set(baselineIds).size,baselineIds.length);
+ assert.ok(baselineIds.every(id=>data.channels.some(c=>c.id===id)));
  assert.equal(Object.values(data.dailyClose.channelSubscribers).reduce((sum,value)=>sum+value,0),data.dailyClose.subscribers);
- for(const channel of data.channels)assert.ok(Number.isFinite(data.dailyClose.channelSubscribers[channel.id]),channel.id);
- const totalDelta=data.channels.reduce((sum,channel)=>sum+channel.subscribers-data.dailyClose.channelSubscribers[channel.id],0);
+ const baselineChannels=data.channels.filter(channel=>Number.isFinite(data.dailyClose.channelSubscribers[channel.id]));
+ const totalDelta=baselineChannels.reduce((sum,channel)=>sum+channel.subscribers-data.dailyClose.channelSubscribers[channel.id],0);
  const uniqueCreatorDelta=data.creators.reduce((state,person)=>{
   if(state.seen.has(person.channelId))return state;
+  if(!Number.isFinite(data.dailyClose.channelSubscribers[person.channelId]))return state;
   state.seen.add(person.channelId);
   const channel=data.channels.find(channel=>channel.id===person.channelId);
   state.total+=channel.subscribers-data.dailyClose.channelSubscribers[channel.id];

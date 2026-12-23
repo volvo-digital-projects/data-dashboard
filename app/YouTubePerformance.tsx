@@ -103,6 +103,7 @@ const activeChannels = data.channels.filter(channel => activeChannelIds.has(chan
 const sumSubscribers = activeChannels.reduce((sum, channel) => sum + (channel.subscribers ?? 0), 0);
 const videoTotal = activeChannels.reduce((sum, channel) => sum + channel.long.count + channel.short.count, 0);
 const male = creators.filter(person=>person.gender === "남성").length;
+const female = creators.filter(person=>person.gender === "여성").length;
 const lastChannelUpdate = new Date(data.lastSuccessfulRefreshAt);
 const updateLabel = formatDates(new Intl.DateTimeFormat("sv-SE", {timeZone:"Asia/Seoul", year:"numeric", month:"2-digit", day:"2-digit", hour:"2-digit", minute:"2-digit", hour12:false}).format(lastChannelUpdate));
 const kstDate = () => new Intl.DateTimeFormat("sv-SE", {timeZone:"Asia/Seoul", year:"numeric", month:"2-digit", day:"2-digit"}).format(new Date());
@@ -111,19 +112,22 @@ const changeLabel = (current:number, previous:number|null, unit:string) => previ
 function GenderDonut() {
   const total = creators.length;
   const maleShare = total ? male / total : 0;
-  return <svg className="yt-gender-donut" viewBox="0 0 220 76" role="img" aria-label={`전체 ${total}명, 남성 ${male}명 ${(maleShare*100).toFixed(1)}%, 여성 ${total-male}명 ${((1-maleShare)*100).toFixed(1)}%`}>
+  const femaleShare = total ? female / total : 0;
+  const unconfirmed = total - male - female;
+  return <svg className="yt-gender-donut" viewBox={`0 0 220 ${unconfirmed ? 90 : 76}`} role="img" aria-label={`전체 ${total}명, 남성 ${male}명 ${(maleShare*100).toFixed(1)}%, 여성 ${female}명 ${(femaleShare*100).toFixed(1)}%, 미확인 ${unconfirmed}명`}>
     <defs>
       <linearGradient id="yt-gender-blue" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#78b7ca"/><stop offset="1" stopColor="#216985"/></linearGradient>
       <linearGradient id="yt-gender-orange" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#f5af79"/><stop offset="1" stopColor="#ec734a"/></linearGradient>
       <mask id="yt-gender-reveal"><circle className="yt-donut-reveal" cx="110" cy="38" r="24" pathLength="100" fill="none" stroke="white" strokeWidth="12" transform="rotate(-90 110 38)"/></mask>
     </defs>
     <g mask="url(#yt-gender-reveal)">
-      <circle cx="110" cy="38" r="24" fill="none" stroke="url(#yt-gender-orange)" strokeWidth="10"/>
+      <circle cx="110" cy="38" r="24" fill="none" stroke="#b7c1c5" strokeWidth="10"/>
+      <circle cx="110" cy="38" r="24" pathLength="100" fill="none" stroke="url(#yt-gender-orange)" strokeWidth="10" strokeDasharray={`${femaleShare*100} 100`} strokeDashoffset={-maleShare*100} transform="rotate(-90 110 38)"/>
       <circle cx="110" cy="38" r="24" pathLength="100" fill="none" stroke="url(#yt-gender-blue)" strokeWidth="10" strokeDasharray={`${maleShare*100} 100`} transform="rotate(-90 110 38)"/>
     </g>
     <text x="110" y="34" textAnchor="middle" className="yt-donut-caption">전체</text>
     <text x="110" y="47" textAnchor="middle" className="yt-donut-total">{total}명</text>
-    {[{label:"여성",count:total-male,angle:maleShare*Math.PI*2+(1-maleShare)*Math.PI-Math.PI/2,left:true,color:"#c7764c"},{label:"남성",count:male,angle:maleShare*Math.PI-Math.PI/2,left:false,color:"#287a9d"}].map(item=>{
+    {[{label:"여성",count:female,angle:maleShare*Math.PI*2+femaleShare*Math.PI-Math.PI/2,left:true,color:"#c7764c"},{label:"남성",count:male,angle:maleShare*Math.PI-Math.PI/2,left:false,color:"#287a9d"}].map(item=>{
       const x=110+29*Math.cos(item.angle), y=38+29*Math.sin(item.angle);
       const bendX=110+35*Math.cos(item.angle), bendY=38+35*Math.sin(item.angle);
       const endX=item.left?60:160;
@@ -131,6 +135,7 @@ function GenderDonut() {
       const iconY = bendY - 24;
       return <g key={item.label} fill={item.color}><polyline points={`${x},${y} ${bendX},${bendY} ${endX},${bendY}`} fill="none" stroke={item.color} strokeWidth=".8"/><rect className="yt-donut-gender-frame" x={iconX} y={iconY} width="20" height="20" rx="4"/><text className="yt-donut-gender-icon" x={iconX+10} y={iconY+10} textAnchor="middle" dominantBaseline="central">{item.label === "여성" ? "♀" : "♂"}</text><text x={endX} y={bendY+10} textAnchor={item.left?"end":"start"} className="yt-donut-value">{item.count}명 · {(total ? item.count/total*100 : 0).toFixed(1)}%</text></g>;
     })}
+    {unconfirmed > 0 && <text x="110" y="85" textAnchor="middle" className="yt-donut-caption">성별 미확인 {unconfirmed}명</text>}
   </svg>;
 }
 
@@ -145,7 +150,10 @@ export default function YouTubePerformance({ showOriginalPortraits = false }: { 
   const dailyClose = [data.dailyClose, previousDailyClose].find(close => close?.date === kstDate()) ?? null;
   const priorSubscribers = dailyClose && activeChannels.every(channel => dailyClose.channelSubscribers[channel.id] !== undefined)
     ? activeChannels.reduce((sum, channel) => sum + dailyClose.channelSubscribers[channel.id], 0) : null;
-  const priorVideos = activeChannels.length === data.channels.length ? dailyClose?.videos ?? null : null;
+  const channelVideoClose = (dailyClose as unknown as {channelVideos?: Record<string, number>} | null)?.channelVideos;
+  const priorVideos = channelVideoClose && activeChannels.every(channel => channelVideoClose[channel.id] !== undefined)
+    ? activeChannels.reduce((sum, channel) => sum + channelVideoClose[channel.id], 0)
+    : activeChannels.length === data.channels.length ? dailyClose?.videos ?? null : null;
   const visible = creators.filter(person=>(dealer === "전체" || person.dealer === dealer)).sort((a,b)=>{
     if (sort === "subscribers") return (b.channel.subscribers ?? -1) - (a.channel.subscribers ?? -1);
     if (sort === "views") return (b.channel.averageViews ?? -1) - (a.channel.averageViews ?? -1);
@@ -246,7 +254,7 @@ export default function YouTubePerformance({ showOriginalPortraits = false }: { 
           <td className="yt-cert-cell"><span className="yt-certifications" aria-label={`누적 인증 Grand ${person.certifications[0]}회, Advanced ${person.certifications[1]}회, Certified ${person.certifications[2]}회`}>{person.certifications.map((count,i)=><span key={i}>{["G","A","C"][i]}-{count}</span>)}</span></td>
           <td className="yt-subscriber-cell"><strong>{number(person.channel.subscribers)}<i>명</i></strong><small className="yt-subscriber-change" title={subscriberDeltaTitle}><span>전일 대비</span><b className={subscriberDeltaTone}><span className={`yt-subscriber-count${includesSubscriberChange ? "" : " is-excluded"}`}>{includesSubscriberChange&&<i>{subscriberDelta.direction}</i>}<em>{subscriberDelta.count}</em></span>{subscriberDelta.rate&&<><i>·</i><span>{subscriberDelta.rate}</span></>}</b></small></td>
           <td><strong>≈{number(person.channel.averageViews)}</strong><small>{number(person.channel.totalViews)}</small></td>
-          <td className="yt-total-videos"><strong>{number(person.channel.long.count + person.channel.short.count)}<i>개</i></strong></td>
+          <td className="yt-total-videos"><strong>{number(person.channel.long.count + person.channel.short.count)}<i>개</i></strong><small>≈{number(person.channel.averageViews)}회</small></td>
           <td className="yt-format-metric"><strong>{newLong && <span className="yt-format-new" title="직전 업데이트 대비 롱폼 지표 증가">NEW</span>}{person.channel.long.count}<i>개</i></strong><small>≈{number(person.channel.long.averageViews)}회</small></td>
           <td className="yt-format-metric"><strong>{newShort && <span className="yt-format-new" title="직전 업데이트 대비 쇼츠 지표 증가">NEW</span>}{person.channel.short.count}<i>개</i></strong><small>≈{number(person.channel.short.averageViews)}회</small></td>
           <td className="yt-cell-voc"><strong>{decimal(person.score)}<i>점</i></strong><small>{person.responses?`${person.responses}건 회신`:"회신 없음"}</small></td>
