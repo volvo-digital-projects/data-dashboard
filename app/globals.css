@@ -12716,10 +12716,6 @@ body:has(.login-home) {
   background: #f7f9fa;
 }
 
-.metric-quarter-strip > button + button {
-  border: 0;
-}
-
 .metric-quarter-strip > button.current {
   background: #eaf3f7;
 }
@@ -18133,7 +18129,7 @@ button.header-status-item {
 }
 
 .metric-quarter-strip--status > button.current {
-  border-color: rgba(112, 137, 148, 0.46);
+  border-color: rgba(112, 137, 148, 0.2);
   box-shadow: none;
 }
 
