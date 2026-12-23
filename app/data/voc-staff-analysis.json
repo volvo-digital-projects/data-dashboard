@@ -89,19 +89,19 @@
     {
       "id": "5-10y",
       "label": "5~10년",
-      "employeeCount": 122,
-      "respondingEmployees": 122,
-      "responses": 5189,
-      "scoreSum": 48082.0,
+      "employeeCount": 121,
+      "respondingEmployees": 121,
+      "responses": 5164,
+      "scoreSum": 47850.0,
       "average": 9.27
     },
     {
       "id": "over-10y",
       "label": "10년 이상",
-      "employeeCount": 33,
-      "respondingEmployees": 33,
-      "responses": 1653,
-      "scoreSum": 15266.0,
+      "employeeCount": 34,
+      "respondingEmployees": 34,
+      "responses": 1678,
+      "scoreSum": 15498.0,
       "average": 9.24
     }
   ],
