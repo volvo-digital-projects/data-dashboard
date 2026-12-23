@@ -14247,14 +14247,14 @@ button.quarter-score-row:disabled {
 @keyframes v3s-bar-rise {
   0% {
     opacity: 0.45;
-    transform: translateX(-50%) scaleY(0);
+    transform: scaleY(0);
   }
   62% {
     opacity: 1;
   }
   100% {
     opacity: 1;
-    transform: translateX(-50%) scaleY(1);
+    transform: scaleY(1);
   }
 }
 
