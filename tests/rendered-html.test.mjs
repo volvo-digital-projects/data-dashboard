@@ -3366,15 +3366,15 @@ test("serves the dual-metric competitive analysis sample", async () => {
   );
   assert.match(
     css,
-    /\.analysis-staff-chart-bar b\s*\{[\s\S]*?font-family:\s*"Volvo Centum"[\s\S]*?font-size:\s*13px;/,
+    /\.analysis-staff-chart-bar b\s*\{[\s\S]*?font-family:\s*"Volvo Centum Web"[\s\S]*?font-size:\s*13px;/,
   );
   assert.match(
     css,
-    /\.analysis-staff-year-axis strong\s*\{[\s\S]*?font-family:\s*"Volvo Centum"[\s\S]*?font-size:\s*9px;[\s\S]*?font-weight:\s*500;/,
+    /\.analysis-staff-year-axis strong\s*\{[\s\S]*?font-family:\s*"Volvo Centum Web"[\s\S]*?font-size:\s*9px;[\s\S]*?font-weight:\s*500;/,
   );
   assert.match(
     css,
-    /\.analysis-staff-year-axis span\s*\{[\s\S]*?font-family:\s*"Volvo Centum"[\s\S]*?font-size:\s*9px;/,
+    /\.analysis-staff-year-axis span\s*\{[\s\S]*?font-family:\s*"Volvo Centum Web"[\s\S]*?font-size:\s*9px;/,
   );
   assert.match(
     css,
@@ -5521,7 +5521,7 @@ test("ships the premium neutral design system and Paperlogy typography", async (
   assert.match(css, /\.scatter-quadrant\.bottom-left\s*\{[^}]*color: #9d4a43/);
   assert.match(
     css,
-    /\.profile-popover select\s*\{[^}]*font-family: "Cascadia Mono", Consolas,[^}]*font-variant-numeric: tabular-nums[^}]*font-feature-settings: "tnum" 1/,
+    /\.profile-popover select\s*\{[^}]*font-family: var\(--font-volvo\), "Cascadia Mono", Consolas,[^}]*font-variant-numeric: tabular-nums[^}]*font-feature-settings: "tnum" 1/,
   );
   assert.match(
     css,
@@ -5694,7 +5694,7 @@ test("ships the premium neutral design system and Paperlogy typography", async (
   );
   assert.match(
     css,
-    /\.dashboard-identity-header \.identity-title h1::before\s*\{[^}]*color: #ff8b52[^}]*content: "DATA DASHBOARD STATUS"/,
+    /\.dashboard-identity-header \.identity-title h1::before\s*\{[^}]*color: #ff8b52[^}]*content: "2027 DATA DASHBOARD STATUS"/,
   );
   assert.match(
     css,

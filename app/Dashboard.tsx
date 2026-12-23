@@ -3269,7 +3269,7 @@ export default function Dashboard({
             </div>
             <nav className="score-views" aria-label="스코어 보기">
               <button type="button" aria-pressed={!insights} onClick={() => setInsights(false)}>현황</button>
-              <button type="button" aria-pressed={insights} onClick={() => setInsights(true)}>인사이트</button>
+              <button type="button" aria-pressed={insights} onClick={() => setInsights(true)}>분석</button>
             </nav>
           </div>
           {insights && <ScoreInsights showroom={selected} />}

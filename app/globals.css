@@ -118,7 +118,7 @@
   --secondary: #66757d;
   --muted: #7b8796;
   --font-volvo: "Volvo Centum Web";
-  --font-korean: "Paperlogy";
+  --font-korean: var(--font-volvo), "Paperlogy";
   --dashboard-page-max: 1500px;
   --dashboard-page-gutter: 32px;
   --dashboard-content-overhang: 10px;
@@ -4098,7 +4098,7 @@ input:focus-visible {
   border-radius: 8px;
   background: linear-gradient(180deg, #ffffff, #f7fafb);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
-  font-family: "Cascadia Mono", Consolas, "Courier New", "Malgun Gothic", monospace;
+  font-family: var(--font-volvo), "Cascadia Mono", Consolas, "Courier New", "Malgun Gothic", monospace;
   font-size: 12px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
@@ -8983,7 +8983,7 @@ input:focus-visible {
   border-radius: 6px;
   background: linear-gradient(145deg, #e2edf2, #cbdde5);
   color: #2a6178;
-  font-family: "Volvo Centum", var(--font-korean), sans-serif;
+  font-family: "Volvo Centum Web", var(--font-korean), sans-serif;
   font-size: 18px;
   font-weight: 700;
   padding: 0;
@@ -9226,14 +9226,14 @@ input:focus-visible {
 
 .analysis-staff-year-axis strong {
   color: #6f8290;
-  font-family: "Volvo Centum", var(--font-latin), sans-serif;
+  font-family: "Volvo Centum Web", var(--font-latin), sans-serif;
   font-size: 9px;
   font-weight: 500;
 }
 
 .analysis-staff-year-axis span {
   color: #718694;
-  font-family: "Volvo Centum", var(--font-latin), sans-serif;
+  font-family: "Volvo Centum Web", var(--font-latin), sans-serif;
   font-size: 9px;
   font-weight: 650;
 }
@@ -9320,7 +9320,7 @@ input:focus-visible {
   padding: 1px 2px;
   border-radius: 2px;
   color: #fff;
-  font-family: "Volvo Centum", var(--font-latin), sans-serif;
+  font-family: "Volvo Centum Web", var(--font-latin), sans-serif;
   font-size: 13px;
   font-weight: 600;
   line-height: 1;
@@ -9346,7 +9346,7 @@ input:focus-visible {
   bottom: 8px;
   left: 0;
   color: #fff;
-  font-family: "Volvo Centum", var(--font-latin), sans-serif;
+  font-family: "Volvo Centum Web", var(--font-latin), sans-serif;
   font-size: 9px;
   font-weight: 750;
   font-variant-numeric: tabular-nums;
@@ -11100,7 +11100,7 @@ input:focus-visible {
   --secondary: #667085;
   --muted: #7b8796;
   --font-korean:
-    "Paperlogy", "Pretendard Variable", "Apple SD Gothic Neo", "Noto Sans KR",
+    var(--font-volvo), "Paperlogy", "Pretendard Variable", "Apple SD Gothic Neo", "Noto Sans KR",
     sans-serif;
   --font-latin:
     "Volvo Centum Web", "Paperlogy", "Pretendard Variable", "SF Pro Display",
@@ -11581,7 +11581,7 @@ input:focus-visible,
 
 .profile-showroom-option .profile-showroom-code {
   color: var(--blue);
-  font-family: "Cascadia Mono", Consolas, "Courier New", monospace;
+  font-family: var(--font-volvo), "Cascadia Mono", Consolas, "Courier New", monospace;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0;
@@ -16671,7 +16671,7 @@ body {
     font-weight: 850;
     line-height: 1;
     letter-spacing: 0.16em;
-    content: "DATA DASHBOARD STATUS";
+    content: "2027 DATA DASHBOARD STATUS";
   }
 
   .dashboard-identity-header.analysis-header .identity-title h1::before {
@@ -19802,7 +19802,7 @@ main.dealer-analysis-page {
 .dashboard .dsc-score-group .metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .dashboard .mobile-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .dashboard .score-views { display:flex; margin-left:auto; gap:4px; }
-.score-views button { cursor:pointer; border:1px solid #d5e3e9; border-radius:5px; background:#fff; color:#315f75; padding:5px 12px; font:inherit; font-size:11px; }
+.score-views button { box-sizing:border-box; width:50px; padding-inline:0; cursor:pointer; border:1px solid #d5e3e9; border-radius:5px; background:#fff; color:#315f75; padding:5px 0; font:inherit; font-size:11px; }
 .score-views button[aria-pressed="true"] { background:#315f75; color:white; }
 .dashboard .score-stack-panel[data-view="status"] :is(.score-tier-side-title,.v3s-history-panel,.voc-consultation-history) { display:none; }
 .dashboard .score-stack-panel[data-view="status"] :is(.v3s-performance.compact,#score-voc .weekly-score-layout) { grid-template-columns:minmax(0,1fr); }

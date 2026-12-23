@@ -30,3 +30,7 @@
 ## Authorized feature delivery
 
 - The user has requested that functional changes be validated and deployed immediately to the canonical GitHub Pages site, without repeatedly asking for deployment confirmation. Preserve latest automated data, verify main push and successful deployment, and check the public result. Honor any later local-only instruction. This does not authorize deleting originals or modifying production databases.
+
+## Dashboard typography
+
+- Use Volvo Centum Web for English throughout the dashboard, including mixed Korean text, buttons, SVG charts and legends. Keep Paperlogy for Korean.
