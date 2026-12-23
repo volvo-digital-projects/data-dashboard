@@ -937,6 +937,25 @@ function MetricCard({
   );
 }
 
+function VocCumulative({ showroom }: { showroom: Showroom }) {
+  const quarters = (["q1","q2","q3","q4"] as const).flatMap((key, index) => {
+    const value = vocQuarterValueOf(showroom.cdsid, key);
+    const national = vocQuarterAverageOf(key);
+    return value == null || national == null ? [] : [{ value, national, label: "Q" + (index + 1) }];
+  });
+  const mean = (key: "value" | "national") =>
+    quarters.reduce((total, q) => total + q[key], 0) / quarters.length;
+  return <aside className="voc-cumulative" aria-label="VOC 누적 분기 평균">
+    <strong>누적</strong>
+    {quarters.length ? <>
+      <b>{mean("value").toFixed(2)}점</b>
+      <span>전국 평균 {mean("national").toFixed(2)}점</span>
+      <small>{quarters.map(q => q.label).join(" · ")} 평균</small>
+      {quarters.some(q => q.label === "Q4") && <small>Q4 평가중 포함</small>}
+    </> : <span>평가 전</span>}
+  </aside>;
+}
+
 function ScoreInsights({ showroom }: { showroom: Showroom }) {
   const history = v3sHistoryByCdsid[showroom.cdsid] ?? [];
   const past = history.map(p => p.value).filter((v): v is number => typeof v === "number");
@@ -1035,6 +1054,21 @@ function V3SPerformance({
       state: "upcoming",
     },
   ];
+  const scored = quarterScores.filter(q => q.value != null);
+  const cumulativeMean = (values: (number | null)[]) => {
+    const valid = values.filter((v): v is number => v != null);
+    return valid.length ? valid.reduce((a,b) => a+b, 0) / valid.length : null;
+  };
+  quarterScores.push({
+    label: "누적",
+    value: cumulativeMean(scored.map(q => q.value)),
+    average: cumulativeMean(scored.map(q => q.average)),
+    benchmarks: peerBenchmarks(null).map((item, i) => ({
+      ...item, value: cumulativeMean(scored.map(q => q.benchmarks[i].value)),
+    })),
+    statusText: "평가 전",
+    state: "cumulative",
+  });
   const quarterScaleValues = quarterScores
     .flatMap((quarter) => [
       quarter.value,
@@ -1195,6 +1229,7 @@ function V3SPerformance({
               </div>
               <div className="v3s-quarter-label">
                 <strong>{quarter.label}</strong>
+                {quarter.state === "cumulative" && <small> {scored.length}개 분기 평균</small>}
               </div>
             </div>
           ))}
@@ -3308,6 +3343,7 @@ export default function Dashboard({
                     metricQuarters.voc
                   }
                 />
+                <VocCumulative showroom={selected} />
                 <ConsultationSatisfactionHistory showroom={selected} />
               </div>
             </section>

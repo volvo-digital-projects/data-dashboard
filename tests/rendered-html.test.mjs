@@ -2603,7 +2603,9 @@ test("server-renders the selected CDSID dashboard", async () => {
   const vocStart = html.indexOf('id="score-voc"');
   assert.ok(v3sStart >= 0 && vocStart > v3sStart);
   const v3sHtml = html.slice(v3sStart, vocStart);
-  assert.equal((v3sHtml.match(/class="v3s-quarter-column /g) ?? []).length, 4);
+  assert.equal((v3sHtml.match(/class="v3s-quarter-column /g) ?? []).length, 5);
+  assert.match(v3sHtml, /Q4[\s\S]*?누적/);
+  assert.match(html, /aria-label="VOC 누적 분기 평균"/);
   assert.match(v3sHtml, />Q3<[\s\S]*?>Q4</);
   assert.doesNotMatch(v3sHtml, /Q3 평가진행/);
   assert.doesNotMatch(html, /show-values-toggle/);
@@ -4751,9 +4753,9 @@ test("aligns every quarter boundary to the same 52-week grid", async () => {
     dashboardSource,
     /className="v3s-quarter-label"[\s\S]{0,140}?<span>/,
   );
-  assert.doesNotMatch(
+  assert.match(
     dashboardSource,
-    /className="v3s-quarter-label"[\s\S]{0,140}?<small>/,
+    /className="v3s-quarter-label"[\s\S]{0,140}?quarter.state === "cumulative" && <small>/,
   );
   assert.doesNotMatch(
     dashboardSource,
