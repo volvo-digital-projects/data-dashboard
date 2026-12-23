@@ -717,12 +717,6 @@ function MetricCard({
   active,
   onSelect,
   onQuarterSelect,
-  reportQuarters = [],
-  unseenReportQuarters = [],
-  onReportOpen,
-  evidenceQuarters = [],
-  unseenEvidenceQuarters = [],
-  onEvidenceOpen,
   animationSequence,
 }: {
   metric: TrendMetricKey;
@@ -735,12 +729,6 @@ function MetricCard({
   active: boolean;
   onSelect: () => void;
   onQuarterSelect: (quarter: QuarterKey) => void;
-  reportQuarters?: QuarterKey[];
-  unseenReportQuarters?: QuarterKey[];
-  onReportOpen?: (quarter: QuarterKey) => void;
-  evidenceQuarters?: QuarterKey[];
-  unseenEvidenceQuarters?: QuarterKey[];
-  onEvidenceOpen?: (quarter: QuarterKey) => void;
   animationSequence: number;
 }) {
   const [spin, setSpin] = useState(0);
@@ -760,14 +748,12 @@ function MetricCard({
         label: quarterKey.toUpperCase(),
         state: !available ? "planned" : quarter === quarterKey ? "current" : "complete",
         available,
-        // 2026 Q4 VOC scores are provisional even when available for review.
-        status: metric === "v3s" && quarterKey === "q4" && useProvisionalQ4 ? "잠정" : metric === "voc" && quarterKey === "q4"
+        status: quarterKey === "q4" && (metric === "voc" || (metric === "v3s" && useProvisionalQ4))
           ? "평가중"
           : available ? "평가완료" : "평가 전",
       };
     },
   );
-  const resourceQuarters: QuarterKey[] = ["q1", "q2", "q3", "q4"];
 
   return (
     <article
@@ -833,11 +819,7 @@ function MetricCard({
         </strong>
       </div>
       <div
-        className={`metric-quarter-strip ${
-          metric === "v3s"
-            ? "metric-quarter-strip--resources"
-            : "metric-quarter-strip--status"
-        }`}
+        className="metric-quarter-strip metric-quarter-strip--status"
         aria-label={`${metricMeta[metric].short} 분기 평가점수`}
       >
         {quarterScores.map((quarterItem) => (
@@ -862,85 +844,11 @@ function MetricCard({
               }
             }}
           >
-            <small>{quarterItem.status === "잠정" ? "Q4 잠정" : quarterItem.label}</small>
-            {metric !== "v3s" && <strong>{quarterItem.status}</strong>}
+            <small>{quarterItem.label}</small>
+            <strong>{quarterItem.status}</strong>
           </button>
         ))}
       </div>
-      {metric === "v3s" ? (
-        <div className="metric-resource-grid" aria-label="V3S 분기별 자료">
-          {resourceQuarters.map((resourceQuarter) => {
-            const resourceLabel = resourceQuarter.toUpperCase();
-            const hasReport = reportQuarters.includes(resourceQuarter);
-            const hasEvidence = evidenceQuarters.includes(resourceQuarter);
-            const isReportUnseen =
-              hasReport &&
-              (resourceQuarter === "q3" ||
-                unseenReportQuarters.includes(resourceQuarter));
-            const isEvidenceUnseen =
-              hasEvidence &&
-              (resourceQuarter === "q3" ||
-                unseenEvidenceQuarters.includes(resourceQuarter));
-
-            return (
-              <div className="metric-resource-group" key={resourceQuarter}>
-                <div className="metric-resource-control">
-                  {isReportUnseen && (
-                    <span
-                      className="metric-resource-new"
-                      aria-label={`${resourceLabel} 새 PDF 보고서`}
-                    >
-                      <span>NEW</span>
-                    </span>
-                  )}
-                  <button
-                    type="button"
-                    className={`metric-resource-button ${hasReport ? "available" : ""}`}
-                    aria-label={`V3S ${resourceLabel} PDF 보고서 ${
-                      hasReport ? "보기" : "준비 중"
-                    }`}
-                    title={`${resourceLabel} PDF 보고서 ${hasReport ? "보기" : "준비 중"}`}
-                    disabled={!hasReport}
-                    onClick={(event) => {
-                      event.stopPropagation();
-                      if (hasReport) onReportOpen?.(resourceQuarter);
-                    }}
-                  >
-                    <span className="metric-resource-pdf" aria-hidden="true">
-                      PDF
-                    </span>
-                  </button>
-                </div>
-                <div className="metric-resource-control">
-                  {isEvidenceUnseen && (
-                    <span
-                      className="metric-resource-new"
-                      aria-label={`${resourceLabel} 새 증빙사진`}
-                    >
-                      <span>NEW</span>
-                    </span>
-                  )}
-                  <button
-                    type="button"
-                    className={`metric-resource-button ${hasEvidence ? "available" : ""}`}
-                    aria-label={`V3S ${resourceLabel} 증빙사진 ${
-                      hasEvidence ? "보기" : "준비 중"
-                    }`}
-                    title={`${resourceLabel} 증빙사진 ${hasEvidence ? "보기" : "준비 중"}`}
-                    disabled={!hasEvidence}
-                    onClick={(event) => {
-                      event.stopPropagation();
-                      if (hasEvidence) onEvidenceOpen?.(resourceQuarter);
-                    }}
-                  >
-                    <span className="metric-resource-photo" aria-hidden="true" />
-                  </button>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      ) : null}
     </article>
   );
 }
@@ -2849,6 +2757,76 @@ export default function Dashboard({
   const unseenReportQuarters = availableReportQuarters.filter(
     (quarter) => !seenReportKeys.includes(reportSeenKey(quarter)),
   );
+  const renderQuarterResources = (resourceQuarter: QuarterKey) => {
+    const resourceLabel = resourceQuarter.toUpperCase();
+    const hasReport = availableReportQuarters.includes(resourceQuarter);
+    const hasEvidence = availableEvidenceQuarters.includes(resourceQuarter);
+    const isReportUnseen =
+      hasReport &&
+      (resourceQuarter === "q3" ||
+        unseenReportQuarters.includes(resourceQuarter));
+    const isEvidenceUnseen =
+      hasEvidence &&
+      (resourceQuarter === "q3" ||
+        unseenEvidenceQuarters.includes(resourceQuarter));
+
+    return (
+      <div className="metric-resource-group" key={resourceQuarter}>
+        <div className="metric-resource-control">
+          {isReportUnseen && (
+            <span
+              className="metric-resource-new"
+              aria-label={`${resourceLabel} 새 PDF 보고서`}
+            >
+              <span>NEW</span>
+            </span>
+          )}
+          <button
+            type="button"
+            className={`metric-resource-button ${hasReport ? "available" : ""}`}
+            aria-label={`V3S ${resourceLabel} PDF 보고서 ${
+              hasReport ? "보기" : "준비 중"
+            }`}
+            title={`${resourceLabel} PDF 보고서 ${hasReport ? "보기" : "준비 중"}`}
+            disabled={!hasReport}
+            onClick={(event) => {
+              event.stopPropagation();
+              if (hasReport) openReportViewer(resourceQuarter);
+            }}
+          >
+            <span className="metric-resource-pdf" aria-hidden="true">
+              PDF
+            </span>
+          </button>
+        </div>
+        <div className="metric-resource-control">
+          {isEvidenceUnseen && (
+            <span
+              className="metric-resource-new"
+              aria-label={`${resourceLabel} 새 증빙사진`}
+            >
+              <span>NEW</span>
+            </span>
+          )}
+          <button
+            type="button"
+            className={`metric-resource-button ${hasEvidence ? "available" : ""}`}
+            aria-label={`V3S ${resourceLabel} 증빙사진 ${
+              hasEvidence ? "보기" : "준비 중"
+            }`}
+            title={`${resourceLabel} 증빙사진 ${hasEvidence ? "보기" : "준비 중"}`}
+            disabled={!hasEvidence}
+            onClick={(event) => {
+              event.stopPropagation();
+              if (hasEvidence) openEvidenceGallery(resourceQuarter);
+            }}
+          >
+            <span className="metric-resource-photo" aria-hidden="true" />
+          </button>
+        </div>
+      </div>
+    );
+  };
   const scoreViews = (metric: "V3S" | "VOC") => (
     <nav className="score-views" aria-label={metric + " 스코어 보기"}>
       <button type="button" aria-pressed={!insights && (metric === "VOC" || !showV3sDetails)}
@@ -3276,26 +3254,6 @@ export default function Dashboard({
                 onQuarterSelect={(quarter) =>
                   selectMetricQuarter(item.key, quarter)
                 }
-                reportQuarters={
-                  item.key === "v3s" ? availableReportQuarters : undefined
-                }
-                unseenReportQuarters={
-                  item.key === "v3s" ? unseenReportQuarters : undefined
-                }
-                onReportOpen={
-                  item.key === "v3s" ? openReportViewer : undefined
-                }
-                evidenceQuarters={
-                  item.key === "v3s"
-                    ? availableEvidenceQuarters
-                    : undefined
-                }
-                unseenEvidenceQuarters={
-                  item.key === "v3s" ? unseenEvidenceQuarters : undefined
-                }
-                onEvidenceOpen={
-                  item.key === "v3s" ? openEvidenceGallery : undefined
-                }
                 animationSequence={index}
               />
             ))}
@@ -3336,22 +3294,20 @@ export default function Dashboard({
                 </h3>
                 {scoreViews("V3S")}
               </header>
-              {showV3sDetails && (
+              <div hidden={!showV3sDetails}>
                 <table className="v3s-detail-table" aria-label="V3S 분기별 세부지표">
-                  <thead><tr><th>분기</th><th>전시장 점수</th><th>전국 평균</th><th>전국 순위</th><th>보고서</th></tr></thead>
+                  <thead><tr><th>분기</th><th>전시장 점수</th><th>전국 평균</th><th>전국 순위</th><th>보고서 · 사진</th></tr></thead>
                   <tbody>{(["q1","q2","q3","q4"] as const).map(q => (
                     <tr key={q}>
                       <th>{q.toUpperCase()}{q === "q4" && useProvisionalQ4 && " 잠정"}</th>
                       <td>{quarterValueOf(selected, "v3s", q)?.toFixed(2) ?? "—"}</td>
                       <td>{quarterAverageOf("v3s", q)?.toFixed(2) ?? "—"}</td>
                       <td>{metricRankOf("v3s", q)}위</td>
-                      <td>{availableReportQuarters.includes(q)
-                        ? <button type="button" onClick={() => openReportViewer(q)}>PDF 보기</button>
-                        : "준비 중"}</td>
+                      <td>{renderQuarterResources(q)}</td>
                     </tr>
                   ))}</tbody>
                 </table>
-              )}
+              </div>
               <V3SPerformance
                 showroom={selected}
                 compact

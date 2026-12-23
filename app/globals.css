@@ -19945,3 +19945,6 @@ main.dealer-analysis-page {
 .v3s-detail-table { width:100%; font-size:12px; text-align:center; border-collapse:collapse; }
 .v3s-detail-table :is(th,td) { padding:6px 2px; border-bottom:1px solid #e3ebef; }
 .v3s-detail-table button { cursor:pointer; background:#edf5f8; border:0; border-radius:4px; color:#315f75; }
+.v3s-detail-table .metric-resource-group { max-width: 108px; margin-inline: auto; }
+.v3s-detail-table .metric-resource-button { width: 100%; padding: 0; }
+.v3s-detail-table .metric-resource-button:disabled { cursor: default; }

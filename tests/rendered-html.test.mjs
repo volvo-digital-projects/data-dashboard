@@ -2340,10 +2340,10 @@ test("server-renders the selected CDSID dashboard", async () => {
   assert.doesNotMatch(visibleHtml, /교차검증 후, 사후보정 가능/);
   assert.equal(
     (visibleHtml.match(/<strong>평가완료<\/strong>/g) ?? []).length,
-    Math.min(3, weekly.meta.vocClosedQuarter),
+    3 + Math.min(3, weekly.meta.vocClosedQuarter),
   );
   assert.doesNotMatch(visibleHtml, /검증완료/);
-  assert.equal((html.match(/metric-quarter-strip--status/g) ?? []).length, 1);
+  assert.equal((html.match(/metric-quarter-strip--status/g) ?? []).length, 2);
   assert.doesNotMatch(visibleHtml, /사후 보정 가능/);
   assert.doesNotMatch(visibleHtml, /일부 평가 불가/);
   assert.equal(
@@ -2397,17 +2397,17 @@ test("server-renders the selected CDSID dashboard", async () => {
     /\.metric-benchmark-quarter\s*\{[^}]*font-family: var\(--font-latin\);[^}]*font-weight: 600;/,
   );
   const v3sQuarterStrip = html.match(
-    /class="metric-quarter-strip metric-quarter-strip--resources" aria-label="V3S[^>]*>([\s\S]*?)<\/div>/,
+    /class="metric-quarter-strip metric-quarter-strip--status" aria-label="V3S[^>]*>([\s\S]*?)<\/div>/,
   );
   assert.ok(v3sQuarterStrip);
-  assert.doesNotMatch(v3sQuarterStrip[1], /<strong/);
+  assert.match(v3sQuarterStrip[1], /<strong/);
   const statusQuarterStrips = [
     ...html.matchAll(
       /class="metric-quarter-strip metric-quarter-strip--status"[^>]*>([\s\S]*?)<\/div>/g,
     ),
   ];
-  assert.equal(statusQuarterStrips.length, 1);
-  const closedQuarters = [weekly.meta.vocClosedQuarter];
+  assert.equal(statusQuarterStrips.length, 2);
+  const closedQuarters = [4, weekly.meta.vocClosedQuarter];
   statusQuarterStrips.forEach(([, strip], index) => {
     assert.match(strip, /<strong/);
     assert.equal((strip.match(/class="current"/g) ?? []).length, 1);
@@ -6272,7 +6272,7 @@ test("provides accessible, privacy-safe V3S Q1 through Q3 evidence galleries for
     /getV3sEvidence\(selected\.cdsid, quarter\)\.length > 0/,
   );
   assert.match(dashboardSource, /V3S \$\{resourceLabel\} 증빙사진/);
-  assert.match(dashboardSource, /onEvidenceOpen\?\.\(resourceQuarter\)/);
+  assert.match(dashboardSource, /openEvidenceGallery\(resourceQuarter\)/);
   assert.doesNotMatch(dashboardSource, /교차검증 후, 사후보정 가능/);
   assert.match(dashboardSource, /<V3SEvidenceGallery/);
   const q1ShowroomIds = [
@@ -6480,7 +6480,7 @@ test("maps all 39 V3S Q1 through Q3 reports and presents them in an iPad landsca
   );
 
   assert.match(dashboardSource, /getV3sReport\(selected\.cdsid, quarter\) !== null/);
-  assert.match(dashboardSource, /onReportOpen\?\.\(resourceQuarter\)/);
+  assert.match(dashboardSource, /openReportViewer\(resourceQuarter\)/);
   assert.match(dashboardSource, /<V3SReportViewer/);
   assert.match(viewerSource, /getV3sReportPageCount/);
   assert.match(viewerSource, /2026-\$\{quarter\}\.pdf/);
