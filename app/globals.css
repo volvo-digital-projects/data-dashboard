@@ -19656,7 +19656,7 @@ main.dealer-analysis-page {
 .animated-score { animation: none; will-change: opacity, transform; }
 .dashboard .metric-score-lockup .metric-card-value {
   height: 1em;
-  flex: 0 0 2.65em;
+  flex: 0 0 calc(2.65em - 10px);
   line-height: 1;
 }
 .dashboard .dsc-score-group .metric-card:is(.active,:hover,:focus-within) {
