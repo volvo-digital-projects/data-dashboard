@@ -418,14 +418,21 @@ test("shows every creator metric together with detail collapsed by default", asy
   const html = await response.text();
   const table = html.match(/<table class="yt-comparison-table">([\s\S]*?)<\/table>/)?.[1];
   assert.ok(table);
-  assert.equal((table.match(/scope="row"/g) ?? []).length, 17);
-  assert.equal((table.match(/scope="col"/g) ?? []).length, 10);
-  for (const heading of ["볼보 입사일", "채널 개설일", "롱폼", "숏츠", "고객상담 평균만족도", "26년 월평균 판매", "공개 댓글·답글", "인증레벨", "평균 조회수"]) assert.ok(table.includes(heading));
+  const rosterData = JSON.parse(await readFile(new URL("../app/data/youtube-creators.json", import.meta.url), "utf8"));
+  const employmentData = JSON.parse(await readFile(new URL("../app/data/voc-staff-analysis.json", import.meta.url), "utf8"));
+  const activeCreators = rosterData.creators.filter(person => employmentData.youtubeEmployment?.[`${person.cdsid}:${person.name}`] !== "retired");
+  assert.equal((table.match(/scope="row"/g) ?? []).length, activeCreators.length);
+  assert.equal((table.match(/scope="col"/g) ?? []).length, 11);
+  for (const heading of ["볼보 입사일", "채널 개설일", "총영상", "롱폼", "숏츠", "고객상담 평균만족도", "26년 월평균 판매", "공개 댓글·답글", "인증레벨", "평균 조회수"]) assert.ok(table.includes(heading));
+  for (const person of rosterData.creators) {
+    if (employmentData.youtubeEmployment?.[`${person.cdsid}:${person.name}`] === "retired") assert.ok(!table.includes(person.name));
+    else assert.ok(table.includes(person.name));
+  }
   assert.match(table, /260225/);
   assert.match(table, /260225/);
   assert.match(table, /class="yt-cert-cell"/);
-  assert.equal((table.match(/class="yt-dealer-code"/g) ?? []).length, 17);
-  assert.equal((table.match(/class="yt-certifications"/g) ?? []).length, 17);
+  assert.equal((table.match(/class="yt-dealer-code"/g) ?? []).length, activeCreators.length);
+  assert.equal((table.match(/class="yt-certifications"/g) ?? []).length, activeCreators.length);
   assert.match(table, /aria-label="직원 원본 사진"/);
   assert.doesNotMatch(table, /class="yt-gender-icon"|전시장 \/ 성별/);
   assert.doesNotMatch(html, /<label>성별/);
@@ -436,7 +443,8 @@ test("shows every creator metric together with detail collapsed by default", asy
   assert.match(html, /class="yt-gender-summary"/);
   const dealerDistribution = html.match(/<div class="yt-dealers" aria-label="딜러사 필터">([\s\S]*?)<\/div>/)?.[1];
   assert.ok(dealerDistribution);
-  const expectedDealerOrder = ["코오롱", "아주", "천하", "에이치", "아이언", "아이비", "태영"];
+  const dealerOrder = ["코오롱", "아주", "에이치", "천하", "아이언", "태영", "아이비"];
+  const expectedDealerOrder = [...dealerOrder].sort((a,b) => activeCreators.filter(p=>p.dealer===b).length-activeCreators.filter(p=>p.dealer===a).length || dealerOrder.indexOf(a)-dealerOrder.indexOf(b));
   const dealerPositions = expectedDealerOrder.map(name => dealerDistribution.indexOf(`>${name}<!-- -->(`));
   assert.ok(dealerPositions.every(position => position >= 0), "every dealer appears in the distribution");
   assert.deepEqual([...dealerPositions].sort((a, b) => a - b), dealerPositions, "dealer distribution follows creator-count rank and tie order");
@@ -452,9 +460,9 @@ test("shows every creator metric together with detail collapsed by default", asy
   const voc = JSON.parse(await readFile(new URL("../app/data/voc-staff-analysis.json", import.meta.url), "utf8"));
   const rows = [...table.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/g)].map(match => match[1]).filter(row => row.includes('scope="row"'));
   const sales = JSON.parse(await readFile(new URL("../app/data/sales-activity-analysis.json", import.meta.url), "utf8"));
-  const sortedNames = [...roster.creators].sort((a,b)=>(roster.channels.find(c=>c.id===b.channelId).subscribers ?? -1)-(roster.channels.find(c=>c.id===a.channelId).subscribers ?? -1)).map(person=>person.name);
+  const sortedNames = [...activeCreators].sort((a,b)=>(roster.channels.find(c=>c.id===b.channelId).subscribers ?? -1)-(roster.channels.find(c=>c.id===a.channelId).subscribers ?? -1)).map(person=>person.name);
   rows.forEach((row,index)=>assert.ok(row.includes(sortedNames[index]), "default subscriber descending order"));
-  for (const person of roster.creators) {
+  for (const person of activeCreators) {
     const row = rows.find(row => row.includes(`<strong>${person.name}`));
     // The reviewed creator list can outlive a current DMS roster entry.
     // Match only the same showroom; never substitute another employee's history.
@@ -482,6 +490,10 @@ test("reuses page 2 staff portraits in creator rows without changing avatar boxe
   const voc = JSON.parse(await readFile(new URL("../app/data/voc-staff-analysis.json", import.meta.url), "utf8"));
   const rows = [...table.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/g)].map((match) => match[1]);
   for (const person of roster.creators) {
+    if (voc.youtubeEmployment?.[`${person.cdsid}:${person.name}`] === "retired") {
+      assert.ok(!table.includes(person.name), "확인된 퇴사자는 사진 검사 대상에서도 제외합니다.");
+      continue;
+    }
     const staffCdsid = voc.showrooms[person.cdsid]?.employees.find((employee) => employee.name === person.name)?.staffCdsid;
     const profileImage = photos.showrooms[person.cdsid]?.employees[person.name]?.image;
     const image = profileImage ?? (person.gender === "여성" ? "/staff-profiles/female-human-silhouette.png" : "/staff-profiles/neutral-human-silhouette.png");

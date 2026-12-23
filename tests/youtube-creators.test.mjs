@@ -42,7 +42,7 @@ test('Comment panels toggle below the selected creator row without covering it',
  const source=readFileSync(new URL('../app/YouTubePerformance.tsx',import.meta.url),'utf8');
  assert.ok(source.includes('setDetailOpen(!(detailOpen && selected?.name===name))'));
  assert.equal((source.match(/toggleComments\(person\.name\)/g)??[]).length,3);
- assert.ok(source.includes('<tr className="yt-inline-detail"><td colSpan={10}>'));
+ assert.ok(source.includes('<tr className="yt-inline-detail"><td colSpan={11}>'));
  assert.ok(source.includes('data-comment-selected='));
  assert.ok(source.includes('scroller.scrollBy'));
  assert.ok(!source.includes('has-comment-detail'));

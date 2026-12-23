@@ -40,7 +40,9 @@ const channelMetricsForCreator = (channel: (typeof data.channels)[number], name:
     short: assignedVideoSummary(assigned.filter(video => video.kind === "short")),
   };
 };
-const creators = data.creators.map(person => {
+const employment = (vocData as unknown as { youtubeEmployment?: Record<string, string> }).youtubeEmployment ?? {};
+const visibleRoster = data.creators.filter(person => employment[`${person.cdsid}:${person.name}`] !== "retired");
+const creators = visibleRoster.map(person => {
   const channel = data.channels.find(channel => channel.id === person.channelId)!;
   const shared = data.creators.filter(staff => staff.channelId === person.channelId).length > 1;
   const staff = sales[person.cdsid]?.staff.filter(staff => staff.name === person.name);
@@ -69,7 +71,7 @@ const creators = data.creators.map(person => {
 const dealerCounts = Object.fromEntries(dealers.map(name => [name, creators.filter(person => person.dealer === name).length])) as Record<string, number>;
 const rankedDealers = [...dealers].sort((a, b) => dealerCounts[b] - dealerCounts[a] || dealers.indexOf(a) - dealers.indexOf(b));
 const subscriberChangeOwnerByChannel = new Map<string, string>();
-for (const person of data.creators) {
+for (const person of visibleRoster) {
   if (!subscriberChangeOwnerByChannel.has(person.channelId)) {
     subscriberChangeOwnerByChannel.set(person.channelId, person.name);
   }
@@ -96,8 +98,10 @@ const formatCompactDate = (value: string | undefined) => {
   const match = value.match(/(\d{4})[-.]\s*(\d{1,2})[-.]\s*(\d{1,2})/);
   return match ? `${match[1].slice(2)}${match[2].padStart(2,"0")}${match[3].padStart(2,"0")}` : value;
 };
-const sumSubscribers = data.channels.reduce((sum, channel) => sum + (channel.subscribers ?? 0), 0);
-const videoTotal = data.channels.reduce((sum, channel) => sum + channel.long.count + channel.short.count, 0);
+const activeChannelIds = new Set(visibleRoster.map(person => person.channelId));
+const activeChannels = data.channels.filter(channel => activeChannelIds.has(channel.id));
+const sumSubscribers = activeChannels.reduce((sum, channel) => sum + (channel.subscribers ?? 0), 0);
+const videoTotal = activeChannels.reduce((sum, channel) => sum + channel.long.count + channel.short.count, 0);
 const male = creators.filter(person=>person.gender === "남성").length;
 const lastChannelUpdate = new Date(data.lastSuccessfulRefreshAt);
 const updateLabel = formatDates(new Intl.DateTimeFormat("sv-SE", {timeZone:"Asia/Seoul", year:"numeric", month:"2-digit", day:"2-digit", hour:"2-digit", minute:"2-digit", hour12:false}).format(lastChannelUpdate));
@@ -139,6 +143,9 @@ export default function YouTubePerformance({ showOriginalPortraits = false }: { 
   const root = useRef<HTMLElement>(null);
   const previousDailyClose = (data as typeof data & { previousDailyClose?: typeof data.dailyClose }).previousDailyClose;
   const dailyClose = [data.dailyClose, previousDailyClose].find(close => close?.date === kstDate()) ?? null;
+  const priorSubscribers = dailyClose && activeChannels.every(channel => dailyClose.channelSubscribers[channel.id] !== undefined)
+    ? activeChannels.reduce((sum, channel) => sum + dailyClose.channelSubscribers[channel.id], 0) : null;
+  const priorVideos = activeChannels.length === data.channels.length ? dailyClose?.videos ?? null : null;
   const visible = creators.filter(person=>(dealer === "전체" || person.dealer === dealer)).sort((a,b)=>{
     if (sort === "subscribers") return (b.channel.subscribers ?? -1) - (a.channel.subscribers ?? -1);
     if (sort === "views") return (b.channel.averageViews ?? -1) - (a.channel.averageViews ?? -1);
@@ -192,8 +199,8 @@ export default function YouTubePerformance({ showOriginalPortraits = false }: { 
       </div>
       <div className="yt-headline-stats">
         <div className="yt-staff-stat"><div className="yt-staff-total"><div className="yt-gender-summary"><GenderDonut/></div></div></div>
-        <div><span className="yt-metric-title">합산 구독자 <i aria-hidden="true">/</i> <em>전일 마지막 수집 대비</em></span><div className="yt-metric-value"><strong>{number(sumSubscribers)}<small>명</small></strong><p className="yt-close-change">{changeLabel(sumSubscribers, dailyClose?.subscribers ?? null, "명")}</p></div><p>채널 중복 집계 제외 · 구독자 간 중복 가능</p></div>
-        <div><span className="yt-metric-title">공개 영상 수 <i aria-hidden="true">/</i> <em>전일 마지막 수집 대비</em></span><div className="yt-metric-value"><strong>{number(videoTotal)}<small>개</small></strong><p className="yt-close-change">{changeLabel(videoTotal, dailyClose?.videos ?? null, "개")}</p></div><p>롱폼 {data.channels.reduce((s,c)=>s+c.long.count,0)} · 숏츠 {data.channels.reduce((s,c)=>s+c.short.count,0)}</p></div>
+        <div><span className="yt-metric-title">합산 구독자 <i aria-hidden="true">/</i> <em>전일 마지막 수집 대비</em></span><div className="yt-metric-value"><strong>{number(sumSubscribers)}<small>명</small></strong><p className="yt-close-change">{changeLabel(sumSubscribers, priorSubscribers, "명")}</p></div><p>채널 중복 집계 제외 · 구독자 간 중복 가능</p></div>
+        <div><span className="yt-metric-title">공개 영상 수 <i aria-hidden="true">/</i> <em>전일 마지막 수집 대비</em></span><div className="yt-metric-value"><strong>{number(videoTotal)}<small>개</small></strong><p className="yt-close-change">{changeLabel(videoTotal, priorVideos, "개")}</p></div><p>롱폼 {activeChannels.reduce((s,c)=>s+c.long.count,0)} · 숏츠 {activeChannels.reduce((s,c)=>s+c.short.count,0)}</p></div>
       </div>
     </header>
     <div className="yt-distribution">
@@ -209,7 +216,7 @@ export default function YouTubePerformance({ showOriginalPortraits = false }: { 
     </div>
     {visible.length ? <div className="yt-table-wrap" tabIndex={0} role="region" aria-label="크리에이터 정량 지표 비교표">
       <table className="yt-comparison-table"><caption className="yt-table-caption">{creators.length}명 채널·상담·판매 정량 지표. 조회수 평균은 공개 표시값 기준 근삿값.</caption><thead><tr>
-        <th scope="col">딜러사 / 직원<small>전시장</small></th><th scope="col" className="yt-date-heading"><span>볼보 입사일</span><span>채널 개설일</span></th><th scope="col">인증레벨<small>누적 횟수</small></th><th scope="col">구독자<small>명</small></th><th scope="col">평균 조회수<small>/ 누적 · 회</small></th><th scope="col">롱폼<small>개수 / 평균 조회</small></th><th scope="col">숏츠<small>개수 / 평균 조회</small></th><th scope="col">고객상담 평균만족도<small>10점 / 회신 수</small></th><th scope="col">26년 월평균 판매<small>누적 · 대</small></th><th scope="col">공개 댓글·답글<small>롱폼 + 숏츠</small></th>
+        <th scope="col">딜러사 / 직원<small>전시장</small></th><th scope="col" className="yt-date-heading"><span>볼보 입사일</span><span>채널 개설일</span></th><th scope="col">인증레벨<small>누적 횟수</small></th><th scope="col">구독자<small>명</small></th><th scope="col">평균 조회수<small>/ 누적 · 회</small></th><th scope="col">총영상<small>롱폼 + 숏폼</small></th><th scope="col">롱폼<small>개수 / 평균 조회</small></th><th scope="col">숏츠<small>개수 / 평균 조회</small></th><th scope="col">고객상담 평균만족도<small>10점 / 회신 수</small></th><th scope="col">26년 월평균 판매<small>누적 · 대</small></th><th scope="col">공개 댓글·답글<small>롱폼 + 숏츠</small></th>
       </tr></thead><tbody>{visible.map((person,index)=>{
         const comments=commentData.channels[person.channelId];
         const showOriginalPhoto = showOriginalPortraits && person.hasProfilePhoto;
@@ -239,13 +246,14 @@ export default function YouTubePerformance({ showOriginalPortraits = false }: { 
           <td className="yt-cert-cell"><span className="yt-certifications" aria-label={`누적 인증 Grand ${person.certifications[0]}회, Advanced ${person.certifications[1]}회, Certified ${person.certifications[2]}회`}>{person.certifications.map((count,i)=><span key={i}>{["G","A","C"][i]}-{count}</span>)}</span></td>
           <td className="yt-subscriber-cell"><strong>{number(person.channel.subscribers)}<i>명</i></strong><small className="yt-subscriber-change" title={subscriberDeltaTitle}><span>전일 대비</span><b className={subscriberDeltaTone}><span className={`yt-subscriber-count${includesSubscriberChange ? "" : " is-excluded"}`}>{includesSubscriberChange&&<i>{subscriberDelta.direction}</i>}<em>{subscriberDelta.count}</em></span>{subscriberDelta.rate&&<><i>·</i><span>{subscriberDelta.rate}</span></>}</b></small></td>
           <td><strong>≈{number(person.channel.averageViews)}</strong><small>{number(person.channel.totalViews)}</small></td>
+          <td className="yt-total-videos"><strong>{number(person.channel.long.count + person.channel.short.count)}<i>개</i></strong></td>
           <td className="yt-format-metric"><strong>{newLong && <span className="yt-format-new" title="직전 업데이트 대비 롱폼 지표 증가">NEW</span>}{person.channel.long.count}<i>개</i></strong><small>≈{number(person.channel.long.averageViews)}회</small></td>
           <td className="yt-format-metric"><strong>{newShort && <span className="yt-format-new" title="직전 업데이트 대비 쇼츠 지표 증가">NEW</span>}{person.channel.short.count}<i>개</i></strong><small>≈{number(person.channel.short.averageViews)}회</small></td>
           <td className="yt-cell-voc"><strong>{decimal(person.score)}<i>점</i></strong><small>{person.responses?`${person.responses}건 회신`:"회신 없음"}</small></td>
           <td className="yt-cell-sales"><strong>{decimal(person.monthly)}<i>대</i></strong><small>누적 {number(person.delivered)}대</small></td>
           <td className="yt-cell-comments"><button type="button" onClick={event=>{event.stopPropagation();toggleComments(person.name);}} aria-expanded={detailOpen && selected?.name===person.name} aria-controls="yt-channel-detail">{comments && comments.status==="complete"?`${number(comments.total)}건`:"수집 대기"}<small>댓글분석 결과</small></button></td>
         </tr>
-        {detailOpen && selected?.name===person.name && <tr className="yt-inline-detail"><td colSpan={10}>
+        {detailOpen && selected?.name===person.name && <tr className="yt-inline-detail"><td colSpan={11}>
           <section id="yt-channel-detail" className="yt-inline-panel" aria-label={`${person.name} 댓글분석 결과`}>
             <header className="yt-inline-panel-heading"><span>{person.name} · 댓글 분석</span><button type="button" onClick={()=>{const trigger=root.current?.querySelector<HTMLButtonElement>('[data-comment-selected="true"] .yt-cell-comments button');setDetailOpen(false);trigger?.focus({preventScroll:true});}} aria-label={`${person.name} 댓글 분석 닫기`}>접기</button></header>
             <YouTubeCommentAnalysis channelId={person.channelId} shared={person.shared}/>
