@@ -3694,9 +3694,16 @@ export default function CompetitiveAnalysis({
             </div>
             <div className="growth-navigation-pinned-capabilities" aria-hidden="true">
               <div className="growth-navigation-pinned-heading consultation">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M6 4h12a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-8l-5 3v-3.2A3 3 0 0 1 3 15V7a3 3 0 0 1 3-3Z" />
+                  <path d="M8 9h8m-8 4h5" />
+                </svg>
                 <span>고객상담 역량</span>
               </div>
               <div className="growth-navigation-pinned-heading sales">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m3 13 6-6 4 4 8-8m-6 0h6v6M5 20v-3m5 3v-7m5 7v-5m5 5v-8" />
+                </svg>
                 <span>영업활동 역량</span>
               </div>
             </div>
