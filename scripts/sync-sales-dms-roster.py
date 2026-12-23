@@ -180,7 +180,7 @@ def login_and_open_grid(page: Any, user_id: str, password: str) -> tuple[Any, An
     return wait_for_grid(page)
 
 
-def table_rows(frame: Any, expected_role: str) -> list[dict[str, str]]:
+def table_rows(frame: Any, expected_role: str | None) -> list[dict[str, str]]:
     rows = frame.locator("tr").evaluate_all(
         """rows => rows.map(row => Array.from(row.querySelectorAll('th,td'))
         .map(cell => (cell.textContent || '').trim().replace(/\\s+/g, ' ')))"""
@@ -192,7 +192,7 @@ def table_rows(frame: Any, expected_role: str) -> list[dict[str, str]]:
     result: list[dict[str, str]] = []
     for values in rows[header_index + 1 :]:
         record = {headers[i]: values[i] for i in range(min(len(headers), len(values))) if headers[i]}
-        if text(record.get("직원권한")) == expected_role:
+        if expected_role is None or text(record.get("직원권한")) == expected_role:
             result.append(record)
     return result
 
@@ -235,6 +235,20 @@ def collect_dms_rows(user_id: str, password: str) -> list[dict[str, str]]:
                 page.wait_for_timeout(1_000)
                 _, frame = wait_for_grid(page)
                 collected.extend(table_rows(frame, role))
+            # A missing portrait or active-roster absence is not proof of resignation.
+            # Query the employee's complete DMS history before excluding a creator.
+            creators = json.loads((ROOT / "app/data/youtube-creators.json").read_text(encoding="utf-8"))["creators"]
+            for person in creators:
+                if any(text(row.get("직원명")) == person["name"] for row in collected):
+                    continue
+                _, frame = wait_for_grid(page)
+                frame.locator("select[name='resign_type']").select_option(label="전체")
+                frame.locator("#com_cd").select_option(label="전체")
+                frame.locator("input[name='empt_nm']").fill(person["name"])
+                frame.locator("#search").click(timeout=10_000)
+                page.wait_for_timeout(1_000)
+                _, frame = wait_for_grid(page)
+                collected.extend(row for row in table_rows(frame, None) if text(row.get("직원명")) == person["name"])
             return collected
         finally:
             browser.close()
@@ -340,6 +354,22 @@ def reconcile(payload: dict[str, Any], raw_rows: list[dict[str, Any]], as_of: da
     return {"employees": len(normalized), "added": added, "removed": removed, "updated": updated, "missingCdsids": len(normalized) - len(staff_cdsids)}
 
 
+def youtube_employment(payload: dict[str, Any], rows: list[dict[str, Any]], creators: list[dict[str, Any]]) -> dict[str, str]:
+    result: dict[str, str] = {}
+    for person in creators:
+        showroom = payload["showrooms"].get(person["cdsid"], {}).get("dmsShowroom")
+        matches = [row for row in rows if text(row.get("직원명")) == person["name"] and text(row.get("전시장명")) == showroom]
+        # Only explicit resignation dates can hide a row. Unknown/ambiguous data stays visible.
+        status = "unknown"
+        if any(not text(row.get("퇴사일자")) for row in matches):
+            status = "active"
+        elif len(matches) == 1 and text(matches[0].get("퇴사일자")):
+            parse_date(matches[0]["퇴사일자"])
+            status = "retired"
+        result[f'{person["cdsid"]}:{person["name"]}'] = status
+    return result
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--roster", type=Path)
@@ -360,6 +390,9 @@ def main() -> int:
         sheet = "Sales-DMS 직원등록"
         source_name = "Sales-DMS 직원등록"
     summary = reconcile(payload, rows, as_of)
+    if not args.roster:
+        creators = json.loads((ROOT / "app/data/youtube-creators.json").read_text(encoding="utf-8"))["creators"]
+        payload["youtubeEmployment"] = youtube_employment(payload, rows, creators)
     if args.roster:
         payload["source"].pop("rosterSyncedAt", None)
     else:
