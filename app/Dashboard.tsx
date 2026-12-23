@@ -184,19 +184,7 @@ type WeeklyData = {
   };
 };
 
-function RtcAlertSiren({ rate }: { rate: number }) {
-  return (
-    <span
-      className="rtc-alert-siren"
-      role="img"
-      aria-label={`RTC 인센티브 ${displayNumber(rate)}% 경고`}
-      title={`RTC 인센티브 ${displayNumber(rate)}% — 기준 미달`}
-    >
-      <span className="rtc-alert-siren__dome" />
-      <span className="rtc-alert-siren__base" />
-    </span>
-  );
-}
+
 
 type VocConsultationSeries = [
   number | null,
@@ -555,22 +543,7 @@ const cxDscScoreOf = (value: number) =>
     Math.min(cxQ2Dsc.maxScore, Math.ceil((value + 2) / 10) * 10),
   );
 
-const metricRtcIncentiveRateOf = (
-  item: Showroom,
-  metric: TrendMetricKey,
-  quarter: QuarterKey,
-): number | null => {
-  const value = quarterValueOf(item, metric, quarter);
-  if (value === null) return null;
-
-  if (metric === "v3s") {
-    const dscScore = v3sDscScoreOf(value);
-    return dscScore === 100 ? 0.2 : dscScore === 90 ? 0.1 : 0;
-  }
-  if (metric === "voc") return value >= 85 ? 0.2 : 0.1;
-  return cxDscScoreOf(value) >= cxQ2Dsc.rtcThreshold ? 0.2 : 0.1;
-};
-
+const rscIncentiveRate = 0.3;
 const metricDscScoreOf = (
   _item: Showroom,
   metric: TrendMetricKey,
@@ -718,7 +691,7 @@ function MetricCard({
   value,
   average,
   dscScore,
-  rtcRate,
+
   rank,
   quarter,
   active,
@@ -736,7 +709,7 @@ function MetricCard({
   value: number;
   average: number;
   dscScore: number | null;
-  rtcRate: number | null;
+
   rank: number;
   quarter: QuarterKey;
   active: boolean;
@@ -806,15 +779,13 @@ function MetricCard({
         </div>
         <div
           className="metric-stat-chips"
-          aria-label="DSC 스코어 및 RTC 인센티브율"
+          aria-label="RSC 스코어 및 RSC 인센티브율"
         >
           <span>
-            DSC 스코어{" "}
+            RSC 스코어{" "}
             <strong>{displayNumber(dscScore, 0)}점</strong>
           </span>
-          <span className={`rtc-chip ${rtcRate < 0.2 ? "has-alert" : ""}`}>
-            RTC 인센티브 <strong>{displayNumber(rtcRate)}%</strong>
-            {rtcRate < 0.2 ? <RtcAlertSiren rate={rtcRate} /> : null}
+          <span className="rtc-chip">RSC 인센티브 <strong>{displayNumber(rscIncentiveRate)}%</strong>
           </span>
         </div>
       </div>
@@ -2224,7 +2195,7 @@ export function CriteriaGuide({ cdsid }: { cdsid: string }) {
             V
           </span>
           <div>
-            <strong>DSC COMMAND</strong>
+            <strong>RSC COMMAND</strong>
             <span>Score Criteria Sheet</span>
           </div>
         </Link>
@@ -2239,7 +2210,7 @@ export function CriteriaGuide({ cdsid }: { cdsid: string }) {
           <h1>평가 기준</h1>
           <p>V3S · VOC · CX Index의 산정 구조와 점수 구간을 확인합니다.</p>
         </div>
-        <span>2026 DSC</span>
+        <span>2026 RSC</span>
       </div>
 
       <section className="panel criteria-panel">
@@ -2305,18 +2276,18 @@ export function CriteriaGuide({ cdsid }: { cdsid: string }) {
           <div className="criteria-ladder three">
             <div className="good">
               <span>V3S 평가 총점 90점 이상</span>
-              <strong>DSC 100점</strong>
-              <small>RTC 0.2%</small>
+              <strong>RSC 100점</strong>
+              <small>RSC {rscIncentiveRate}%</small>
             </div>
             <div className="caution">
               <span>V3S 평가 총점 85점 이상</span>
-              <strong>DSC 90점</strong>
-              <small>RTC 0.1%</small>
+              <strong>RSC 90점</strong>
+              <small>RSC {rscIncentiveRate}%</small>
             </div>
             <div className="warning">
               <span>V3S 평가 총점 85점 미만</span>
-              <strong>DSC 80점</strong>
-              <small>RTC 0%</small>
+              <strong>RSC 80점</strong>
+              <small>RSC {rscIncentiveRate}%</small>
             </div>
           </div>
         </div>
@@ -2363,13 +2334,13 @@ export function CriteriaGuide({ cdsid }: { cdsid: string }) {
           <div className="criteria-ladder two">
             <div className="good">
               <span>반올림 평가점수 85점 이상</span>
-              <strong>DSC 100점</strong>
-              <small>RTC 0.2%</small>
+              <strong>RSC 100점</strong>
+              <small>RSC {rscIncentiveRate}%</small>
             </div>
             <div className="warning">
               <span>반올림 평가점수 85점 미만</span>
-              <strong>DSC 90점</strong>
-              <small>RTC 0.1%</small>
+              <strong>RSC 90점</strong>
+              <small>RSC {rscIncentiveRate}%</small>
             </div>
           </div>
         </div>
@@ -2380,7 +2351,7 @@ export function CriteriaGuide({ cdsid }: { cdsid: string }) {
           <div className="criteria-summary">
             <span className="criteria-number">03</span>
             <div>
-              <strong>Q1~Q4 공통 · 5개 CX Management 항목의 DSC 스코어 합산, 총 320점</strong>
+              <strong>Q1~Q4 공통 · 5개 CX Management 항목의 RSC 스코어 합산, 총 320점</strong>
               <p>
                 만족도뿐 아니라 긴급경보 처리, 조치계획, 앱 가입까지 운영
                 행동을 함께 평가합니다.
@@ -2394,8 +2365,8 @@ export function CriteriaGuide({ cdsid }: { cdsid: string }) {
           </div>
           <div className="cx-stack" aria-label="CX Management 320점 구성">
             {[
-              ["신차 출고 만족도", "DSC 환산", 100],
-              ["시승 만족도", "DSC 환산", 100],
+              ["신차 출고 만족도", "RSC 환산", 100],
+              ["시승 만족도", "RSC 환산", 100],
               ["긴급경보", "2일 이내 처리", 10],
               ["조치계획", "분기 내 제출", 10],
               ["Hej Volvo 앱", "가입률 환산", 100],
@@ -2410,13 +2381,13 @@ export function CriteriaGuide({ cdsid }: { cdsid: string }) {
           <div className="criteria-ladder two">
             <div className="good">
               <span>합산 100점 이상</span>
-              <strong>RTC 0.2%</strong>
-              <small>월 마감 후 DSC 반영 · 분기 마감 후 지급</small>
+              <strong>RSC {rscIncentiveRate}%</strong>
+              <small>월 마감 후 RSC 반영 · 분기 마감 후 지급</small>
             </div>
             <div className="warning">
               <span>합산 100점 미만</span>
-              <strong>RTC 0.1%</strong>
-              <small>월 마감 후 DSC 반영 · 분기 마감 후 지급</small>
+              <strong>RSC {rscIncentiveRate}%</strong>
+              <small>월 마감 후 RSC 반영 · 분기 마감 후 지급</small>
             </div>
           </div>
         </div>
@@ -2959,7 +2930,7 @@ export default function Dashboard({
       value: quarterValueOf(selected, "v3s", metricQuarters.v3s) ?? 0,
       average: quarterAverageOf("v3s", metricQuarters.v3s),
       dscScore: metricDscScoreOf(selected, "v3s", metricQuarters.v3s),
-      rtcRate: metricRtcIncentiveRateOf(selected, "v3s", metricQuarters.v3s),
+
       rank: metricRankOf("v3s", metricQuarters.v3s),
       appeal: "possible" as const,
       appealLabel: undefined,
@@ -2970,7 +2941,7 @@ export default function Dashboard({
       value: quarterValueOf(selected, "voc", metricQuarters.voc) ?? 0,
       average: quarterAverageOf("voc", metricQuarters.voc),
       dscScore: metricDscScoreOf(selected, "voc", metricQuarters.voc),
-      rtcRate: metricRtcIncentiveRateOf(selected, "voc", metricQuarters.voc),
+
       rank: metricRankOf("voc", metricQuarters.voc),
       appeal: "partial" as const,
       appealLabel: "VOC해피콜만 사후보정 가능",
@@ -2993,15 +2964,7 @@ export default function Dashboard({
   };
   const selectedIntegratedRank = competitionRankOf(selectedIntegratedScoreOf);
   const selectedMetricDscScore = integratedDscScoreMax;
-  const selectedMetricRtcRate = kpis.every(
-    (item) => typeof item.rtcRate === "number",
-  )
-    ? Number(
-        kpis
-          .reduce((sum, item) => sum + (item.rtcRate ?? 0), 0)
-          .toFixed(1),
-      )
-    : null;
+
   const warningCount = kpis.filter((item) => item.value < item.average).length;
   const integratedDelta = selectedIntegratedScore - selectedIntegratedAverage;
 
@@ -3195,7 +3158,7 @@ export default function Dashboard({
           className="hero-grid"
           key={`showroom-score-${selected.cdsid}`}
         >
-        <div className="kpi-column dsc-score-group" aria-label="DSC 종합평가">
+        <div className="kpi-column dsc-score-group" aria-label="RSC 종합평가">
           <div className="metric-grid">
             {kpis.map((item, index) => (
               <MetricCard
@@ -3204,7 +3167,7 @@ export default function Dashboard({
                 value={item.value}
                 average={item.average}
                 dscScore={item.dscScore}
-                rtcRate={item.rtcRate}
+
                 rank={item.rank}
                 quarter={item.quarter}
                 active={trendMetric === item.key}
@@ -3321,7 +3284,7 @@ export default function Dashboard({
       </section>
 
       <footer className="dashboard-footer">
-        <span>DSC COMMAND · 2026 Retail Performance Intelligence</span>
+        <span>RSC COMMAND · 2026 Retail Performance Intelligence</span>
         <span>
           기준 데이터: {dashboard.meta.quarter} · 전국 {dashboard.meta.showroomCount}개
           전시장

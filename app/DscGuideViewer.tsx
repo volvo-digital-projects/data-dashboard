@@ -98,7 +98,7 @@ export default function DscGuideViewer({ onClose }: DscGuideViewerProps) {
         className={styles.dialog}
         role="dialog"
         aria-modal="true"
-        aria-label="DSC 가이드 PDF"
+        aria-label="RSC 가이드 PDF"
       >
         <header className={styles.toolbar}>
           <span className={styles.pageCounter} aria-live="polite">
@@ -108,7 +108,7 @@ export default function DscGuideViewer({ onClose }: DscGuideViewerProps) {
             ref={closeButtonRef}
             type="button"
             className={styles.closeButton}
-            aria-label="DSC 가이드 닫기"
+            aria-label="RSC 가이드 닫기"
             onClick={onClose}
           >
             <span aria-hidden="true">×</span>

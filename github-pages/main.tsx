@@ -228,7 +228,7 @@ function PagesApp() {
     <Dashboard
       initialCdsid={cdsid}
       showroomAccess={{ role: access.role, allowedCdsids: access.allowedCdsids }}
-      viewer={{ displayName: "DSC 관리자", email: null, isEditor: false }}
+      viewer={{ displayName: "RSC 관리자", email: null, isEditor: false }}
     />
   );
 }

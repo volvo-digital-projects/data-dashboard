@@ -1987,13 +1987,14 @@ test("overview keeps only V3S and VOC for every showroom and authorized login", 
     assert.equal(response.status,200);
     const html=(await response.text()).replaceAll("<!-- -->","");
     assert.equal((html.match(/class="metric-card(?: |")/g)??[]).length,2);
+    assert.equal((html.match(/RSC 인센티브\s*<strong>0\.3%<\/strong>/g) ?? []).length, 2, cdsid);
     assert.match(html,/id="score-v3s"/);assert.match(html,/id="score-voc"/);
     assert.doesNotMatch(html,/id="score-cx"|class="one-voice-contribution/);
     assert.doesNotMatch(html,/통합 경쟁력 지수|combat-scoreboard|ONE Voice|CX Index/);
   }
 });
 
-test("keeps fixed DSC benchmarks across all 39 showrooms and authorized logins", async () => {
+test("keeps fixed RSC benchmarks across all 39 showrooms and authorized logins", async () => {
   const [loginAccess, showroomData] = await Promise.all([
     readFile(new URL("../app/data/login-access.json", import.meta.url), "utf8").then(JSON.parse),
     readFile(new URL("../app/data/showrooms.json", import.meta.url), "utf8").then(JSON.parse),
@@ -2009,18 +2010,18 @@ test("keeps fixed DSC benchmarks across all 39 showrooms and authorized logins",
 
     assert.match(
       html,
-      /V3S[\s\S]*?aria-label="DSC 스코어 및 RTC 인센티브율"[\s\S]*?DSC 스코어\s*<strong>100점<\/strong>/,
-      `${dashboardCdsid} V3S DSC 100점`,
+      /V3S[\s\S]*?aria-label="RSC 스코어 및 RSC 인센티브율"[\s\S]*?RSC 스코어\s*<strong>100점<\/strong>/,
+      `${dashboardCdsid} V3S RSC 100점`,
     );
     assert.match(
       html,
-      /VOC[\s\S]*?aria-label="DSC 스코어 및 RTC 인센티브율"[\s\S]*?DSC 스코어\s*<strong>100점<\/strong>/,
-      `${dashboardCdsid} VOC DSC 100점`,
+      /VOC[\s\S]*?aria-label="RSC 스코어 및 RSC 인센티브율"[\s\S]*?RSC 스코어\s*<strong>100점<\/strong>/,
+      `${dashboardCdsid} VOC RSC 100점`,
     );
     assert.doesNotMatch(
       html,
-      /CX Index[\s\S]*?aria-label="DSC 스코어 및 RTC 인센티브율"[\s\S]*?DSC 스코어\s*<strong>130점<\/strong>/,
-      `${dashboardCdsid} CX DSC 130점`,
+      /CX Index[\s\S]*?aria-label="RSC 스코어 및 RSC 인센티브율"[\s\S]*?RSC 스코어\s*<strong>130점<\/strong>/,
+      `${dashboardCdsid} CX RSC 130점`,
     );
     assert.doesNotMatch(html, /combat-scoreboard|통합 경쟁력 지수/);
   };
@@ -2239,7 +2240,7 @@ test("server-renders the selected CDSID dashboard", async () => {
   const responseRateCeiling = Math.max(40, Math.ceil(Math.max(...responseRates) / 10) * 10);
   assert.match(visibleHtml, new RegExp(`class="voc-response-rate-axis middle">${responseRateCeiling / 2}%<\\/span>`));
   assert.match(css, /\.voc-response-rate-axis\.middle\s*\{\s*top:\s*48px/);
-  assert.match(html, /DSC COMMAND/);
+  assert.match(html, /RSC COMMAND/);
   assert.doesNotMatch(
     visibleHtml,
     /SHOWROOM POWER(?: INDEX)?|전시장 전투력|3대 핵심 지표/,
@@ -2264,7 +2265,7 @@ test("server-renders the selected CDSID dashboard", async () => {
   assert.doesNotMatch(html, /class="identity-meta-row"/);
   assert.match(html, /class="identity-detail-rail"/);
   assert.doesNotMatch(visibleHtml, /평가 기준 한눈에 보기/);
-  assert.match(visibleHtml, /DSC 가이드/);
+  assert.match(visibleHtml, /RSC 가이드/);
   const identityHeaderHtml =
     visibleHtml.match(/<section class="dashboard-identity-header[\s\S]*?<\/section>/)?.[0] ?? "";
   assert.doesNotMatch(
@@ -2275,7 +2276,7 @@ test("server-renders the selected CDSID dashboard", async () => {
   assert.doesNotMatch(visibleHtml, /Q3 평가·집계중/);
   assert.match(
     visibleHtml,
-    /DSC 가이드[\s\S]*?class="dashboard-logout-form" action="\/api\/logout" method="post"[\s\S]*?로그아웃/,
+    /RSC 가이드[\s\S]*?class="dashboard-logout-form" action="\/api\/logout" method="post"[\s\S]*?로그아웃/,
   );
   assert.match(visibleHtml, /aria-haspopup="dialog" aria-expanded="false"/);
   assert.match(visibleHtml, /class="dashboard-logout-icon" aria-hidden="true"/);
@@ -2467,7 +2468,7 @@ test("server-renders the selected CDSID dashboard", async () => {
   assert.doesNotMatch(visibleHtml, /Q2 종합 점수/);
   assert.doesNotMatch(visibleHtml, /Q1·Q2 평가 기준/);
   assert.equal(
-    (html.match(/aria-label="DSC 스코어 및 RTC 인센티브율"/g) ?? []).length,
+    (html.match(/aria-label="RSC 스코어 및 RSC 인센티브율"/g) ?? []).length,
     2,
   );
   assert.equal((html.match(/class="metric-rank-note" aria-label="전체 39개 전시장 중 \d+위"/g) ?? []).length, 2);
@@ -2476,32 +2477,10 @@ test("server-renders the selected CDSID dashboard", async () => {
     /CX Index[\s\S]*?\d+\.\d[\s\S]*?\/ 전체[\s\S]*?\d+위[\s\S]*?\/ 39/,
   );
   assert.equal((html.match(/class="metric-stat-chips(?: |")/g) ?? []).length, 2);
-  assert.match(visibleHtml, /DSC 스코어[\s\S]*100점/);
+  assert.match(visibleHtml, /RSC 스코어[\s\S]*100점/);
   assert.doesNotMatch(visibleHtml, /통합 경쟁력 지수/);
 
-  assert.match(visibleHtml, /RTC 인센티브[\s\S]*0\.2%/);
-  assert.match(
-    dashboardSource,
-    /className=\{`rtc-chip \$\{rtcRate < 0\.2 \? "has-alert" : ""\}`\}[\s\S]*?<RtcAlertSiren rate=\{rtcRate\}/,
-  );
-  assert.match(
-    dashboardSource,
-    /function RtcAlertSiren[\s\S]*?RTC 인센티브 \$\{displayNumber\(rate\)\}% 경고/,
-  );
-  assert.match(
-    css,
-    /\.rtc-alert-siren\s*\{[^}]*top: -10px;[^}]*right: -9px;[\s\S]*?\.rtc-alert-siren__dome[\s\S]*?linear-gradient\(145deg, #ff8b69 0%, #e14835 54%, #a92227 100%\)/,
-  );
-  assert.match(
-    css,
-    /\.rtc-alert-siren::after\s*\{[^}]*width: 27px;[^}]*height: 27px;[^}]*conic-gradient\([^}]*animation: rtc-siren-beacon 1\.55s ease-in-out infinite;/,
-  );
-  assert.match(
-    css,
-    /\.rtc-alert-siren__dome\s*\{[^}]*animation: rtc-siren-dome-pulse 1\.55s ease-in-out infinite;/,
-  );
-  assert.match(css, /@keyframes rtc-siren-beacon\s*\{/);
-  assert.match(css, /@keyframes rtc-siren-dome-pulse\s*\{/);
+  assert.doesNotMatch(html, /rtc-alert-siren/);
   assert.equal((html.match(/aria-label="Q3 평가 중"/g) ?? []).length, 0);
   assert.equal((html.match(/aria-label="Q4 평가 전"/g) ?? []).length, 0);
   assert.doesNotMatch(
@@ -2713,12 +2692,12 @@ test("renders VOC details and redirects retired CX details", async () => {
   }
   assert.match(
     vocBody,
-    /metric-detail-source-title">VOC<\/span> 종합만족도[\s\S]*?100점 만점[\s\S]*?60% 반영\(DSC 60점 반영\)/,
+    /metric-detail-source-title">VOC<\/span> 종합만족도[\s\S]*?100점 만점[\s\S]*?60% 반영\(RSC 60점 반영\)/,
   );
   for (const label of ["VOC 첫인사", "VOC 태블릿", "VOC 해피콜"]) {
     assert.match(
       vocBody,
-      new RegExp(`${label.replace("VOC ", "")}[\\s\\S]*?100점 만점[\\s\\S]*?10% 반영\\(DSC 10점\\)`),
+      new RegExp(`${label.replace("VOC ", "")}[\\s\\S]*?100점 만점[\\s\\S]*?10% 반영\\(RSC 10점\\)`),
     );
   }
   assert.match(
@@ -2727,14 +2706,14 @@ test("renders VOC details and redirects retired CX details", async () => {
   );
   assert.match(
     vocBody,
-    /VOC <small>4개 메인지표 \/ 총점 100점\(DSC 100점\) \+ 1개 참고지표<\/small>/,
+    /VOC <small>4개 메인지표 \/ 총점 100점\(RSC 100점\) \+ 1개 참고지표<\/small>/,
   );
   assert.match(
     vocBody,
     /VOC <small>/,
   );
   assert.match(vocBody, /건 기준/);
-  assert.doesNotMatch(vocBody, /DSC 44건/);
+  assert.doesNotMatch(vocBody, /RSC 44건/);
   assert.equal((vocBody.match(/VCK 평가/g) ?? []).length, 5);
   assert.equal((vocBody.match(/metric-detail-evaluation-icon/g) ?? []).length, 5);
   assert.equal((vocBody.match(/100점 만점/g) ?? []).length, 4);
@@ -2948,22 +2927,7 @@ test("uses Volvo Centum for English and numeric values in both 2x2 header grids"
   );
 });
 
-test("shows a siren only when RTC incentive is below 0.2 percent", async () => {
-  const weekly = JSON.parse(
-    await readFile(new URL("../app/data/weekly.json", import.meta.url), "utf8"),
-  );
-  const cdsid = "6KR6873";
-  const v3sScore = weekly.v3s.quarters.byCdsid[cdsid][2];
-  const roundedScore = Math.round(v3sScore);
-  const expectedRate = roundedScore >= 90 ? 0.2 : roundedScore >= 85 ? 0.1 : 0;
-  const response = await render(`/dashboard/${cdsid}`);
-  assert.equal(response.status, 200);
 
-  const html = await response.text();
-  assert.ok(expectedRate < 0.2);
-  assert.match(html, new RegExp(`aria-label="RTC 인센티브 ${expectedRate.toFixed(1)}% 경고"`));
-  assert.doesNotMatch(html, /aria-label="RTC 인센티브 0\.2% 경고"/);
-});
 
 test("serves score criteria as a separate CDSID page", async () => {
   const response = await render("/dashboard/6KR6834/criteria");
@@ -3695,7 +3659,7 @@ test("serves the dual-metric competitive analysis sample", async () => {
   );
   assert.match(
     regionVisibleHtml,
-    /class="identity-title analysis-title"[\s\S]*?class="header-status-row"[\s\S]*?DSC 가이드[\s\S]*?로그아웃/,
+    /class="identity-title analysis-title"[\s\S]*?class="header-status-row"[\s\S]*?RSC 가이드[\s\S]*?로그아웃/,
   );
   assert.match(analysisContextHtml, /identity-icon--dealer/);
   assert.match(analysisContextHtml, /identity-icon--region/);
@@ -4163,7 +4127,7 @@ test("matches all 39 finalized CX Index Q2 results and applies one CX rule to Q1
   assert.equal(Object.keys(cxQ2Dsc.scores).length, 39);
   for (const [cdsid, rawScore, dscScore] of expectedRows) {
     assert.equal(byCdsid[cdsid].cx, rawScore, `${cdsid} Q2 원점수`);
-    assert.equal(cxQ2Dsc.scores[cdsid], dscScore, `${cdsid} Q2 DSC 스코어`);
+    assert.equal(cxQ2Dsc.scores[cdsid], dscScore, `${cdsid} Q2 RSC 스코어`);
     assert.equal(
       Math.min(130, Math.ceil((rawScore + 2) / 10) * 10),
       dscScore,
@@ -4197,7 +4161,7 @@ test("matches all 39 finalized CX Index Q2 results and applies one CX rule to Q1
   );
   assert.match(
     dashboardSource,
-    /const cxDscScoreOf = \(value: number\) =>[\s\S]*?Math\.ceil\(\(value \+ 2\) \/ 10\) \* 10[\s\S]*?cxDscScoreOf\(value\) >= cxQ2Dsc\.rtcThreshold \? 0\.2 : 0\.1/,
+    /const cxDscScoreOf = \(value: number\) =>[\s\S]*?Math\.ceil\(\(value \+ 2\) \/ 10\) \* 10/,
   );
   assert.match(
     dashboardSource,
@@ -4205,7 +4169,7 @@ test("matches all 39 finalized CX Index Q2 results and applies one CX rule to Q1
   );
   assert.match(
     dashboardSource,
-    /Q1~Q4 공통 · 5개 CX Management 항목의 DSC 스코어 합산, 총 320점[\s\S]*?CX Management 320점 구성[\s\S]*?합산 100점 이상[\s\S]*?RTC 0\.2%[\s\S]*?합산 100점 미만[\s\S]*?RTC 0\.1%/,
+    /Q1~Q4 공통 · 5개 CX Management 항목의 RSC 스코어 합산, 총 320점[\s\S]*?CX Management 320점 구성[\s\S]*?합산 100점 이상[\s\S]*?RSC \{rscIncentiveRate\}%[\s\S]*?합산 100점 미만[\s\S]*?RSC \{rscIncentiveRate\}%/,
   );
 });
 
@@ -5519,7 +5483,7 @@ test("ships the premium neutral design system and Paperlogy typography", async (
   );
   assert.match(
     sharedHeaderSource,
-    /header-status-item--guide[\s\S]*?aria-haspopup="dialog"[\s\S]*?DSC 가이드[\s\S]*?<DscGuideViewer/,
+    /header-status-item--guide[\s\S]*?aria-haspopup="dialog"[\s\S]*?RSC 가이드[\s\S]*?<DscGuideViewer/,
   );
   assert.doesNotMatch(
     dashboardSource,
@@ -6556,7 +6520,7 @@ test("maps all 39 V3S Q1 through Q3 reports and presents them in an iPad landsca
   );
 });
 
-test("opens the 13-page DSC guide in a full-screen snap viewer", async () => {
+test("opens the 13-page RSC guide in a full-screen snap viewer", async () => {
   const [headerSource, viewerSource, viewerCss, globalCss] = await Promise.all([
     readFile(new URL("../app/DashboardHeaderLead.tsx", import.meta.url), "utf8"),
     readFile(new URL("../app/DscGuideViewer.tsx", import.meta.url), "utf8"),
@@ -6581,13 +6545,13 @@ test("opens the 13-page DSC guide in a full-screen snap viewer", async () => {
     ),
   );
 
-  assert.match(headerSource, /header-status-icon--guide[\s\S]*?DSC 가이드/);
+  assert.match(headerSource, /header-status-icon--guide[\s\S]*?RSC 가이드/);
   assert.match(headerSource, /aria-haspopup="dialog"/);
   assert.match(viewerSource, /const PAGE_COUNT = 13/);
-  assert.match(viewerSource, /aria-label="DSC 가이드 닫기"/);
+  assert.match(viewerSource, /aria-label="RSC 가이드 닫기"/);
   assert.doesNotMatch(
     viewerSource,
-    /styles\.guideIdentity|styles\.bookIcon|<strong>DSC 가이드<\/strong>/,
+    /styles\.guideIdentity|styles\.bookIcon|<strong>RSC 가이드<\/strong>/,
   );
   assert.match(viewerSource, /event\.key === "Escape"/);
   assert.match(viewerSource, /IntersectionObserver/);

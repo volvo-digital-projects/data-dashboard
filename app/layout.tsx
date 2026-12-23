@@ -36,7 +36,7 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase: origin,
     title: {
       default: "Volvo Data Dashboard",
-      template: "%s · DSC Command",
+      template: "%s · RSC Command",
     },
     description:
       "볼보 관리자 전용 전시장 경쟁력·핵심 KPI·주간 경보 대시보드",

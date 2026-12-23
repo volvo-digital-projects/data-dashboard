@@ -57,18 +57,18 @@ const quarterRanges = [
 ];
 
 const vocContributionLabels: Record<string, string> = {
-  overall: "60% 반영(DSC 60점 반영)",
-  greeting: "20% 반영(DSC 20점)",
-  tablet: "10% 반영(DSC 10점)",
-  happyCall: "10% 반영(DSC 10점)",
+  overall: "60% 반영(RSC 60점 반영)",
+  greeting: "20% 반영(RSC 20점)",
+  tablet: "10% 반영(RSC 10점)",
+  happyCall: "10% 반영(RSC 10점)",
 };
 
 const cxContributionLabels: Record<string, string> = {
-  delivery: "90점 이상 시, DSC 40점 반영",
-  testDrive: "90점 이상 시, DSC 50점 반영",
-  emergency: "미발생 혹은 2일 이내 조치 시, DSC 10점 반영",
-  actionPlan: "기한 내 제출 시, DSC 10점 반영",
-  app: "가입율 90%(점) 이상 시, DSC 20점 반영",
+  delivery: "90점 이상 시, RSC 40점 반영",
+  testDrive: "90점 이상 시, RSC 50점 반영",
+  emergency: "미발생 혹은 2일 이내 조치 시, RSC 10점 반영",
+  actionPlan: "기한 내 제출 시, RSC 10점 반영",
+  app: "가입율 90%(점) 이상 시, RSC 20점 반영",
 };
 
 const displayNumber = (value: number | null | undefined) =>
@@ -466,7 +466,7 @@ export default function MetricDetails({
 
       <nav className="metric-detail-tabs" aria-label="세부지표 종류">
         <Link className={metric === "voc" ? "active" : ""} href={`/dashboard/${cdsid}/details/voc`}>
-          VOC <small>4개 메인지표 / 총점 100점(DSC 100점) + 1개 참고지표</small>
+          VOC <small>4개 메인지표 / 총점 100점(RSC 100점) + 1개 참고지표</small>
         </Link>
       </nav>
       </div>

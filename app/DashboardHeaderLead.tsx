@@ -43,7 +43,7 @@ export default function DashboardHeaderLead({
           className="header-status-row"
           aria-label={dashboardReturn
             ? `${dashboardReturn.label}${hideLogout ? "" : ", 로그아웃"}`
-            : `DSC 가이드${hideLogout ? "" : ", 로그아웃"}`}
+            : `RSC 가이드${hideLogout ? "" : ", 로그아웃"}`}
         >
           {dashboardReturn ? (
             <Link
@@ -69,7 +69,7 @@ export default function DashboardHeaderLead({
                 className="header-status-icon header-status-icon--guide"
                 aria-hidden="true"
               />
-              <span>DSC 가이드</span>
+              <span>RSC 가이드</span>
             </button>
           )}
           {!hideLogout ? (
