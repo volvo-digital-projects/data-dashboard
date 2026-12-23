@@ -19862,8 +19862,6 @@ main.dealer-analysis-page {
 .growth-navigation-pinned-heading { padding-left: 7px; }
 .dashboard #score-voc .voc-score-heading { min-height: 36px; align-items: center; gap: 8px; }
 .dashboard #score-voc .score-tier-heading-title { flex: none; width: auto; }
-.dashboard #score-voc .score-views { margin: 0; align-items: center; }
-.dashboard #score-voc .score-views > * { height: 29px; box-sizing: border-box; margin: 0; white-space: nowrap; font-size: 11px; }
 .dashboard #score-voc .metric-detail-link span { font-size: inherit; }
 .dashboard #score-voc .trend-wrap.compact .data-coverage {
   position: static;
@@ -19925,3 +19923,25 @@ main.dealer-analysis-page {
 .dashboard .score-stack-panel[data-view="status"] #score-v3s .v3s-bar-stage {
   height: calc(var(--plot-height) - 23px) !important;
 }
+.dashboard :is(#score-v3s,#score-voc) .score-tier-heading {
+  display:flex; align-items:center; min-height:36px; padding-right:0; gap:8px;
+}
+.dashboard :is(#score-v3s,#score-voc) .score-tier-side-title {
+  position:static; transform:none; width:auto; margin:0 0 0 auto;
+}
+.dashboard :is(#score-v3s,#score-voc) .score-views {
+  margin-left:auto; flex:none; align-items:center;
+}
+.dashboard [data-view="insights"] :is(#score-v3s,#score-voc) .score-views { margin-left:4px; }
+.dashboard .score-tier-heading .score-views > * {
+  box-sizing:border-box; display:inline-flex; align-items:center; justify-content:center;
+  width:50px; height:29px; margin:0; padding:0; border-radius:5px;
+  font:inherit; font-size:11px; font-weight:600; line-height:1; letter-spacing:0;
+}
+.dashboard .score-views > :is(a,button[aria-pressed="false"]) {
+  background:#fff; border:1px solid #d5e3e9; color:#315f75;
+}
+.dashboard .score-views > :is(a,button[aria-pressed="false"]):hover { background:#edf5f8; }
+.v3s-detail-table { width:100%; font-size:12px; text-align:center; border-collapse:collapse; }
+.v3s-detail-table :is(th,td) { padding:6px 2px; border-bottom:1px solid #e3ebef; }
+.v3s-detail-table button { cursor:pointer; background:#edf5f8; border:0; border-radius:4px; color:#315f75; }

@@ -2624,6 +2624,7 @@ export default function Dashboard({
   const [selectedCode, setSelectedCode] = useState(initialCdsid);
   const [trendMetric, setTrendMetric] = useState<TrendMetricKey>("voc");
   const [insights, setInsights] = useState(false);
+  const [showV3sDetails, setShowV3sDetails] = useState(false);
   const [linkedMetric, setLinkedMetric] = useState<TrendMetricKey | null>(null);
   const [selectedQuarter, setSelectedQuarter] = useState<QuarterKey>("q3");
   const [metricQuarters, setMetricQuarters] = useState<
@@ -2847,6 +2848,21 @@ export default function Dashboard({
   ).filter((quarter) => getV3sReport(selected.cdsid, quarter) !== null);
   const unseenReportQuarters = availableReportQuarters.filter(
     (quarter) => !seenReportKeys.includes(reportSeenKey(quarter)),
+  );
+  const scoreViews = (metric: "V3S" | "VOC") => (
+    <nav className="score-views" aria-label={metric + " 스코어 보기"}>
+      <button type="button" aria-pressed={!insights && (metric === "VOC" || !showV3sDetails)}
+        onClick={() => { setShowV3sDetails(false); setInsights(false); }}>현황</button>
+      <button type="button" aria-pressed={insights && (metric === "VOC" || !showV3sDetails)}
+        onClick={() => { setShowV3sDetails(false); setInsights(true); }}>분석</button>
+      {metric === "VOC" ? (
+        <Link className="metric-detail-link" href={`/dashboard/${selected.cdsid}/details/voc`}
+          aria-label="VOC 세부지표 W01부터 W52까지 보기">세부</Link>
+      ) : (
+        <button type="button" aria-pressed={showV3sDetails}
+          onClick={() => setShowV3sDetails(value => !value)}>세부</button>
+      )}
+    </nav>
   );
   const openReportViewer = (quarter: QuarterKey) => {
     const key = reportSeenKey(quarter);
@@ -3318,7 +3334,24 @@ export default function Dashboard({
                 <h3 className="score-tier-side-title">
                   <span className="english-title">5</span>개년 추이
                 </h3>
+                {scoreViews("V3S")}
               </header>
+              {showV3sDetails && (
+                <table className="v3s-detail-table" aria-label="V3S 분기별 세부지표">
+                  <thead><tr><th>분기</th><th>전시장 점수</th><th>전국 평균</th><th>전국 순위</th><th>보고서</th></tr></thead>
+                  <tbody>{(["q1","q2","q3","q4"] as const).map(q => (
+                    <tr key={q}>
+                      <th>{q.toUpperCase()}{q === "q4" && useProvisionalQ4 && " 잠정"}</th>
+                      <td>{quarterValueOf(selected, "v3s", q)?.toFixed(2) ?? "—"}</td>
+                      <td>{quarterAverageOf("v3s", q)?.toFixed(2) ?? "—"}</td>
+                      <td>{metricRankOf("v3s", q)}위</td>
+                      <td>{availableReportQuarters.includes(q)
+                        ? <button type="button" onClick={() => openReportViewer(q)}>PDF 보기</button>
+                        : "준비 중"}</td>
+                    </tr>
+                  ))}</tbody>
+                </table>
+              )}
               <V3SPerformance
                 showroom={selected}
                 compact
@@ -3337,23 +3370,10 @@ export default function Dashboard({
                 <div className="score-tier-heading-title">
                   <strong className="english-title">VOC</strong>
                 </div>
-                <nav className="score-views" aria-label="스코어 보기">
-                  <button type="button" aria-pressed={!insights} onClick={() => setInsights(false)}>현황</button>
-                  <button type="button" aria-pressed={insights} onClick={() => setInsights(true)}>분석</button>
-                  <Link
-                    className="metric-detail-link"
-                    href={`/dashboard/${selected.cdsid}/details/voc`}
-                    aria-label="VOC 세부지표 W01부터 W52까지 보기"
-                  >
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M4 19V9m5 10V5m5 14v-7m5 7V3" />
-                    </svg>
-                    <span>세부지표</span>
-                  </Link>
-                </nav>
                 <h3 className="score-tier-side-title">
                   <span className="english-title">4</span>개년 추이
                 </h3>
+                {scoreViews("VOC")}
               </header>
               <div className="weekly-score-layout">
                 <WeeklyTrend
