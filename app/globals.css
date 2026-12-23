@@ -19801,6 +19801,15 @@ main.dealer-analysis-page {
 /* Overview: two evaluation cards using existing colors. */
 .dashboard .dsc-score-group .metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .dashboard .mobile-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.dashboard .score-views { display:flex; margin-left:auto; gap:4px; }
+.score-views button { cursor:pointer; border:1px solid #d5e3e9; border-radius:5px; background:#fff; color:#315f75; padding:5px 12px; font:inherit; font-size:11px; }
+.score-views button[aria-pressed="true"] { background:#315f75; color:white; }
+.dashboard .score-stack-panel[data-view="status"] :is(.score-tier-side-title,.v3s-history-panel,.voc-consultation-history) { display:none; }
+.dashboard .score-stack-panel[data-view="status"] :is(.v3s-performance.compact,#score-voc .weekly-score-layout) { grid-template-columns:minmax(0,1fr); }
+.score-insights { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr)); gap:10px; margin:10px 0; }
+.score-insights > div { display:grid; grid-template-columns:1fr auto; align-items:center; gap:6px; background:#f5f9fb; color:#25495a; padding:12px 16px; font-size:12px; }
+.score-insights b { font-size:18px; }
+.score-insights span { grid-column:1/-1; }
 /* The overview gives equal space to its two remaining evaluations. */
 .dashboard .hero-grid { grid-template-columns: minmax(0, 1fr); }
 .dashboard .dsc-score-group { grid-column: 1 / -1; }

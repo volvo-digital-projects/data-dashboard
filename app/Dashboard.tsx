@@ -943,6 +943,34 @@ function MetricCard({
   );
 }
 
+function ScoreInsights({ showroom }: { showroom: Showroom }) {
+  const history = v3sHistoryByCdsid[showroom.cdsid] ?? [];
+  const past = history.map(p => p.value).filter((v): v is number => typeof v === "number");
+  const current = (weeklyDashboard.v3s.quarters.byCdsid[showroom.cdsid] ?? [])
+    .slice(0, weeklyDashboard.meta.v3sClosedQuarter)
+    .filter((v): v is number => typeof v === "number");
+  const mean = (values: number[]) => values.reduce((s, v) => s + v, 0) / values.length;
+  const difference = (delta: number) => (delta > 0 ? "+" : "") + delta.toFixed(2) + "점";
+  const voc = vocConsultation.showrooms[showroom.cdsid];
+  const year = vocConsultation.years.indexOf(2026);
+  const score = voc?.[2 + year * 2];
+  const national = vocConsultation.national[2 + year * 2];
+  return <aside className="score-insights" aria-label="2026년 비교 분석">
+    <div><strong>V3S · 과거 연간 평균 대비</strong>
+      {current.length && past.length ? <>
+        <b>{difference(mean(current) - mean(past))}</b>
+        <span>2026년 마감 {current.length}개 분기 평균 {mean(current).toFixed(2)}점 · 2021~2025년 중 {past.length}개년 평균 {mean(past).toFixed(2)}점</span>
+      </> : <span>비교 자료 부족</span>}
+    </div>
+    <div><strong>VOC 상담 만족도 · 전국 대비</strong>
+      {year >= 0 && score != null && national != null ? <>
+        <b>{difference(score - national)}</b>
+        <span>2026년 누적 {score.toFixed(2)}점 · 전국 {national.toFixed(2)}점 · 회신 {voc[3 + year * 2]}건</span>
+      </> : <span>비교 자료 부족</span>}
+    </div>
+  </aside>;
+}
+
 function V3SPerformance({
   showroom,
   compact = false,
@@ -2558,6 +2586,7 @@ export default function Dashboard({
 }) {
   const [selectedCode, setSelectedCode] = useState(initialCdsid);
   const [trendMetric, setTrendMetric] = useState<TrendMetricKey>("voc");
+  const [insights, setInsights] = useState(false);
   const [linkedMetric, setLinkedMetric] = useState<TrendMetricKey | null>(null);
   const [selectedQuarter, setSelectedQuarter] = useState<QuarterKey>("q3");
   const [metricQuarters, setMetricQuarters] = useState<
@@ -3230,7 +3259,7 @@ export default function Dashboard({
         id="weekly-trend"
         key={`showroom-trend-${selected.cdsid}`}
       >
-        <article className="panel trend-panel score-stack-panel">
+        <article className="panel trend-panel score-stack-panel" data-view={insights ? "insights" : "status"}>
           <div
             className="section-heading score-stack-heading"
             ref={scoreHeadingRef}
@@ -3238,7 +3267,12 @@ export default function Dashboard({
             <div>
               <h2>{displayShowroomName(selected.showroom)} 스코어</h2>
             </div>
+            <nav className="score-views" aria-label="스코어 보기">
+              <button type="button" aria-pressed={!insights} onClick={() => setInsights(false)}>현황</button>
+              <button type="button" aria-pressed={insights} onClick={() => setInsights(true)}>인사이트</button>
+            </nav>
           </div>
+          {insights && <ScoreInsights showroom={selected} />}
           <div className="score-stack" aria-label="V3S, VOC 스코어">
             <section
               id="score-v3s"
