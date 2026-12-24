@@ -2340,7 +2340,8 @@ test("server-renders the selected CDSID dashboard", async () => {
   assert.doesNotMatch(visibleHtml, /교차검증 후, 사후보정 가능/);
   assert.equal(
     (visibleHtml.match(/<strong>평가완료<\/strong>/g) ?? []).length,
-    3 + Math.min(3, weekly.meta.vocClosedQuarter),
+    (weekly.meta.v3sClosedQuarter < 4 ? 3 : 4) +
+      Math.min(3, weekly.meta.vocClosedQuarter),
   );
   assert.doesNotMatch(visibleHtml, /검증완료/);
   assert.equal((html.match(/metric-quarter-strip--status/g) ?? []).length, 2);
@@ -4304,7 +4305,15 @@ test("ships Google Sheet weekly VOC, CX, and lazy detail series", async () => {
   assert.ok(expectedCxLatestWeek >= 39 && expectedCxLatestWeek <= 52);
   assert.equal(weekly.meta.cxLatestWeek, expectedCxLatestWeek);
   assert.equal(lastFiniteWeek(weekly.cx.average), expectedCxLatestWeek);
-  assert.equal(weekly.meta.v3sClosedQuarter, 3);
+  const v3sQuarterSeries = Object.values(weekly.v3s.quarters.byCdsid);
+  assert.equal(v3sQuarterSeries.length, 39);
+  const expectedV3sClosedQuarter = Array.from({ length: 4 }, (_, index) => index)
+    .reduce((latest, index) =>
+      Number.isFinite(weekly.v3s.quarters.average[index]) &&
+      v3sQuarterSeries.every((series) => Number.isFinite(series[index]))
+        ? index + 1
+        : latest, 0);
+  assert.equal(weekly.meta.v3sClosedQuarter, expectedV3sClosedQuarter);
   const vocQuarterSeries = Object.values(weekly.voc.quarters.byCdsid);
   assert.equal(vocQuarterSeries.length, 39);
   const hasCompleteVocQ4 = Number.isFinite(weekly.voc.quarters.average[3]) &&
