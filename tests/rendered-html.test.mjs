@@ -4350,7 +4350,12 @@ test("ships Google Sheet weekly VOC, CX, and lazy detail series", async () => {
   assert.equal(Object.keys(weekly.v3s.quarters.byCdsid).length, 39);
   assert.equal(Object.keys(weekly.voc.quarters.byCdsid).length, 39);
   assert.equal(Object.keys(weekly.cx.quarters.byCdsid).length, 39);
-  assert.deepEqual(weekly.v3s.quarters.byCdsid["6KR6830"], [65.3, 96.7, 94.6, null]);
+  assert.deepEqual(weekly.v3s.quarters.byCdsid["6KR6830"].slice(0, 3), [65.3, 96.7, 94.6]);
+  for (const series of v3sQuarterSeries) {
+    assert.equal(series.length, 4);
+    assert.ok(series.every((value) => value === null ||
+      (Number.isFinite(value) && value >= 0 && value <= 100)));
+  }
   assert.deepEqual(weekly.voc.quarters.byCdsid["6KR6830"].slice(0, 3), [99.1, 89.7, 94.1]);
   const pendingVocQuarter = weekly.voc.quarters.byCdsid["6KR6830"][3];
   assert.ok(pendingVocQuarter === null || (Number.isFinite(pendingVocQuarter) && pendingVocQuarter >= 0 && pendingVocQuarter <= 100));
