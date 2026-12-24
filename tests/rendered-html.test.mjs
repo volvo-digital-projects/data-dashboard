@@ -2363,7 +2363,11 @@ test("server-renders the selected CDSID dashboard", async () => {
   assert.equal((html.match(/class="metric-resource-button/g) ?? []).length, 8);
   assert.equal((html.match(/class="metric-resource-pdf"/g) ?? []).length, 4);
   assert.equal((html.match(/class="metric-resource-photo"/g) ?? []).length, 4);
-  assert.match(html, /Q4 잠정/);
+  if (weekly.meta.v3sClosedQuarter < 4) {
+    assert.match(html, /Q4 잠정/);
+  } else {
+    assert.doesNotMatch(html, /Q4 잠정/);
+  }
   const closedMetricQuarters = 4 +
     weekly.meta.vocClosedQuarter;
   assert.equal(
@@ -2414,7 +2418,10 @@ test("server-renders the selected CDSID dashboard", async () => {
     assert.equal((strip.match(/class="current"/g) ?? []).length, 1);
     assert.match(strip, /<button[^>]*class="current"[^>]*aria-pressed="true"[^>]*><small>Q3<\/small><strong>평가완료<\/strong><\/button>/);
     if (closedQuarters[index] === 4) {
-      assert.match(strip, /<button[^>]*class="(?:complete|current)"[^>]*><small>Q4<\/small><strong>평가중<\/strong><\/button>/);
+      const q4Status = index === 0 && weekly.meta.v3sClosedQuarter === 4
+        ? "평가완료"
+        : "평가중";
+      assert.match(strip, new RegExp(`<button[^>]*class="(?:complete|current)"[^>]*><small>Q4<\\/small><strong>${q4Status}<\\/strong><\\/button>`));
     } else {
       assert.match(strip, /<button[^>]*class="planned"[^>]*><small>Q4<\/small><strong>평가중<\/strong><\/button>/);
     }
@@ -2608,7 +2615,9 @@ test("server-renders the selected CDSID dashboard", async () => {
   assert.equal((v3sHtml.match(/class="v3s-quarter-column /g) ?? []).length, 5);
   assert.match(v3sHtml, /Q4[\s\S]*?누적/);
   assert.match(html, /aria-label="VOC 누적 분기 평균"/);
-  assert.match(v3sHtml, />Q3<[\s\S]*?>Q4 잠정</);
+  assert.match(v3sHtml, weekly.meta.v3sClosedQuarter < 4
+    ? />Q3<[\s\S]*?>Q4 잠정</
+    : />Q3<[\s\S]*?>Q4</);
   assert.doesNotMatch(v3sHtml, /Q3 평가진행/);
   assert.doesNotMatch(html, /show-values-toggle/);
   assert.doesNotMatch(visibleHtml, /모든 값 표시/);
